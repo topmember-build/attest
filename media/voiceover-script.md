@@ -1,9 +1,9 @@
 # Attest demo film: voiceover cue sheet
 
 - Silent film: `attest-demo.mp4` (50.68 s, 1280x720, 25 fps, burned-in captions).
-- Voiced reference: `attest-demo-vo.mp4` (same cut, narration aligned to the captions).
+- Voiced reference: `attest-demo-vo.mp4` (same cut, recorded narration aligned to the captions).
 
-The cue times below are the actual caption changes measured from the final film. If you record your own voiceover, place each line at the "Caption in" time and finish before "Say by". The voiced reference uses a synthetic narration voice and gently time-fits lines 3, 4, 5, 7 and 9 to make them land inside these windows.
+The cue times below are the actual caption changes measured from the final film. If you record your own voiceover, place each line at the "Caption in" time and finish before "Say by". The voiced reference is a recorded take; lines 4, 5, 7 and 9 are lightly time-fitted with pause trimming and small tempo adjustments so they land inside these windows.
 
 ## Cues
 
@@ -24,7 +24,7 @@ Line 4 is the tight one: starting it with "Celery:" makes the line about 6.5 s, 
 
 ## Spoken and TTS spellings
 
-The voiced reference was synthesized with these exact strings, so they are known to read correctly:
+The recorded reference follows these exact strings, and they are also known to synthesize cleanly:
 
 1. `Every repo makes promises about itself.`
 2. `Its read-me. Its docs. Its config reference.`
@@ -67,8 +67,8 @@ Same caption-in times; say-by is the next caption change minus about 0.15 s.
 
 ## Using Clipchamp
 
-1. To use the synthetic narration, attach `attest-demo-vo.mp4` as-is and skip the rest.
+1. To use the recorded narration, attach `attest-demo-vo.mp4` as-is and skip the rest.
 2. To record your own, create a new video and import the silent `attest-demo.mp4`. It has no audio track, so there is nothing to mute.
 3. Record each line as its own clip at the "Caption in" time and make sure it ends before "Say by". For TTS, make one clip per line at speed 1.0x; if a line spills, try 1.05x to 1.1x before cutting words.
 4. Preview from 0:00. The last word should finish by about 0:49.4, before the caption box leaves at 0:49.52 and the film ends at 0:50.68.
-5. Export as MP4 and save it as `attest-demo-vo.mp4` (replace the synthetic one) or a new filename. If you use a new filename, update the README link and push.
+5. Export as MP4 and save it as `attest-demo-vo.mp4` (replace the recorded one) or a new filename. If you use a new filename, update the README link and push.
