@@ -9,7 +9,7 @@ Truth Score = supported / (supported + contradicted)
 ```
 
 - Live report: https://topmember-build.github.io/attest/
-- Demo: [50-second captioned walkthrough](media/attest-demo.mp4)
+- Demo: [50-second captioned walkthrough with voiceover](media/attest-demo-vo.mp4) ([silent version](media/attest-demo.mp4); [voiceover cue sheet](media/voiceover-script.md))
 - Built for SubQ's Contextmaxxing Competition (`#BuiltWithSavant #contest`)
 
 ## What it found
