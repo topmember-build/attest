@@ -10,7 +10,8 @@
   "batch": 5,
   "sample_size": 150,
   "seed": 42,
-  "index": "BM25 over source+config+other files (docs and tests excluded), top-k chunks per claim, one model call per batch of claims"
+  "index": "BM25 over source+config+other files (docs and tests excluded), top-k chunks per claim, one model call per batch of claims",
+  "concurrency": 3
  },
  "metrics": {
   "sample": 141,

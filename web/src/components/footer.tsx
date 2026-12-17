@@ -8,8 +8,8 @@ export function Footer() {
         <div>
           <div className="font-display text-3xl">Attest</div>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            Reads a whole repository in one request, checks every promise its docs make against the code, and puts a
-            number on the gap.
+            Reads a whole repository in one request, extracts concrete claims from its docs, checks each against the
+            code, and puts a number on the gap.
           </p>
         </div>
         <div className="text-sm">

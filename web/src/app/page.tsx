@@ -60,8 +60,8 @@ export default function Home() {
             </h1>
             <p className="rise rise-2 mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
               A README is a set of promises about software that may no longer exist. Attest reads an entire repository in
-              one request to a 4M-token model and checks every claim its documentation makes against the code. One
-              number comes out: a <span className="font-medium text-ink">Truth Score</span>.
+              one request to a 4M-token model, extracts concrete claims from its documentation, and checks each against
+              the code. One number comes out: a <span className="font-medium text-ink">Truth Score</span>.
             </p>
             <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3">
               {featured && (
@@ -86,7 +86,7 @@ export default function Home() {
               <span className="text-line2">/</span>
               <span>no vector database</span>
               <span className="text-line2">/</span>
-              <span>every verdict cited</span>
+              <span>every supported and contradicted verdict cited</span>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ export default function Home() {
                       {fmtInt(ledger.score.counts.supported)} claims hold. {fmtInt(ledger.score.counts.contradicted)} are
                       contradicted by the code
                       {ledger.score.counts.contradicted_critical > 0 ? `, ${ledger.score.counts.contradicted_critical} of them critical` : ""}.{" "}
-                      {fmtInt(ledger.score.counts.unverifiable)} cannot be checked from this repository.
+                      {fmtInt(ledger.score.counts.unverifiable)} are unverifiable and not counted.
                     </p>
                     <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-line bg-line font-mono text-[11px]">
                       <div className="bg-panel2 px-2.5 py-2">
@@ -140,7 +140,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 sm:px-8 md:grid-cols-4">
           <Stat value={String(reports.length)} label="repositories read whole" />
           <Stat value={fmtInt(totalFiles)} label="files in context, once each" />
-          <Stat value={fmtInt(totalClaims)} label="claims checked against code" />
+          <Stat value={fmtInt(totalClaims)} label="extracted claims checked against code" />
           <Stat value="1" label="model request per repository" accent />
         </div>
       </section>
@@ -154,8 +154,8 @@ export default function Home() {
               <h2 className="display mt-2 text-4xl sm:text-5xl">How honest is the documentation?</h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Truth Score is the share of checkable claims that hold up against the code. Every repository is read in
-              full, at one pinned snapshot, in a single request.
+              Truth Score is the share of decided extracted claims that hold up against the code. Every repository is
+              read in full, at one pinned snapshot, in a single request.
             </p>
           </div>
 
@@ -217,9 +217,9 @@ export default function Home() {
             Ranked by Truth Score. Snapshot hashes, request usage and every grounded claim are published in each audit and
             in the repository&rsquo;s <code>out/</code> folder. One scan (Flask) was{" "}
             <Link prefetch={false} href="/method/#held-back" className="underline decoration-line2 underline-offset-2 hover:text-ink">
-              held back after hand review
+              held back after review
             </Link>{" "}
-            found false positives; its ledger is in <code>held-back/flask/</code>.
+            because both of its major findings were false positives; its ledger is in <code>held-back/flask/</code>.
           </p>
         </div>
       </section>
@@ -251,8 +251,8 @@ export default function Home() {
               },
               {
                 n: "03",
-                title: "Completeness",
-                body: "A score needs a denominator: every checkable claim in every doc. You cannot retrieve your way to a list of all claims, so you cannot measure the gap.",
+                title: "Breadth",
+                body: "A score needs a denominator. With the whole repository in view, Attest extracts concrete claims across the docs into one ledger instead of grading a handful of retrieved passages. Extraction is model-limited, not a sentence-by-sentence census.",
               },
             ].map((c) => (
               <div key={c.n} className="bg-panel p-6">
@@ -306,7 +306,7 @@ export default function Home() {
                       </div>
                       <div className="eyebrow break-all text-[10px] text-bad">{ev.path}:{ev.line_start}</div>
                       <pre className="mt-1.5 overflow-hidden rounded-sm bg-ink p-2.5 font-mono text-[11.5px] leading-relaxed text-[#efe9da] whitespace-pre-wrap break-words">{ev.quote}</pre>
-                      <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-muted">{c.rationale}</p>
+                      <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-muted">{c.rationale || c.review_note}</p>
                     </div>
                   </Link>
                 );
@@ -324,9 +324,10 @@ export default function Home() {
               <div className="eyebrow">The ablation</div>
               <h2 className="display mt-2 text-4xl sm:text-5xl">Same model. Same claims. Top search results instead of the whole repo.</h2>
               <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                To prove the context is load-bearing, Attest gives the same model the claims for free and the best BM25
-                search results for each one (top {featured.ablation ? "8" : ""} code chunks, docs and tests excluded from the
-                index). Then it compares verdicts against the full-context ledger.
+                To test whether the context is load-bearing, Attest gives the same model the claims for free and the best
+                BM25 search results for each one (top {featured.ablation ? "8" : ""} code chunks, docs and tests excluded
+                from the index), then compares verdicts against the full-context ledger. Because tests are excluded, the
+                combined recall is a lower bound on retrieval: click&rsquo;s only contradiction is pinned by a test.
               </p>
               <Link prefetch={false} href={`/r/${featured.slug}/#ablation`} className="mt-5 inline-block rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
                 See the {featured.name} ablation →

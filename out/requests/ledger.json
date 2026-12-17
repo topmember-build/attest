@@ -1363,7 +1363,9 @@
    "quote_match": "exact",
    "source": "model",
    "verifier": null,
-   "grounded": true
+   "grounded": true,
+   "reviewed_at": "2026-12-17",
+   "review_note": "Review note: the verdict stands, but the citation is indirect. The doc example at docs/user/advanced.rst:269-272 uses cert='/wrong_path/client.pem'. The matching code is src/requests/adapters.py:355-359, where a missing client certificate file raises OSError. The model's cited adapters.py:332 and tests/test_requests.py:971 concern the CA bundle path (verify=INVALID_PATH), which raises the same OSError family but is not the client cert example. The doc says SSLError; requests raises OSError/IOError before the TLS handshake."
   },
   {
    "id": "c0039",

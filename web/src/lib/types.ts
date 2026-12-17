@@ -31,6 +31,10 @@ export interface Claim {
   verifier?: string | null;
   link_target?: string;
   link_resolved?: string;
+  review_note?: string;
+  review_outcome?: string;
+  reviewed_at?: string;
+  review_original_evidence?: Evidence[];
 }
 
 export interface Score {
@@ -125,6 +129,7 @@ export interface Ablation {
     chunk_lines: number;
     overlap: number;
     batch: number;
+    concurrency?: number;
     sample_size: number;
     seed: number;
     index: string;

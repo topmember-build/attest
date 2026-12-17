@@ -56,7 +56,7 @@ export function LedgerExplorer({ claims, name }: { claims: Claim[]; name: string
       if (severity !== "all" && c.severity !== severity) return false;
       if (cls !== "all" && c.class !== cls) return false;
       if (!needle) return true;
-      const hay = `${c.claim} ${c.claim_quote} ${c.doc_path} ${c.rationale} ${c.evidence.map((e) => `${e.path} ${e.quote}`).join(" ")}`.toLowerCase();
+      const hay = `${c.claim} ${c.claim_quote} ${c.doc_path} ${c.rationale} ${c.review_note ?? ""} ${c.evidence.map((e) => `${e.path} ${e.quote}`).join(" ")}`.toLowerCase();
       return hay.includes(needle);
     });
   }, [claims, verdict, severity, cls, q]);
@@ -88,7 +88,7 @@ export function LedgerExplorer({ claims, name }: { claims: Claim[]; name: string
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="eyebrow">The ledger</div>
-          <h2 className="display mt-1 text-4xl sm:text-5xl">Every claim, one row each</h2>
+          <h2 className="display mt-1 text-4xl sm:text-5xl">Every extracted claim, one row each</h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-muted">
           Click a claim to see the documentation quote beside the code that confirms or contradicts it. Every quote is
@@ -254,7 +254,9 @@ function ClaimDetail({ c, name }: { c: Claim; name: string }) {
             Not counted in the Truth Score.{" "}
             {c.downgraded
               ? "The model returned a verdict, but no verbatim evidence quote survived grounding, so it was downgraded to unverifiable."
-              : "The repository contains no code, config or test evidence either way."}
+              : c.review_outcome === "reclassified_unverifiable"
+                ? "Reclassified from the model's contradicted verdict on review; see the review note below."
+                : "The repository contains no code, config or test evidence either way."}
           </div>
         ) : c.evidence.length === 0 ? (
           <div className="rounded-sm border border-line bg-paper/70 p-3 text-sm text-muted">
@@ -279,9 +281,16 @@ function ClaimDetail({ c, name }: { c: Claim; name: string }) {
         )}
       </div>
 
+      {c.review_note && (
+        <div className="mt-5 rounded-sm border border-line border-l-[3px] border-l-good bg-good-bg/40 p-3">
+          <div className="eyebrow mb-1.5">Review note</div>
+          <p className="text-sm leading-relaxed text-ink/90">{c.review_note}</p>
+        </div>
+      )}
+
       {c.rationale && (
         <div className="mt-5">
-          <div className="eyebrow mb-1.5">Why</div>
+          <div className="eyebrow mb-1.5">{c.review_note ? "Model rationale (original)" : "Why"}</div>
           <p className="text-sm leading-relaxed text-muted">{c.rationale}</p>
         </div>
       )}

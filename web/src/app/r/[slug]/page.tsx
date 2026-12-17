@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { ledger } = rep;
   const s = ledger.score;
   const title = `${ledger.name} truth score: ${pct(s.truth_score)} | Attest`;
-  const description = `${fmtInt(s.counts.contradicted)} of ${fmtInt(s.counts.decided)} checkable claims in ${ledger.name}'s documentation are contradicted by its code. Read ${fmtInt(ledger.corpus.files_included)} files in one request to SubQ Savant.`;
+  const description = `${fmtInt(s.counts.contradicted)} of ${fmtInt(s.counts.decided)} decided, extracted claims in ${ledger.name}'s documentation are contradicted by its code. Read ${fmtInt(ledger.corpus.files_included)} files in one request to SubQ Savant.`;
   return { title, description, openGraph: { title, description, type: "article" }, twitter: { card: "summary_large_image", title, description } };
 }
 
@@ -53,12 +53,12 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">
                 Attest read all {fmtInt(ledger.corpus.files_included)} files ({fmtInt(ledger.corpus.lines_included)} lines,
                 ~{compactTokens(ledger.request.prompt_tokens ?? ledger.corpus.est_input_tokens)} tokens) in one request
-                to <span className="font-medium text-ink">{ledger.model}</span> and checked every concrete claim the
-                documentation makes about itself. Of {fmtInt(c.total)} grounded {claimWord(c.total)}, {" "}
+                to <span className="font-medium text-ink">{ledger.model}</span> and extracted concrete claims from the
+                documentation to check against the code. Of {fmtInt(c.total)} grounded {claimWord(c.total)} it extracted,{" "}
                 <span className="font-medium text-good">{fmtInt(c.supported)} hold</span> and{" "}
                 <span className="font-medium text-bad">{fmtInt(c.contradicted)} are contradicted</span> by the code
                 {c.contradicted_critical > 0 ? ` (${c.contradicted_critical} critical)` : ""}.{" "}
-                {fmtInt(c.unverifiable)} cannot be checked from this repository and are not counted.
+                {fmtInt(c.unverifiable)} are unverifiable and are not counted.
               </p>
               <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
                 <Tag>effort {ledger.effort}</Tag>
@@ -88,6 +88,10 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
             <Tile label="Grounded claims" value={fmtInt(c.total)} sub={`${fmtInt(ledger.grounding.input)} returned by model`} />
             <Tile label="Input tokens" value={compactTokens(ledger.request.prompt_tokens)} sub={`~${compactTokens(ledger.corpus.est_input_tokens)} estimated`} />
           </div>
+          <p className="mt-3 font-mono text-[11px] leading-relaxed text-faint">
+            Claims are extracted by the model from doc files: a broad sample, not a sentence-by-sentence census.
+            Coverage is the decided share of these extracted claims, not the share of all documentation checked.
+          </p>
 
           {(ledger.request.salvaged_truncated || ledger.corpus.truncated) && (
             <div className="mt-4 rounded-sm border border-warn/40 bg-warn-bg px-4 py-3 text-sm text-warn">
@@ -140,9 +144,9 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
             <div className="eyebrow">Raw data</div>
             <h2 className="display mt-1 text-3xl">Nothing hidden</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Every verdict, quote, line span and rejected evidence item is in the ledger. The raw model response, the
-              request manifest and the ablation rows sit beside it. Re-run the CLI on the same snapshot to reproduce the
-              corpus hash.
+              Every verdict, surviving quote, line span, review note and rejected evidence item is in the ledger. The raw
+              model response, the request manifest and the ablation rows sit beside it. Re-run the CLI on the same
+              snapshot to reproduce the corpus hash.
             </p>
             <div className="mt-4 grid gap-2 font-mono text-[12.5px]">
               <RawLink href={asset(`/out/${ledger.slug}/ledger.json`)} label="ledger.json" note="every claim, grounded" />

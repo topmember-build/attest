@@ -42,6 +42,17 @@ export function renderSummary(ledger) {
   lines.push('|---|---|---|---|');
   for (const [cls, v] of Object.entries(s.by_class)) lines.push(`| ${cls} | ${v.supported || 0} | ${v.contradicted || 0} | ${v.unverifiable || 0} |`);
   lines.push('');
+
+  const notes = ledger.claims.filter((x) => x.review_note);
+  if (notes.length) {
+    lines.push('## Review notes');
+    lines.push('');
+    for (const x of notes) {
+      lines.push(`- **${x.id}** · ${x.doc_path}:${x.doc_line_start} · verdict now **${x.verdict}**${x.original_verdict && x.original_verdict !== x.verdict ? ` (model verdict: ${x.original_verdict})` : ''}`);
+      lines.push(`  - ${String(x.review_note).replace(/\n/g, ' ')}`);
+    }
+    lines.push('');
+  }
   return lines.join('\n');
 }
 

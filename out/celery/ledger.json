@@ -78,15 +78,15 @@
   "ms": 1
  },
  "score": {
-  "truth_score": 0.9011,
-  "weighted_truth_score": 0.8817,
-  "coverage": 0.9891,
+  "truth_score": 0.9111,
+  "weighted_truth_score": 0.9011,
+  "coverage": 0.9783,
   "counts": {
    "total": 92,
    "supported": 82,
-   "contradicted": 9,
-   "unverifiable": 1,
-   "decided": 91,
+   "contradicted": 8,
+   "unverifiable": 2,
+   "decided": 90,
    "contradicted_critical": 0
   },
   "by_severity": {
@@ -96,7 +96,7 @@
    },
    "major": {
     "supported": 0,
-    "contradicted": 2
+    "contradicted": 1
    },
    "minor": {
     "supported": 82,
@@ -111,8 +111,8 @@
    },
    "meta": {
     "supported": 4,
-    "contradicted": 4,
-    "unverifiable": 0
+    "contradicted": 3,
+    "unverifiable": 1
    },
    "api": {
     "supported": 10,
@@ -225,12 +225,22 @@
    "claim_quote": "Celery 5.5.x supports Django 2.2 LTS or newer versions.",
    "claim": "Celery 5.5.x supports Django 2.2 LTS or newer.",
    "class": "meta",
-   "verdict": "contradicted",
+   "verdict": "unverifiable",
    "original_verdict": "contradicted",
    "downgraded": null,
    "severity": "major",
    "confidence": "high",
-   "evidence": [
+   "evidence": [],
+   "rejected_evidence": [],
+   "rationale": "The Django extra requires Django 3.2.1 or newer, not 2.2.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true,
+   "review_outcome": "reclassified_unverifiable",
+   "reviewed_at": "2026-12-17",
+   "review_note": "Reclassified from contradicted to unverifiable on review. The sentence is scoped to Celery 5.5.x. The v5.5.0 tree's requirements/extras/django.txt read Django>=2.2.28, so the statement was true for that release. The scanned 5.7 tree requires Django>=3.2.1; the sentence is stale version guidance in the 5.7 docs, not a code contradiction at this snapshot. The model's cited evidence (requirements/extras/django.txt:1, Django>=3.2.1) is kept on this claim as review_original_evidence.",
+   "review_original_evidence": [
     {
      "path": "requirements/extras/django.txt",
      "kind": "config",
@@ -239,13 +249,7 @@
      "line_end": 1,
      "match": "exact"
     }
-   ],
-   "rejected_evidence": [],
-   "rationale": "The Django extra requires Django 3.2.1 or newer, not 2.2.",
-   "quote_match": "exact",
-   "source": "model",
-   "verifier": null,
-   "grounded": true
+   ]
   },
   {
    "id": "c0004",
@@ -3145,5 +3149,12 @@
    "verifier": null,
    "grounded": true
   }
- ]
+ ],
+ "review": {
+  "reviewed_at": "2026-12-17",
+  "reclassified": [
+   "c0003"
+  ],
+  "note": "Post-scan review checked every contradicted claim against its documentation context and code. Celery c0003 was reclassified from contradicted to unverifiable; the raw model verdict is preserved in original_verdict and raw-response.txt."
+ }
 }

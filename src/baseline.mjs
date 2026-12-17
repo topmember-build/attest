@@ -224,7 +224,7 @@ export async function runBaseline(outDir, opts = {}) {
   const ablation = {
     tool: 'attest',
     generated_at: new Date().toISOString(),
-    config: { model, effort, k, chunk_lines: Number(opts.chunkLines ?? 60), overlap: Number(opts.overlap ?? 12), batch: batchSize, sample_size: sampleSize, seed: Number(opts.seed ?? 42), index: 'BM25 over source+config+other files (docs and tests excluded), top-k chunks per claim, one model call per batch of claims' },
+    config: { model, effort, k, chunk_lines: Number(opts.chunkLines ?? 60), overlap: Number(opts.overlap ?? 12), batch: batchSize, concurrency, sample_size: sampleSize, seed: Number(opts.seed ?? 42), index: 'BM25 over source+config+other files (docs and tests excluded), top-k chunks per claim, one model call per batch of claims' },
     metrics,
     errors,
     rows

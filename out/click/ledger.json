@@ -3330,7 +3330,9 @@
    "quote_match": "exact",
    "source": "model",
    "verifier": null,
-   "grounded": true
+   "grounded": true,
+   "reviewed_at": "2026-12-17",
+   "review_note": "Review note: tests/test_options.py:385-395 runs the command with multiple=True, default=\"Yo\" and expects \"Error: Invalid value for '-a': Value must be an iterable.\" The quoted test line is the assertion message. A string default for a multiple option is rejected, not interpreted as a list of characters, so the finding stands. The model rationale was empty; this note records the check."
   },
   {
    "id": "c0092",

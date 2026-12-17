@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(metadataBaseUrl),
   title: "Attest: the truth score for repositories",
   description:
-    "Attest reads an entire repository in a single request to SubQ Savant (4M-token context) and checks every claim its docs make against its code. The result is one number: a Truth Score.",
+    "Attest reads an entire repository in a single request to SubQ Savant (4M-token context), extracts concrete claims from its docs, and checks each against its code. The result is one number: a Truth Score.",
   applicationName: "Attest",
   keywords: ["SubQ Savant", "long context", "documentation drift", "repository audit", "truth score"],
   openGraph: {
     title: "Attest: the truth score for repositories",
     description:
-      "Every repo makes promises about itself. Attest checks them against the code in one 4M-token request and returns a Truth Score, with a verbatim citation for every verdict.",
+      "Every repo makes promises about itself. Attest checks them against the code in one 4M-token request and returns a Truth Score, with a verbatim citation for every supported or contradicted verdict.",
     type: "website",
     images: [{ url: "og.png", width: 1200, height: 630, alt: "Attest: the truth score for repositories" }],
   },

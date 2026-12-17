@@ -63,6 +63,11 @@ export function AblationBlock({ ablation, ledger, compact = false }: { ablation:
         <Metric label="Overall agreement with full context" value={pct(m.overall_agreement, 0)} sub={`${m.baseline_missing} missing answers`} />
       </div>
 
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        Because tests are excluded from the index, these recall numbers are a lower bound on retrieval: tests often pin
+        the behavior, and click&rsquo;s only contradiction is established by a test the baseline never saw.
+      </p>
+
       {!compact && missed.length > 0 && (
         <details className="mt-6 group">
           <summary className="cursor-pointer select-none font-mono text-xs text-muted hover:text-ink">
