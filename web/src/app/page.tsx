@@ -215,7 +215,11 @@ export default function Home() {
           )}
           <p className="mt-3 font-mono text-[11px] text-faint">
             Ranked by Truth Score. Snapshot hashes, request usage and every grounded claim are published in each audit and
-            in the repository&rsquo;s <code>out/</code> folder.
+            in the repository&rsquo;s <code>out/</code> folder. One scan (Flask) was{" "}
+            <Link prefetch={false} href="/method/#held-back" className="underline decoration-line2 underline-offset-2 hover:text-ink">
+              held back after hand review
+            </Link>{" "}
+            found false positives; its ledger is in <code>held-back/flask/</code>.
           </p>
         </div>
       </section>

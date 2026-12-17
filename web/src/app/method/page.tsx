@@ -166,7 +166,7 @@ export default function MethodPage() {
               source and config files. Documentation and tests are excluded from the index. That is roughly 480 lines of
               code per claim versus millions of tokens in the full-context request.
             </li>
-            <li>It uses the same model, the same reasoning effort and the same verdict schema, and its evidence quotes are grounded the same way.</li>
+            <li>It uses the same model and the same verdict schema, and its evidence quotes are grounded the same way. Reasoning effort matches the scan except on <Code>requests</Code>, where the scan ran at <Code>low</Code> and the baseline at <Code>high</Code>; that gives the baseline the advantage.</li>
             <li>The sample is fixed and seeded: every contradicted claim up to half the sample, filled with random supported claims.</li>
           </ul>
           <p className="mt-4">
@@ -208,6 +208,7 @@ export default function MethodPage() {
             <li><strong className="text-ink">Claims come from documentation files.</strong> Docstrings, inline comments and CLI help text are treated as evidence or ignored, not extracted as claims, because they live inside the code and would multiply the ledger by thousands of low-value entries. A docstring that lies is missed by design and named here.</li>
             <li><strong className="text-ink">A contradiction can be a simplification.</strong> Documentation sometimes rounds a default or describes a recommended path. That is a disagreement at the snapshot, not proof of intent. Findings are phrased as disagreements.</li>
             <li><strong className="text-ink">The verdict is a model judgment, the quotes are facts.</strong> Grounding ensures a cited line exists and appears where claimed. Whether the citation actually settles the claim is visible to every reader in the ledger, and the top findings are hand-checked.</li>
+            <li id="held-back" className="scroll-mt-24"><strong className="text-ink">One scan was held back after review.</strong> A fifth scan, Flask, scored 98.0% (2 contradicted of 100 decided), but hand review found both of its major findings were false positives. The docs say <Code>DEBUG</Code> defaults to <Code>False</Code>; Attest cited <Code>default_config[&quot;DEBUG&quot;] = None</Code> and missed <Code>make_config()</Code>, which overwrites it with <Code>get_debug_flag()</Code> (<Code>False</Code> unless <Code>FLASK_DEBUG</Code> is set). The docs also say enabling <Code>SESSION_COOKIE_PARTITIONED</Code> implicitly enables <Code>SESSION_COOKIE_SECURE</Code>; Attest cited the two independent getters, but Flask passes both to Werkzeug, which sets <Code>secure = True</Code> whenever <Code>partitioned</Code> is true (<Code>werkzeug/http.py:1488</Code>). The ledger is in the repository under <Code>held-back/flask/</Code>; it is not on the leaderboard.</li>
             <li><strong className="text-ink">The corpus is a snapshot.</strong> Tarball snapshots of the default branch at scan time, pinned by a SHA-256 corpus hash over every packed file and its length. Re-running on the same snapshot reproduces the hash and the packing order.</li>
             <li><strong className="text-ink">Budget.</strong> Input is packed deterministically (docs first, then config, source, tests, other) into about 3.2M estimated tokens, leaving room for output under the 4M shared window. Files excluded for budget are listed in the manifest and flagged on the report.</li>
             <li><strong className="text-ink">Deterministic checks are narrow.</strong> The exact check covers broken relative markdown links only. reStructuredText links, dynamic includes and site-relative routes are not checked mechanically.</li>
@@ -217,19 +218,18 @@ export default function MethodPage() {
 
         <Section n="08" title="Reproduce it">
           <pre className="overflow-x-auto rounded-sm border border-ink bg-[#13120d] p-4 font-mono text-[12.5px] leading-relaxed text-[#e9e3d3]">
-{`# 1. clone
+{`# 1. clone (Node 20+, no dependencies)
 git clone ${SITE.repo}
 cd attest
-npm install
 
 # 2. set your SubQ API key (or save it to ~/.config/opencode/subq-api-key)
 export SUBQ_API_KEY=sk-...
 
 # 3. read a whole repo in one request
-node src/cli.mjs scan /path/to/repo --effort max --out out/my-repo
+node src/cli.mjs scan /path/to/repo --effort high --max-tokens 200000 --out out/my-repo
 
 # 4. retrieval ablation against the ledger
-node src/cli.mjs baseline out/my-repo
+node src/cli.mjs baseline out/my-repo --repo /path/to/repo --effort high --max-tokens 120000
 
 # 5. report
 node src/cli.mjs report out/my-repo`}

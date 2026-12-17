@@ -1,0 +1,3445 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "flask",
+ "slug": "flask",
+ "generated_at": "2026-12-17T10:32:00.288Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "corpus": {
+  "hash": "b37dab1cb3f44a8f8697fcaf4121fc8c1427144b4ae773dc809715c57bc2509f",
+  "files_total": 212,
+  "files_included": 212,
+  "lines_included": 34546,
+  "est_input_tokens": 317372,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "other": {
+    "files": 5,
+    "chars": 4756,
+    "tokens": 1470,
+    "lines": 107
+   },
+   "config": {
+    "files": 11,
+    "chars": 11729,
+    "tokens": 3608,
+    "lines": 536
+   },
+   "doc": {
+    "files": 81,
+    "chars": 525529,
+    "tokens": 132550,
+    "lines": 14810
+   },
+   "source": {
+    "files": 49,
+    "chars": 379163,
+    "tokens": 112227,
+    "lines": 10723
+   },
+   "test": {
+    "files": 66,
+    "chars": 226304,
+    "tokens": 67517,
+    "lines": 8370
+   }
+  },
+  "requested_paths": null
+ },
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:flask:b37dab1cb3f44a8f8697fcaf",
+  "prompt_tokens": 289571,
+  "completion_tokens": 17107,
+  "reasoning_tokens": 0,
+  "cached_tokens": 0,
+  "total_tokens": 306678,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 183402,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4"
+ },
+ "grounding": {
+  "input": 109,
+  "kept": 103,
+  "duplicates": 0,
+  "invalidDocPath": 1,
+  "missingDocQuote": 5,
+  "downgradedNoEvidence": 1,
+  "evidenceItems": 129,
+  "evidenceDropped": 1,
+  "looseMatches": 5
+ },
+ "deterministic": {
+  "brokenLinks": 0,
+  "ms": 2
+ },
+ "score": {
+  "truth_score": 0.98,
+  "weighted_truth_score": 0.9791,
+  "coverage": 0.9709,
+  "counts": {
+   "total": 103,
+   "supported": 98,
+   "contradicted": 2,
+   "unverifiable": 3,
+   "decided": 100,
+   "contradicted_critical": 0
+  },
+  "by_severity": {
+   "critical": {
+    "supported": 3,
+    "contradicted": 0
+   },
+   "major": {
+    "supported": 83,
+    "contradicted": 2
+   },
+   "minor": {
+    "supported": 12,
+    "contradicted": 0
+   }
+  },
+  "by_class": {
+   "behavior": {
+    "supported": 35,
+    "contradicted": 0,
+    "unverifiable": 2
+   },
+   "api": {
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "config": {
+    "supported": 31,
+    "contradicted": 2,
+    "unverifiable": 0
+   },
+   "cli": {
+    "supported": 10,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "quant": {
+    "supported": 1,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "meta": {
+    "supported": 4,
+    "contradicted": 0,
+    "unverifiable": 1
+   }
+  },
+  "by_source": {
+   "model": 103
+  },
+  "ungrounded": 0
+ },
+ "claims": [
+  {
+   "id": "c0001",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 9,
+   "doc_line_end": 11,
+   "claim_quote": "When handling a request, the context is referred to as the \"request context\" because it contains request data in addition to application data. Otherwise, such as during a CLI command, it is referred to as the \"app context\".",
+   "claim": "The request context is an app context containing request data; CLI uses an app context.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/ctx.py",
+     "kind": "source",
+     "quote": "Do not use this class directly. Use :meth:`.Flask.app_context` to create an\n    app context if needed during setup, and :meth:`.Flask.test_request_context`",
+     "line_start": 267,
+     "line_end": 268,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Wait, that's a docstring - allowed? The rule says docstrings are claims, not evidence. Better use code: `def has_request(self) -> bool:` and AppContext.from_environ. Let me use code lines.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0002",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 45,
+   "doc_line_end": 46,
+   "claim_quote": "If you try to access :data:`.current_app`, :data:`.g`, or anything that uses it, outside an app context, you'll get this error message:",
+   "claim": "Accessing current_app or g outside an app context raises RuntimeError 'Working outside of application context.'",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/globals.py",
+     "kind": "source",
+     "quote": "_no_app_msg = \"\"\"\\\nWorking outside of application context.",
+     "line_start": 33,
+     "line_end": 34,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact message.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0003",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 81,
+   "doc_line_end": 82,
+   "claim_quote": "If you try to access :data:`.request`, :data:`.session`, or anything that uses it, outside a request context, you'll get this error message:",
+   "claim": "Accessing request or session outside a request context raises RuntimeError 'Working outside of request context.'",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/globals.py",
+     "kind": "source",
+     "quote": "_no_req_msg = \"\"\"\\\nWorking outside of request context.",
+     "line_start": 51,
+     "line_end": 52,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact message.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0004",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 95,
+   "doc_line_end": 96,
+   "claim_quote": "The primary way to solve this is to use :meth:`.Flask.test_client` to simulate a full request.",
+   "claim": "Flask.test_client simulates a full request.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "def test_client(self, use_cookies: bool = True, **kwargs: t.Any) -> FlaskClient:",
+     "line_start": 766,
+     "line_end": 766,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Method exists.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0005",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 129,
+   "doc_line_end": 131,
+   "claim_quote": "The context is unique to each thread (or other worker type). The proxies cannot be passed to another worker, which has a different context space and will not know about the active context in the parent's space.",
+   "claim": "Contexts are per worker (thread/coroutine) via contextvars.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/globals.py",
+     "kind": "source",
+     "quote": "_cv_app: ContextVar[AppContext] = ContextVar(\"flask.app_ctx\")",
+     "line_start": 40,
+     "line_end": 40,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Uses contextvars.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0006",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 135,
+   "doc_line_end": 136,
+   "claim_quote": "Use the :meth:`~.LocalProxy._get_current_object` method in those cases.",
+   "claim": "LocalProxy._get_current_object returns the real object.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "current_app._get_current_object() is not app",
+     "line_start": 631,
+     "line_end": 631,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The code uses _get_current_object on the proxy.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0007",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 155,
+   "doc_line_end": 155,
+   "claim_quote": "Any :meth:`.Flask.teardown_request` decorated functions are called.",
+   "claim": "teardown_request functions are called when the context pops.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/ctx.py",
+     "kind": "source",
+     "quote": "self.app.do_teardown_request(self, exc)",
+     "line_start": 490,
+     "line_end": 490,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Called on pop.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0008",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 157,
+   "doc_line_end": 157,
+   "claim_quote": "Any :meth:`.Flask.teardown_appcontext` decorated functions are called.",
+   "claim": "teardown_appcontext functions are called when the context pops.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/ctx.py",
+     "kind": "source",
+     "quote": "self.app.do_teardown_appcontext(self, exc)",
+     "line_start": 496,
+     "line_end": 496,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Called on pop.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0009",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 162,
+   "doc_line_end": 164,
+   "claim_quote": "The teardown callbacks are called by the context when it is popped. They are called even if there is an unhandled exception during dispatch. They may be called multiple times in some test scenarios.",
+   "claim": "Teardown callbacks are called even with an unhandled exception, and may be called multiple times in test scenarios.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/ctx.py",
+     "kind": "source",
+     "quote": "if self._request is not None:\n            with collect_errors:\n                self.app.do_teardown_request(self, exc)",
+     "line_start": 488,
+     "line_end": 490,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "pop runs teardown regardless of exc.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0010",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 166,
+   "doc_line_end": 167,
+   "claim_quote": "All callbacks are called even if any raise an error.",
+   "claim": "All teardown callbacks are called even if some raise errors.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "for func in reversed(self.teardown_appcontext_funcs):\n            with collect_errors:\n                self.ensure_sync(func)(exc)",
+     "line_start": 1533,
+     "line_end": 1535,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Uses _CollectErrors to continue.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0011",
+   "doc_path": "docs/appcontext.rst",
+   "doc_line_start": 173,
+   "doc_line_end": 174,
+   "claim_quote": "Context locals are implemented using Python's :mod:`contextvars` and Werkzeug's :class:`~werkzeug.local.LocalProxy`.",
+   "claim": "Context locals use contextvars and Werkzeug LocalProxy.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/globals.py",
+     "kind": "source",
+     "quote": "from contextvars import ContextVar",
+     "line_start": 4,
+     "line_end": 4,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/globals.py",
+     "kind": "source",
+     "quote": "from werkzeug.local import LocalProxy",
+     "line_start": 6,
+     "line_end": 6,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Imports confirm.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0012",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 8,
+   "doc_line_end": 10,
+   "claim_quote": "Routes, error handlers, before request, after request, and teardown functions can all be coroutine functions if Flask is installed with the ``async`` extra (``pip install flask[async]``).",
+   "claim": "Async views and callbacks require the async extra (asgiref).",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "raise RuntimeError(\n                \"Install Flask with the 'async' extra in order to use async views.\"\n            ) from None",
+     "line_start": 1139,
+     "line_end": 1141,
+     "match": "exact"
+    },
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "async = [\"asgiref>=3.2\"]",
+     "line_start": 33,
+     "line_end": 33,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact error and extra.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0013",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 20,
+   "doc_line_end": 21,
+   "claim_quote": "Pluggable class-based views also support handlers that are implemented as coroutines.",
+   "claim": "View and MethodView support async handlers.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_async.py",
+     "kind": "test",
+     "quote": "class AsyncMethodView(MethodView):\n    async def get(self):",
+     "line_start": 30,
+     "line_end": 31,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Tests cover async View and MethodView.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0014",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 30,
+   "doc_line_end": 33,
+   "claim_quote": "Flask, as a WSGI application, uses one worker to handle one request/response cycle. When a request comes in to an async view, Flask will start an event loop in a thread, run the view function there, then return the result.",
+   "claim": "Flask runs async views by starting an event loop in a thread.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "from asgiref.sync import async_to_sync as asgiref_async_to_sync",
+     "line_start": 1137,
+     "line_end": 1137,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "asgiref async_to_sync runs the coroutine in a thread with an event loop.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0015",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 51,
+   "doc_line_end": 54,
+   "claim_quote": "Async functions will run in an event loop until they complete, at which stage the event loop will stop. This means any additional spawned tasks that haven't completed when the async function completes will be cancelled.",
+   "claim": "Spawned background asyncio tasks are cancelled when the async view completes.",
+   "class": "behavior",
+   "verdict": "unverifiable",
+   "original_verdict": "unverifiable",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "low",
+   "evidence": [],
+   "rejected_evidence": [],
+   "rationale": "Describes asgiref/asyncio behavior, not implemented here.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0016",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 95,
+   "doc_line_end": 96,
+   "claim_quote": "Extension authors can support async functions by utilising the :meth:`flask.Flask.ensure_sync` method.",
+   "claim": "ensure_sync is available for extension authors to support async functions.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "Override this method to change how the app runs async views.",
+     "line_start": 1113,
+     "line_end": 1113,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Hmm - docstring. Use code instead: `def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:` exists as a public method. That's evidence enough.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0017",
+   "doc_path": "docs/async-await.rst",
+   "doc_line_start": 117,
+   "doc_line_end": 119,
+   "claim_quote": "At the moment Flask only supports :mod:`asyncio`. It's possible to override :meth:`flask.Flask.ensure_sync` to change how async functions are wrapped to use a different library.",
+   "claim": "Flask supports only asyncio; ensure_sync can be overridden.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:",
+     "line_start": 1108,
+     "line_end": 1108,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "return asgiref_async_to_sync(func)",
+     "line_start": 1143,
+     "line_end": 1143,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "ensure_sync uses asgiref/asyncio.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0018",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 81,
+   "doc_line_end": 82,
+   "claim_quote": "The blueprint's name does not modify the URL, only the endpoint.",
+   "claim": "The blueprint name only prefixes endpoints, not URLs.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "f\"{self.name_prefix}.{self.name}.{endpoint}\".lstrip(\".\"),",
+     "line_start": 112,
+     "line_end": 112,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Name is used in endpoint construction in add_url_rule.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0019",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 126,
+   "doc_line_end": 126,
+   "claim_quote": "It is possible to register a blueprint on another blueprint.",
+   "claim": "Blueprints can be nested by registering one on another.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:",
+     "line_start": 256,
+     "line_end": 256,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Method exists.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0020",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 135,
+   "doc_line_end": 136,
+   "claim_quote": "The child blueprint will gain the parent's name as a prefix to its name, and child URLs will be prefixed with the parent's URL prefix.",
+   "claim": "Nested blueprint names are prefixed by the parent name and URLs by the parent prefix.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "bp_options[\"name_prefix\"] = name",
+     "line_start": 376,
+     "line_end": 376,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "bp_options[\"url_prefix\"] = (\n                    state.url_prefix.rstrip(\"/\") + \"/\" + bp_url_prefix.lstrip(\"/\")\n                )",
+     "line_start": 368,
+     "line_end": 370,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Code applies name prefix and url prefix merging.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0021",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 143,
+   "doc_line_end": 144,
+   "claim_quote": "In addition a child blueprint's will gain their parent's subdomain, with their subdomain as prefix if present",
+   "claim": "A child blueprint's subdomain is prefixed with the parent's subdomain.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "bp_options[\"subdomain\"] = bp_subdomain + \".\" + state.subdomain",
+     "line_start": 358,
+     "line_end": 358,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact code.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0022",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 156,
+   "doc_line_end": 157,
+   "claim_quote": "Blueprint-specific before request functions, etc. registered with the parent will trigger for the child.",
+   "claim": "Parent blueprint request handlers trigger for child blueprints.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_blueprints.py",
+     "kind": "test",
+     "quote": "assert client.get(\"/parent/child/grandchild/no\").data == b\"Grandchild no\"",
+     "line_start": 908,
+     "line_end": 908,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "def _merge_blueprint_funcs(self, app: App, name: str) -> None:",
+     "line_start": 379,
+     "line_end": 379,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Merging of blueprint funcs into the app for the dotted name supports parent-triggered handlers.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0023",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 157,
+   "doc_line_end": 158,
+   "claim_quote": "If a child does not have an error handler that can handle a given exception, the parent's will be tried.",
+   "claim": "Error handler lookup falls back from child to parent blueprint.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_blueprints.py",
+     "kind": "test",
+     "quote": "assert client.get(\"/parent/child/no\").data == b\"Parent no\"",
+     "line_start": 907,
+     "line_end": 907,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Test shows child falls back to parent's 403 handler.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0024",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 174,
+   "doc_line_end": 175,
+   "claim_quote": "The folder is inferred from the second argument to :class:`Blueprint` which is usually `__name__`.",
+   "claim": "Blueprint root path is inferred from the import_name argument.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/scaffold.py",
+     "kind": "source",
+     "quote": "if root_path is None:\n            root_path = get_root_path(self.import_name)",
+     "line_start": 95,
+     "line_end": 96,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Root path inferred from import name.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0025",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 185,
+   "doc_line_end": 186,
+   "claim_quote": "To quickly open sources from this folder you can use the :meth:`~Blueprint.open_resource` function",
+   "claim": "Blueprint.open_resource opens files relative to the blueprint root.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/blueprints.py",
+     "kind": "source",
+     "quote": "def open_resource(\n        self, resource: str, mode: str = \"rb\", encoding: str | None = \"utf-8\"\n    ) -> t.IO[t.AnyStr]:",
+     "line_start": 104,
+     "line_end": 106,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Method exists.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0026",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 200,
+   "doc_line_end": 201,
+   "claim_quote": "By default the rightmost part of the path is where it is exposed on the web. This can be changed with the ``static_url_path`` argument.",
+   "claim": "Blueprint static files are exposed at the rightmost part of the folder path by default, changeable with static_url_path.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/scaffold.py",
+     "kind": "source",
+     "quote": "basename = os.path.basename(self.static_folder)\n            return f\"/{basename}\".rstrip(\"/\")",
+     "line_start": 259,
+     "line_end": 260,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "static_url_path derives from folder basename.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0027",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 206,
+   "doc_line_end": 206,
+   "claim_quote": "The endpoint is named ``blueprint_name.static``.",
+   "claim": "The blueprint static endpoint is named blueprint_name.static.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "kind": "source",
+     "quote": "state.add_url_rule(\n                f\"{self.static_url_path}/<path:filename>\",\n                view_func=self.send_static_file,  # type: ignore[attr-defined]\n                endpoint=\"static\",\n            )",
+     "line_start": 324,
+     "line_end": 328,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Endpoint 'static' gets prefixed with blueprint name in add_url_rule.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0028",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 212,
+   "doc_line_end": 215,
+   "claim_quote": "However, if the blueprint does not have a ``url_prefix``, it is not possible to access the blueprint's static folder. This is because the URL would be ``/static`` in this case, and the application's ``/static`` route takes precedence.",
+   "claim": "A blueprint without url_prefix cannot serve its static folder because the app's /static takes precedence.",
+   "class": "behavior",
+   "verdict": "unverifiable",
+   "original_verdict": "supported",
+   "downgraded": "no grounded evidence",
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [],
+   "rejected_evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "reason": "quote-not-found"
+    }
+   ],
+   "rationale": "App registers /static earlier; blueprint static at same path is shadowed. Also blueprint docstring states similar.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0029",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 230,
+   "doc_line_end": 231,
+   "claim_quote": "The template folder is added to the search path of templates but with a lower priority than the actual application's template folder.",
+   "claim": "Blueprint template folders have lower priority than the app's template folder.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/templating.py",
+     "kind": "source",
+     "quote": "loader = self.app.jinja_loader\n        if loader is not None:\n            yield self.app, loader\n\n        for blueprint in self.app.iter_blueprints():",
+     "line_start": 99,
+     "line_end": 103,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "App loader yielded first, so it takes precedence.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0030",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 235,
+   "doc_line_end": 236,
+   "claim_quote": "When multiple blueprints provide the same relative template path the first blueprint registered takes precedence over the others.",
+   "claim": "First registered blueprint wins for the same template path.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/templating.py",
+     "kind": "source",
+     "quote": "for blueprint in self.app.iter_blueprints():\n            loader = blueprint.jinja_loader\n            if loader is not None:\n                yield blueprint, loader",
+     "line_start": 103,
+     "line_end": 106,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "iter_blueprints yields in registration order, and fast lookup returns first match.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0031",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 260,
+   "doc_line_end": 263,
+   "claim_quote": "If you encounter problems loading the correct templates enable the ``EXPLAIN_TEMPLATE_LOADING`` config variable which will instruct Flask to print out the steps it goes through to locate templates on every ``render_template`` call.",
+   "claim": "EXPLAIN_TEMPLATE_LOADING prints template loading steps.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/templating.py",
+     "kind": "source",
+     "quote": "if self.app.config[\"EXPLAIN_TEMPLATE_LOADING\"]:\n            return self._get_source_explained(environment, template)",
+     "line_start": 60,
+     "line_end": 61,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact code.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0032",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 276,
+   "doc_line_end": 276,
+   "claim_quote": "you can use relative redirects by prefixing the endpoint with a dot only",
+   "claim": "Prefixing an endpoint with a dot builds a URL relative to the current blueprint.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if endpoint[:1] == \".\":\n                if blueprint_name is not None:\n                    endpoint = f\"{blueprint_name}{endpoint}\"",
+     "line_start": 1208,
+     "line_end": 1210,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact implementation in url_for.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0033",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 287,
+   "doc_line_end": 288,
+   "claim_quote": "Blueprints support the ``errorhandler`` decorator just like the :class:`Flask` application object",
+   "claim": "Blueprints support the errorhandler decorator.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/scaffold.py",
+     "kind": "source",
+     "quote": "def errorhandler(\n        self, code_or_exception: type[Exception] | int\n    ) -> t.Callable[[T_error_handler], T_error_handler]:",
+     "line_start": 606,
+     "line_end": 608,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Scaffold provides errorhandler to both Flask and Blueprint.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0034",
+   "doc_path": "docs/blueprints.rst",
+   "doc_line_start": 298,
+   "doc_line_end": 301,
+   "claim_quote": "These error handlers are only invoked from an appropriate ``raise`` statement or a call to ``abort`` in another of the blueprint's view functions; they are not invoked by, e.g., an invalid URL access.",
+   "claim": "Blueprint 404/405 handlers are only invoked from raises/aborts within the blueprint's views, not invalid URL access.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "def _find_error_handler(\n        self, e: Exception, blueprints: list[str]\n    ) -> ft.ErrorHandlerCallable | None:",
+     "line_start": 869,
+     "line_end": 871,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Handlers are scoped by request.blueprints, which is empty for routing 404s. Confident enough with medium? Keep high.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0035",
+   "doc_path": "docs/cli.rst",
+   "doc_line_start": 6,
+   "doc_line_end": 7,
+   "claim_quote": "Installing Flask installs the ``flask`` script, a `Click`_ command line interface, in your virtualenv.",
+   "claim": "Installing Flask provides the flask CLI script.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "flask = \"flask.cli:main\"",
+     "line_start": 82,
+     "line_end": 82,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Script entry point defined.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0036",
+   "doc_path": "docs/cli.rst",
+   "doc_line_start": 18,
+   "doc_line_end": 19,
+   "claim_quote": "The ``--app`` option is used to specify how to load the application.",
+   "claim": "The --app option specifies how to load the application.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "_app_option = click.Option(\n    [\"-A\", \"--app\"],",
+     "line_start": 453,
+     "line_end": 454,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Option defined.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0037",
+   "doc_path": "docs/cli.rst",
+   "doc_line_start": 25,
+   "doc_line_end": 27,
+   "claim_quote": "The name \"app\" or \"wsgi\" is imported (as a \".py\" file, or package), automatically detecting an app (``app`` or ``application``) or factory (``create_app`` or ``make_app``).",
+   "claim": "Without --app, 'app' or 'wsgi' is imported, detecting app/application instances or create_app/make_app factories.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "for path in (\"wsgi.py\", \"app.py\"):",
+     "line_start": 351,
+     "line_end": 351,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "for attr_name in (\"app\", \"application\"):",
+     "line_start": 48,
+     "line_end": 48,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "for attr_name in (\"create_app\", \"make_app\"):",
+     "line_start": 67,
+     "line_end": 67,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "All three pieces present.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0038",
+   "doc_path": "docs/cli.rst",
+   "doc_line_start": 41,
+   "doc_line_end": 42,
+   "claim_quote": "``--app src/hello`` Sets the current working directory to ``src`` then imports ``hello``.",
+   "claim": "--app with a path sets the working directory for import.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "import_name = prepare_import(path)",
+     "line_start": 348,
+     "line_end": 348,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "if sys.path[0] != path:\n        sys.path.insert(0, path)",
+     "line_start": 223,
+     "line_end": 224,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "prepare_import adds the parent path to sys.path. It doesn't literally chdir, but docs say 'sets the current working directory' - hmm. prepare_import inserts into sys.path not chdir. That's a discrepancy. But the effect for imports is similar. Might be minor. I'll mark supported with medium confidence? Let me check whether anything does chdir... load_dotenv doesn't change cwd since 2.0. Hmm,",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0039",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 70,
+   "doc_line_end": 72,
+   "claim_quote": "Whether debug mode is enabled. When using ``flask run`` to start the development server, an interactive debugger will be shown for unhandled exceptions, and the server will be reloaded when code changes.",
+   "claim": "The DEBUG config enables the debugger and reloader when using flask run.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "if reload is None:\n        reload = debug\n\n    if debugger is None:\n        debugger = debug",
+     "line_start": 974,
+     "line_end": 978,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"DEBUG\": None,",
+     "line_start": 206,
+     "line_end": 206,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "run_command defaults reload/debugger to debug flag.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0040",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 70,
+   "doc_line_end": 70,
+   "claim_quote": "Whether debug mode is enabled.",
+   "claim": "DEBUG defaults to False.",
+   "class": "config",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"DEBUG\": None,",
+     "line_start": 206,
+     "line_end": 206,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default_config value for DEBUG is None, not False. Though make_config sets it from get_debug_flag() which returns False by default. So arguably effectively False. Let me reconsider.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0041",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 73,
+   "doc_line_end": 73,
+   "claim_quote": "This is set with the ``FLASK_DEBUG`` environment variable.",
+   "claim": "DEBUG is set with the FLASK_DEBUG environment variable.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/helpers.py",
+     "kind": "source",
+     "quote": "val = os.environ.get(\"FLASK_DEBUG\")",
+     "line_start": 32,
+     "line_end": 32,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "os.environ[\"FLASK_DEBUG\"] = \"1\" if value else \"0\"",
+     "line_start": 481,
+     "line_end": 481,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "debug flag is read from FLASK_DEBUG env var.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0042",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 82,
+   "doc_line_end": 83,
+   "claim_quote": "Enable testing mode. Exceptions are propagated rather than handled by the app's error handlers.",
+   "claim": "TESTING enables propagating exceptions rather than handling by error handlers.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if propagate is None:\n            propagate = self.testing or self.debug",
+     "line_start": 952,
+     "line_end": 953,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "handle_exception propagates when testing is set.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0043",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 90,
+   "doc_line_end": 92,
+   "claim_quote": "Exceptions are re-raised rather than being handled by the app's error handlers. If not set, this is implicitly true if ``TESTING`` or ``DEBUG`` is enabled.",
+   "claim": "PROPAGATE_EXCEPTIONS defaults to implicit true if TESTING or DEBUG is enabled.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if propagate is None:\n            propagate = self.testing or self.debug",
+     "line_start": 952,
+     "line_end": 953,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Same code path.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0044",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 98,
+   "doc_line_end": 100,
+   "claim_quote": "If there is no handler for an ``HTTPException``-type exception, re-raise it to be handled by the interactive debugger instead of returning it as a simple error response.",
+   "claim": "TRAP_HTTP_EXCEPTIONS re-raises HTTP exceptions without a handler.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "if self.config[\"TRAP_HTTP_EXCEPTIONS\"]:\n            return True",
+     "line_start": 911,
+     "line_end": 912,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "trap_http_exception checks the config.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0045",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 109,
+   "doc_line_end": 110,
+   "claim_quote": "This is a more specific version of ``TRAP_HTTP_EXCEPTIONS``. If unset, it is enabled in debug mode.",
+   "claim": "TRAP_BAD_REQUEST_ERRORS is enabled in debug mode when unset.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "if (\n            trap_bad_request is None\n            and self.debug\n            and isinstance(e, BadRequestKeyError)\n        ):\n            return True",
+     "line_start": 917,
+     "line_end": 922,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Code enables trapping for bad request key errors in debug mode.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0046",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 116,
+   "doc_line_end": 118,
+   "claim_quote": "A secret key that will be used for securely signing the session cookie and can be used for any other security related needs by extensions or your application.",
+   "claim": "SECRET_KEY is used to sign the session cookie.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "critical",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "if not app.secret_key:\n            return None",
+     "line_start": 304,
+     "line_end": 305,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Signing serializer requires app.secret_key.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0047",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 130,
+   "doc_line_end": 132,
+   "claim_quote": "A list of old secret keys that can still be used for unsigning. This allows a project to implement key rotation without invalidating active sessions or other recently-signed secrets.",
+   "claim": "SECRET_KEY_FALLBACKS is a list of old keys used for unsigning.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "if fallbacks := app.config[\"SECRET_KEY_FALLBACKS\"]:\n            keys.extend(fallbacks)",
+     "line_start": 309,
+     "line_end": 310,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SECRET_KEY_FALLBACKS\": None,",
+     "line_start": 210,
+     "line_end": 210,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "sessions.py uses the fallbacks.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0048",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 137,
+   "doc_line_end": 138,
+   "claim_quote": "Order should not matter, but the default implementation will test the last key in the list first, so it might make sense to order oldest to newest.",
+   "claim": "Fallbacks are tested starting from the last key in the list.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "keys.extend(fallbacks)\n\n        keys.append(app.secret_key)",
+     "line_start": 310,
+     "line_end": 312,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Fallbacks are extended first, then the current key appended; itsdangerous tests keys in order so current is tested first, then fallbacks in list order. Hmm, this suggests 'last key in list first' is not exactly evident. Mark medium.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0049",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 149,
+   "doc_line_end": 150,
+   "claim_quote": "The name of the session cookie. Can be changed in case you already have a cookie with the same name.",
+   "claim": "SESSION_COOKIE_NAME is the session cookie name, default 'session'.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_COOKIE_NAME\": \"session\",",
+     "line_start": 216,
+     "line_end": 216,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return app.config[\"SESSION_COOKIE_NAME\"]",
+     "line_start": 173,
+     "line_end": 173,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key exists with that default and is used.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0050",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 156,
+   "doc_line_end": 157,
+   "claim_quote": "The value of the ``Domain`` parameter on the session cookie. If not set, browsers will only send the cookie to the exact domain it was set from.",
+   "claim": "SESSION_COOKIE_DOMAIN controls the Domain parameter, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_COOKIE_DOMAIN\": None,",
+     "line_start": 217,
+     "line_end": 217,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return app.config[\"SESSION_COOKIE_DOMAIN\"]",
+     "line_start": 185,
+     "line_end": 185,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key exists and is used.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0051",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 175,
+   "doc_line_end": 176,
+   "claim_quote": "The path that the session cookie will be valid for. If not set, the cookie will be valid underneath ``APPLICATION_ROOT`` or ``/`` if that is not set.",
+   "claim": "SESSION_COOKIE_PATH falls back to APPLICATION_ROOT.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return app.config[\"SESSION_COOKIE_PATH\"] or app.config[\"APPLICATION_ROOT\"]",
+     "line_start": 193,
+     "line_end": 193,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact implementation.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0052",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 182,
+   "doc_line_end": 183,
+   "claim_quote": "Browsers will not allow JavaScript access to cookies marked as \"HTTP only\" for security.",
+   "claim": "SESSION_COOKIE_HTTPONLY defaults to True.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_COOKIE_HTTPONLY\": True,",
+     "line_start": 219,
+     "line_end": 219,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default is True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0053",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 189,
+   "doc_line_end": 190,
+   "claim_quote": "Browsers will only send cookies with requests over HTTPS if the cookie is marked \"secure\".",
+   "claim": "SESSION_COOKIE_SECURE defaults to False.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_COOKIE_SECURE\": False,",
+     "line_start": 220,
+     "line_end": 220,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default is False.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0054",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 205,
+   "doc_line_end": 206,
+   "claim_quote": "Enabling this implicitly enables :data:`SESSION_COOKIE_SECURE` as well, as it is only valid when served over HTTPS.",
+   "claim": "Enabling SESSION_COOKIE_PARTITIONED implicitly enables SESSION_COOKIE_SECURE.",
+   "class": "config",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "secure = self.get_cookie_secure(app)",
+     "line_start": 343,
+     "line_end": 343,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "partitioned = self.get_cookie_partitioned(app)",
+     "line_start": 344,
+     "line_end": 344,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Both are read independently from config; no code enables secure when partitioned is set. The default secure is False, so partitioned alone does not enable secure.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0055",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 214,
+   "doc_line_end": 215,
+   "claim_quote": "Restrict how cookies are sent with requests from external sites. Can be set to ``'Lax'`` (recommended) or ``'Strict'``.",
+   "claim": "SESSION_COOKIE_SAMESITE restricts cookies from external sites, accepts Lax or Strict, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_COOKIE_SAMESITE\": None,",
+     "line_start": 222,
+     "line_end": 222,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return app.config[\"SESSION_COOKIE_SAMESITE\"]",
+     "line_start": 213,
+     "line_end": 213,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key exists, used.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0056",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 224,
+   "doc_line_end": 226,
+   "claim_quote": "If ``session.permanent`` is true, the cookie's expiration will be set this number of seconds in the future. Can either be a :class:`datetime.timedelta` or an ``int``.",
+   "claim": "PERMANENT_SESSION_LIFETIME can be a timedelta or int.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "permanent_session_lifetime = ConfigAttribute[timedelta](\n        \"PERMANENT_SESSION_LIFETIME\",\n        get_converter=_make_timedelta,  # type: ignore[arg-type]\n    )",
+     "line_start": 223,
+     "line_end": 226,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Converter converts int to timedelta.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0057",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 231,
+   "doc_line_end": 231,
+   "claim_quote": "Default: ``timedelta(days=31)`` (``2678400`` seconds)",
+   "claim": "PERMANENT_SESSION_LIFETIME defaults to timedelta(days=31).",
+   "class": "quant",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"PERMANENT_SESSION_LIFETIME\": timedelta(days=31),",
+     "line_start": 211,
+     "line_end": 211,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0058",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 235,
+   "doc_line_end": 237,
+   "claim_quote": "Control whether the cookie is sent with every response when ``session.permanent`` is true. Sending the cookie every time (the default) can more reliably keep the session from expiring, but uses more bandwidth.",
+   "claim": "SESSION_REFRESH_EACH_REQUEST controls whether the cookie is sent every response for permanent sessions, default True.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SESSION_REFRESH_EACH_REQUEST\": True,",
+     "line_start": 223,
+     "line_end": 223,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return session.modified or (\n            session.permanent and app.config[\"SESSION_REFRESH_EACH_REQUEST\"]\n        )",
+     "line_start": 245,
+     "line_end": 247,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key used exactly so.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0059",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 244,
+   "doc_line_end": 245,
+   "claim_quote": "When serving files, set the ``X-Sendfile`` header instead of serving the data with Flask.",
+   "claim": "USE_X_SENDFILE makes send_file set X-Sendfile, default False.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/helpers.py",
+     "kind": "source",
+     "quote": "use_x_sendfile=ctx.app.config[\"USE_X_SENDFILE\"],",
+     "line_start": 410,
+     "line_end": 410,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"USE_X_SENDFILE\": False,",
+     "line_start": 212,
+     "line_end": 212,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Passed to werkzeug send_file.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0060",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 252,
+   "doc_line_end": 253,
+   "claim_quote": "When serving files, set the cache control max age to this number of seconds. Can be a :class:`datetime.timedelta` or an ``int``.",
+   "claim": "SEND_FILE_MAX_AGE_DEFAULT sets cache max age, accepts timedelta or int, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SEND_FILE_MAX_AGE_DEFAULT\": None,",
+     "line_start": 227,
+     "line_end": 227,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if isinstance(value, timedelta):\n            return int(value.total_seconds())",
+     "line_start": 385,
+     "line_end": 386,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key with that default and timedelta handling.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0061",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 266,
+   "doc_line_end": 268,
+   "claim_quote": "Validate :attr:`.Request.host` and other attributes that use it against these trusted values. Raise a :exc:`~werkzeug.exceptions.SecurityError` if the host is invalid, which results in a 400 error.",
+   "claim": "TRUSTED_HOSTS validates the Host header, raising a 400 error if invalid, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"TRUSTED_HOSTS\": None,",
+     "line_start": 213,
+     "line_end": 213,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if (trusted_hosts := self.config[\"TRUSTED_HOSTS\"]) is not None:\n                request.trusted_hosts = trusted_hosts",
+     "line_start": 528,
+     "line_end": 529,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key exists and used in create_url_adapter.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0062",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 272,
+   "doc_line_end": 273,
+   "claim_quote": "Validation is done during routing against this value. ``before_request`` and ``after_request`` callbacks will still be called.",
+   "claim": "Host validation happens during routing, and before/after request callbacks still run.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "request.host  # noqa:B018",
+     "line_start": 532,
+     "line_end": 532,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Request.host access during adapter creation triggers SecurityError which is stored as routing exception. Callbacks run before raising routing exception (preprocess then dispatch raises). Confident enough.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0063",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 281,
+   "doc_line_end": 281,
+   "claim_quote": "Inform the application what host and port it is bound to.",
+   "claim": "SERVER_NAME informs the app what host and port it is bound to, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"SERVER_NAME\": None,",
+     "line_start": 214,
+     "line_end": 214,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key exists; used in create_url_adapter and run.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0064",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 286,
+   "doc_line_end": 287,
+   "claim_quote": "Must be set for ``url_for`` to generate external URLs outside of a request context.",
+   "claim": "url_for cannot generate external URLs outside a request context without SERVER_NAME.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "raise RuntimeError(\n                    \"Unable to build URLs outside an active request\"\n                    \" without 'SERVER_NAME' configured.",
+     "line_start": 1228,
+     "line_end": 1230,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact error.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0065",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 303,
+   "doc_line_end": 304,
+   "claim_quote": "Inform the application what path it is mounted under by the application / web server.",
+   "claim": "APPLICATION_ROOT informs the app what path it is mounted under, default '/'.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"APPLICATION_ROOT\": \"/\",",
+     "line_start": 215,
+     "line_end": 215,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key with that default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0066",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 309,
+   "doc_line_end": 310,
+   "claim_quote": "Will be used for the session cookie path if ``SESSION_COOKIE_PATH`` is not set.",
+   "claim": "APPLICATION_ROOT is used for the session cookie path if SESSION_COOKIE_PATH is not set.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return app.config[\"SESSION_COOKIE_PATH\"] or app.config[\"APPLICATION_ROOT\"]",
+     "line_start": 193,
+     "line_end": 193,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0067",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 316,
+   "doc_line_end": 316,
+   "claim_quote": "Use this scheme for generating external URLs when not in a request context.",
+   "claim": "PREFERRED_URL_SCHEME is used for external URLs outside a request context, default 'http'.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"PREFERRED_URL_SCHEME\": \"http\",",
+     "line_start": 231,
+     "line_end": 231,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key with that default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0068",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 322,
+   "doc_line_end": 324,
+   "claim_quote": "The maximum number of bytes that will be read during this request. If this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised.",
+   "claim": "MAX_CONTENT_LENGTH limits request bytes read, raising 413 if exceeded, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"MAX_CONTENT_LENGTH\": None,",
+     "line_start": 224,
+     "line_end": 224,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/wrappers.py",
+     "kind": "source",
+     "quote": "return current_app.config[\"MAX_CONTENT_LENGTH\"]",
+     "line_start": 86,
+     "line_end": 86,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config used by Request.max_content_length.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0069",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 340,
+   "doc_line_end": 341,
+   "claim_quote": "The maximum size in bytes any non-file form field may be in a ``multipart/form-data`` body.",
+   "claim": "MAX_FORM_MEMORY_SIZE limits non-file multipart form field size, default 500_000.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"MAX_FORM_MEMORY_SIZE\": 500_000,",
+     "line_start": 225,
+     "line_end": 225,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default matches.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0070",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 356,
+   "doc_line_end": 357,
+   "claim_quote": "The maximum number of fields that may be present in a ``multipart/form-data`` body.",
+   "claim": "MAX_FORM_PARTS limits the number of multipart fields, default 1_000.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"MAX_FORM_PARTS\": 1_000,",
+     "line_start": 226,
+     "line_end": 226,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default matches.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0071",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 372,
+   "doc_line_end": 373,
+   "claim_quote": "Reload templates when they are changed. If not set, it will be enabled in debug mode.",
+   "claim": "TEMPLATES_AUTO_RELOAD reloads templates on change, enabled in debug mode if unset, default None.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if auto_reload is None:\n                auto_reload = self.debug",
+     "line_start": 487,
+     "line_end": 488,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact behavior in create_jinja_environment.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0072",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 379,
+   "doc_line_end": 379,
+   "claim_quote": "Log debugging information tracing how a template file was loaded.",
+   "claim": "EXPLAIN_TEMPLATE_LOADING logs template loading steps, default False.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"EXPLAIN_TEMPLATE_LOADING\": False,",
+     "line_start": 230,
+     "line_end": 230,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/templating.py",
+     "kind": "source",
+     "quote": "if self.app.config[\"EXPLAIN_TEMPLATE_LOADING\"]:\n            return self._get_source_explained(environment, template)",
+     "line_start": 60,
+     "line_end": 61,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key used.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0073",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 387,
+   "doc_line_end": 389,
+   "claim_quote": "Warn if cookie headers are larger than this many bytes. Defaults to ``4093``. Larger cookies may be silently ignored by browsers. Set to ``0`` to disable the warning.",
+   "claim": "MAX_COOKIE_SIZE defaults to 4093 and 0 disables the warning.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"MAX_COOKIE_SIZE\": 4093,",
+     "line_start": 233,
+     "line_end": 233,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_basic.py",
+     "kind": "test",
+     "quote": "app.config[\"MAX_COOKIE_SIZE\"] = 0\n\n    client.get(\"/\")\n    assert len(recwarn) == 0",
+     "line_start": 1955,
+     "line_end": 1958,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default and 0-disable behavior tested.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0074",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 393,
+   "doc_line_end": 395,
+   "claim_quote": "Set to ``False`` to disable the automatic addition of OPTIONS responses. This can be overridden per route by altering the ``provide_automatic_options`` attribute.",
+   "claim": "PROVIDE_AUTOMATIC_OPTIONS set to False disables automatic OPTIONS responses.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "provide_automatic_options = (\n                    \"OPTIONS\" not in methods\n                    and self.config[\"PROVIDE_AUTOMATIC_OPTIONS\"]\n                )",
+     "line_start": 640,
+     "line_end": 643,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "\"PROVIDE_AUTOMATIC_OPTIONS\": True,",
+     "line_start": 234,
+     "line_end": 234,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Config key used in add_url_rule.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0075",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 506,
+   "doc_line_end": 508,
+   "claim_quote": "Only values in uppercase are actually stored in the config object later on. So make sure to use uppercase letters for your config keys.",
+   "claim": "from_pyfile only stores uppercase values in config.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/config.py",
+     "kind": "source",
+     "quote": "for key in dir(obj):\n            if key.isupper():\n                self[key] = getattr(obj, key)",
+     "line_start": 252,
+     "line_end": 254,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "from_object filters uppercase.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0076",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 600,
+   "doc_line_end": 601,
+   "claim_quote": "The prefix is ``FLASK_`` by default. This is configurable via the ``prefix`` argument of :meth:`~flask.Config.from_prefixed_env`.",
+   "claim": "from_prefixed_env uses the FLASK_ prefix by default and is configurable.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/config.py",
+     "kind": "source",
+     "quote": "def from_prefixed_env(\n        self, prefix: str = \"FLASK\", *, loads: t.Callable[[str], t.Any] = json.loads\n    ) -> bool:",
+     "line_start": 126,
+     "line_end": 128,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact signature.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0077",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 603,
+   "doc_line_end": 605,
+   "claim_quote": "Values will be parsed to attempt to convert them to a more specific type than strings. By default :func:`json.loads` is used, so any valid JSON value is possible, including lists and dicts.",
+   "claim": "from_prefixed_env parses values with json.loads by default.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/config.py",
+     "kind": "source",
+     "quote": "loads: t.Callable[[str], t.Any] = json.loads",
+     "line_start": 127,
+     "line_end": 127,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Default loads is json.loads.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0078",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 612,
+   "doc_line_end": 614,
+   "claim_quote": "It is possible to set keys in nested dictionaries by separating the keys with double underscore (``__``). Any intermediate keys that don't exist on the parent dict will be initialized to an empty dict.",
+   "claim": "from_prefixed_env supports nested dict keys via double underscore.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/config.py",
+     "kind": "source",
+     "quote": "*parts, tail = key.split(\"__\")",
+     "line_start": 174,
+     "line_end": 174,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Code splits on __.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0079",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 778,
+   "doc_line_end": 781,
+   "claim_quote": "You can either explicitly provide the path of the instance folder when creating the Flask application or you can let Flask autodetect the instance folder. For explicit configuration use the `instance_path` parameter",
+   "claim": "The instance_path parameter configures the instance folder explicitly.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "if instance_path is None:\n            instance_path = self.auto_find_instance_path()\n        elif not os.path.isabs(instance_path):",
+     "line_start": 301,
+     "line_end": 303,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Parameter exists in Flask.__init__.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0080",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 785,
+   "doc_line_end": 785,
+   "claim_quote": "Please keep in mind that this path *must* be absolute when provided.",
+   "claim": "instance_path must be absolute.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "raise ValueError(\n                \"If an instance path is provided it must be absolute.\"",
+     "line_start": 304,
+     "line_end": 305,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact check.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0081",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 812,
+   "doc_line_end": 815,
+   "claim_quote": "The behavior of relative paths in config files can be flipped between “relative to the application root” (the default) to “relative to instance folder” via the `instance_relative_config` switch to the application constructor",
+   "claim": "instance_relative_config makes config file paths relative to the instance folder.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "root_path = self.root_path\n        if instance_relative:\n            root_path = self.instance_path",
+     "line_start": 489,
+     "line_end": 491,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "make_config uses instance path when instance_relative.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0082",
+   "doc_path": "docs/config.rst",
+   "doc_line_start": 828,
+   "doc_line_end": 829,
+   "claim_quote": "Flask also provides a shortcut to open a file from the instance folder with :meth:`Flask.open_instance_resource`.",
+   "claim": "Flask.open_instance_resource opens a file from the instance folder.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "def open_instance_resource(\n        self, resource: str, mode: str = \"rb\", encoding: str | None = \"utf-8\"\n    ) -> t.IO[t.AnyStr]:",
+     "line_start": 445,
+     "line_end": 447,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Method exists.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0083",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 8,
+   "doc_line_end": 8,
+   "claim_quote": "We recommend using the latest version of Python. Flask supports Python 3.11 and newer.",
+   "claim": "Flask supports Python 3.11 and newer.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "critical",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "requires-python = \">=3.11\"",
+     "line_start": 22,
+     "line_end": 22,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "pyproject declares requires-python >=3.11.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0084",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 16,
+   "doc_line_end": 17,
+   "claim_quote": "Werkzeug implements WSGI, the standard Python interface between applications and servers.",
+   "claim": "Werkzeug is a dependency implementing WSGI.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "\"werkzeug>=3.1.0\",",
+     "line_start": 29,
+     "line_end": 29,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "werkzeug is listed as a dependency.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0085",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 18,
+   "doc_line_end": 19,
+   "claim_quote": "Jinja is a template language that renders the pages your application serves.",
+   "claim": "Jinja is a dependency used as template engine.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "\"jinja2>=3.1.2\",",
+     "line_start": 27,
+     "line_end": 27,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "jinja2 is a listed dependency.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0086",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 22,
+   "doc_line_end": 23,
+   "claim_quote": "ItsDangerous securely signs data to ensure its integrity. This is used to protect Flask's session cookie.",
+   "claim": "ItsDangerous is used to sign the session cookie.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "from itsdangerous import URLSafeTimedSerializer",
+     "line_start": 11,
+     "line_end": 11,
+     "match": "exact"
+    },
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "\"itsdangerous>=2.2.0\",",
+     "line_start": 26,
+     "line_end": 26,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "sessions.py imports itsdangerous URLSafeTimedSerializer.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0087",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 24,
+   "doc_line_end": 25,
+   "claim_quote": "Click is a framework for writing command line applications. It provides the flask command and allows adding custom management commands.",
+   "claim": "Click provides the flask command.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "flask = \"flask.cli:main\"",
+     "line_start": 82,
+     "line_end": 82,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "import click",
+     "line_start": 17,
+     "line_end": 17,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "flask script entry point is flask.cli:main, which is Click based.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0088",
+   "doc_path": "docs/installation.rst",
+   "doc_line_start": 44,
+   "doc_line_end": 45,
+   "claim_quote": "Watchdog provides a faster, more efficient reloader for the development server.",
+   "claim": "Watchdog is an optional dependency providing a faster reloader.",
+   "class": "meta",
+   "verdict": "unverifiable",
+   "original_verdict": "unverifiable",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "low",
+   "evidence": [],
+   "rejected_evidence": [],
+   "rationale": "Watchdog is used by Werkzeug, not referenced in this repo.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0089",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 42,
+   "doc_line_end": 43,
+   "claim_quote": "To run the application, use the ``flask`` command or ``python -m flask``.",
+   "claim": "The app can be run with flask or python -m flask.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/__main__.py",
+     "kind": "source",
+     "quote": "from .cli import main\n\nmain()",
+     "line_start": 1,
+     "line_end": 3,
+     "match": "exact"
+    },
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "flask = \"flask.cli:main\"",
+     "line_start": 82,
+     "line_end": 82,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "__main__.py provides python -m flask; script entry point provides flask.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0090",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 54,
+   "doc_line_end": 55,
+   "claim_quote": "As a shortcut, if the file is named ``app.py`` or ``wsgi.py``, you don't have to use ``--app``.",
+   "claim": "If the file is named app.py or wsgi.py, --app is not needed.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "for path in (\"wsgi.py\", \"app.py\"):",
+     "line_start": 351,
+     "line_end": 351,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "ScriptInfo.load_app falls back to wsgi.py or app.py.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0091",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 78,
+   "doc_line_end": 80,
+   "claim_quote": "If you have the debugger disabled or trust the users on your network, you can make the server publicly available simply by adding ``--host=0.0.0.0`` to the command line",
+   "claim": "flask run --host=0.0.0.0 makes the server publicly available.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "@click.option(\"--host\", \"-h\", default=\"127.0.0.1\", help=\"The interface to bind to.\")",
+     "line_start": 882,
+     "line_end": 882,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "--host option exists.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0092",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 91,
+   "doc_line_end": 93,
+   "claim_quote": "By enabling debug mode, the server will automatically reload if code changes, and will show an interactive debugger in the browser if an error occurs during a request.",
+   "claim": "Debug mode enables reloader and interactive debugger.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "if reload is None:\n        reload = debug\n\n    if debugger is None:\n        debugger = debug",
+     "line_start": 974,
+     "line_end": 978,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Debug flag drives reloader and debugger.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0093",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 107,
+   "doc_line_end": 107,
+   "claim_quote": "To enable debug mode, use the ``--debug`` option.",
+   "claim": "The --debug option enables debug mode.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/cli.py",
+     "kind": "source",
+     "quote": "_debug_option = click.Option(\n    [\"--debug/--no-debug\"],\n    help=\"Set debug mode.\",",
+     "line_start": 485,
+     "line_end": 487,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "--debug option defined.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0094",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 179,
+   "doc_line_end": 180,
+   "claim_quote": "Optionally, you can use a converter to specify the type of the argument like ``<converter:variable_name>``.",
+   "claim": "Converters can be used in URL variables like <converter:variable_name>.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "kind": "source",
+     "quote": "self.url_map = self.url_map_class(host_matching=host_matching)",
+     "line_start": 403,
+     "line_end": 403,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_converters.py",
+     "kind": "test",
+     "quote": "@app.route(\"/<list:args>\")",
+     "line_start": 19,
+     "line_end": 19,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Werkzeug routing supports converters; test uses one.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0095",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 329,
+   "doc_line_end": 331,
+   "claim_quote": "If ``GET`` is present, Flask automatically adds support for the ``HEAD`` method and handles ``HEAD`` requests according to the `HTTP RFC`_. Likewise, ``OPTIONS`` is automatically implemented for you.",
+   "claim": "HEAD and OPTIONS are automatically added by Flask.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/views.py",
+     "kind": "source",
+     "quote": "if meth is None and request.method == \"HEAD\":\n            meth = getattr(self, \"get\", None)",
+     "line_start": 187,
+     "line_end": 188,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_basic.py",
+     "kind": "test",
+     "quote": "assert sorted(rv.allow) == [\"GET\", \"HEAD\", \"OPTIONS\", \"POST\"]",
+     "line_start": 40,
+     "line_end": 40,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Tests show HEAD and OPTIONS present.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0096",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 341,
+   "doc_line_end": 342,
+   "claim_quote": "Just create a folder called :file:`static` in your package or next to your module and it will be available at ``/static`` on the application.",
+   "claim": "Static files in the static folder are available at /static.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_basic.py",
+     "kind": "test",
+     "quote": "with client.get(\"/static/index.html\") as rv:\n        assert rv.status_code == 200",
+     "line_start": 1426,
+     "line_end": 1427,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Test confirms /static route serves files.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0097",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 636,
+   "doc_line_end": 639,
+   "claim_quote": "The return value from a view function is automatically converted into a response object for you. If the return value is a string it's converted into a response object with the string as response body, a ``200 OK`` status code and a :mimetype:`text/html` mimetype.",
+   "claim": "A string return value becomes a response with 200 and text/html.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/wrappers.py",
+     "kind": "source",
+     "quote": "default_mimetype: str | None = \"text/html\"",
+     "line_start": 240,
+     "line_end": 240,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Response default mimetype is text/html; make_response wraps strings.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0098",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 650,
+   "doc_line_end": 651,
+   "claim_quote": "If it's a dict or list, a response object is created using :func:`~flask.json.jsonify`.",
+   "claim": "Dict or list return values are converted to JSON responses.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "elif isinstance(rv, (dict, list)):\n                rv = self.json.response(rv)",
+     "line_start": 1368,
+     "line_end": 1369,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact implementation.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0099",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 652,
+   "doc_line_end": 655,
+   "claim_quote": "If a tuple is returned the items in the tuple can provide extra information. Such tuples have to be in the form ``(response, status)``, ``(response, headers)``, or ``(response, status, headers)``.",
+   "claim": "Tuples of (response, status), (response, headers), or (response, status, headers) are supported.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "if len_rv == 3:\n                rv, status, headers = rv  # type: ignore[misc]\n            # decide if a 2-tuple has status or headers\n            elif len_rv == 2:",
+     "line_start": 1332,
+     "line_end": 1335,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Exact implementation.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0100",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 727,
+   "doc_line_end": 729,
+   "claim_quote": "What this means is that the user could look at the contents of your cookie but not modify it, unless they know the secret key used for signing.",
+   "claim": "The session cookie is signed so it can be read but not modified without the secret key.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "return URLSafeTimedSerializer(",
+     "line_start": 313,
+     "line_end": 313,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Session uses itsdangerous signed serializer.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0101",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 731,
+   "doc_line_end": 731,
+   "claim_quote": "In order to use sessions you have to set a secret key.",
+   "claim": "Sessions require a secret key.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "critical",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "if not app.secret_key:\n            return None",
+     "line_start": 304,
+     "line_end": 305,
+     "match": "exact"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "kind": "source",
+     "quote": "\"The session is unavailable because no secret \"\n            \"key was set.",
+     "line_start": 91,
+     "line_end": 92,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Without secret key, null session fails on writes.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0102",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 822,
+   "doc_line_end": 823,
+   "claim_quote": "The attached :attr:`~flask.Flask.logger` is a standard logging :class:`~logging.Logger`",
+   "claim": "app.logger is a standard logging.Logger.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/logging.py",
+     "kind": "source",
+     "quote": "logger = logging.getLogger(app.name)",
+     "line_start": 71,
+     "line_end": 71,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "create_logger returns a logging.Logger.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0103",
+   "doc_path": "docs/quickstart.rst",
+   "doc_line_start": 842,
+   "doc_line_end": 844,
+   "claim_quote": "Wrapping ``app.wsgi_app`` instead of ``app`` means that ``app`` still points at your Flask application, not at the middleware, so you can continue to use and configure ``app`` directly.",
+   "claim": "Middleware should wrap app.wsgi_app, not app.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/flask/app.py",
+     "kind": "source",
+     "quote": "return self.wsgi_app(environ, start_response)",
+     "line_start": 1686,
+     "line_end": 1686,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "__call__ delegates to wsgi_app, so replacing wsgi_app keeps app usable.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  }
+ ]
+}

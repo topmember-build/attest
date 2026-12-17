@@ -9,15 +9,17 @@ Truth Score = supported / (supported + contradicted)
 ```
 
 - Live report: https://topmember-build.github.io/attest/
+- Demo: [50-second captioned walkthrough](media/attest-demo.mp4)
 - Built for SubQ's Contextmaxxing Competition (`#BuiltWithSavant #contest`)
 
 ## What it found
 
+<!-- RESULTS:START -->
 Attest scanned **4 repositories** at pinned snapshots, **1,709 files** and **3.81M input tokens** in total, one request each. It returned **478 grounded claims**: 455 supported, 14 contradicted by the code at that snapshot (0 critical), ranked by Truth Score.
 
 | Repository | Files | Input tokens | Claims | Supported | Contradicted | Truth Score | Coverage | Retrieval recall (ablation) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [click](https://github.com/pallets/click) | 155 | 348k | 177 | 176 | 1 | **99.4%** | 100% | not run |
+| [click](https://github.com/pallets/click) | 155 | 348k | 177 | 176 | 1 | **99.4%** | 100% | 0/1 contradictions (0%) |
 | [scrapy](https://github.com/scrapy/scrapy) | 665 | 1.45M | 62 | 59 | 1 | **98.3%** | 97% | 0/1 contradictions (0%) |
 | [requests](https://github.com/psf/requests) | 92 | 164k | 147 | 138 | 3 | **97.9%** | 96% | 2/3 contradictions (67%) |
 | [celery](https://github.com/celery/celery) | 797 | 1.85M | 92 | 82 | 9 | **90.1%** | 99% | 3/9 contradictions (33%) |
@@ -26,11 +28,12 @@ Every score is computed from grounded claims only: each doc quote and each evide
 
 ### The ablation
 
+- **click**: same model, same 150 claims (1 contradicted, 149 supported). BM25 retrieval over top 8 code chunks found **0 of 1** contradictions (0% recall); it called 0 of the missed ones "supported" and 1 "unverifiable". Supported-claim agreement 81%, false contradictions 3, missing answers 12.
 - **scrapy**: same model, same 60 claims (1 contradicted, 59 supported). BM25 retrieval over top 8 code chunks found **0 of 1** contradictions (0% recall); it called 0 of the missed ones "supported" and 1 "unverifiable". Supported-claim agreement 58%, false contradictions 0, missing answers 4.
 - **requests**: same model, same 141 claims (3 contradicted, 138 supported). BM25 retrieval over top 8 code chunks found **2 of 3** contradictions (67% recall); it called 1 of the missed ones "supported" and 0 "unverifiable". Supported-claim agreement 90%, false contradictions 0, missing answers 4.
 - **celery**: same model, same 91 claims (9 contradicted, 82 supported). BM25 retrieval over top 8 code chunks found **3 of 9** contradictions (33% recall); it called 2 of the missed ones "supported" and 4 "unverifiable". Supported-claim agreement 66%, false contradictions 3, missing answers 0.
 
-Across the 3 ablations, the full-context ledgers contain **13 contradicted claims**. BM25 retrieval, given the same claims and the same model, found **5 of 13** (38%).
+Across the 4 ablations, the full-context ledgers contain **14 contradicted claims**. BM25 retrieval, given the same claims and the same model, found **5 of 14** (36%).
 
 ### What celery gets wrong at this snapshot
 
@@ -45,6 +48,16 @@ Across the 3 ablations, the full-context ledgers contain **13 contradicted claim
 - **minor** `docs/userguide/monitoring.rst:836` claims "Worker heartbeats are sent every minute and expire after two." The code says `celery/worker/heartbeat.py:28`: `self.interval = float(interval or 2.0)`
 
 The full ledger, verbatim model output, manifest (every file with SHA-256) and ablation rows for each repository are in [`out/`](out/). The leaderboard and interactive ledger are at https://topmember-build.github.io/attest/.
+<!-- RESULTS:END -->
+
+### One scan we held back
+
+We hand-checked every contradicted claim in the published ledgers and used the same check on a fifth repository, Flask. It scored 98.0% (2 contradicted, 98 supported, 3 unverifiable; 100 decided), but neither of its two major findings survived review:
+
+- `docs/config.rst:70` says `DEBUG` defaults to `False`. Attest called this contradicted and cited `src/flask/app.py:206`: `"DEBUG": None,`. It missed that `make_config()` overwrites that entry with `get_debug_flag()` (`src/flask/sansio/app.py:493`), which returns `False` unless `FLASK_DEBUG` is set. The effective default is `False`.
+- `docs/config.rst:205` says enabling `SESSION_COOKIE_PARTITIONED` implicitly enables `SESSION_COOKIE_SECURE`. Attest cited `src/flask/sessions.py:206` and `221`, which read the two settings independently. But Flask passes both to Werkzeug's `dump_cookie`, and Werkzeug 3.1 sets `secure = True` whenever `partitioned` is true (`werkzeug/http.py:1488-1489`, documented at `1437-1439`). The cookie still goes out with `Secure`; only the config value is left alone.
+
+The Flask ledger is in [`held-back/flask/`](held-back/flask/) so the misses can be inspected. It is not on the leaderboard, and the totals above do not include it. It is a useful example of the limit in [Limits, stated plainly](#limits-stated-plainly): grounding makes the citation real, not the verdict right.
 
 ## How Attest uses SubQ Savant
 
@@ -200,12 +213,20 @@ web/             static site
 
 - **Claims come from documentation files.** Docstrings and comments inside code are evidence, not claims. A lying docstring is missed by design.
 - **A contradiction can be a simplification.** Documentation sometimes rounds a default or describes a recommended path. A finding is a disagreement between a documentation sentence and the code at one snapshot. It is not a claim about intent or honesty.
-- **Verdicts are model judgments; quotes are facts.** Grounding guarantees the cited lines exist and say what is quoted. Whether a quote settles a claim is visible in the ledger, and the headline findings are read by a human before publication.
+- **Verdicts are model judgments; quotes are facts.** Grounding guarantees the cited lines exist and say what is quoted. Whether a quote settles a claim is visible in the ledger, and the headline findings are read by a human before publication. One scan that failed that review (Flask, two false positives) is kept in `held-back/` rather than published as a score.
 - **The corpus is a snapshot.** Sources are the default-branch tarballs at scan time, pinned by the corpus hash. Re-running on the same snapshot reproduces the hash and packing order. Model outputs are sampled at temperature 1, so individual verdicts can vary between runs.
 - **Budget.** Input is capped near 3.2M estimated tokens to leave room for output under the 4M shared window.
 - **Deterministic checks are narrow.** Only relative markdown links are checked mechanically.
 - **Reasoning effort is recorded per scan and is not a controlled variable across repositories.**
 - **Run scans one at a time.** The CLI retries network errors and stream resets with backoff. In practice, concurrent multi-minute streams on the preview API were reset mid-response while a single stream completed reliably, so the published scans were run sequentially. Reasoning is on by default and counts against `max_tokens`: set `--max-tokens 120000` or higher for a full ledger.
+
+## Screenshots
+
+| Leaderboard | Ledger |
+|---|---|
+| ![Leaderboard ranked by Truth Score](media/02-leaderboard.png) | ![Contradicted claim with doc quote and code quote](media/03-ledger-python.png) |
+| **Ablation** | **Home** |
+| ![Retrieval baseline versus full context on the same claims](media/04-ablation.png) | ![Attest home page with the celery audit certificate](media/01-home.png) |
 
 ## License
 
