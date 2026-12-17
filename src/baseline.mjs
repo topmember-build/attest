@@ -115,7 +115,7 @@ export async function runBaseline(outDir, opts = {}) {
   const batchSize = Number(opts.batch ?? 5);
   const model = opts.model || ledger.model || DEFAULT_MODEL;
   const effort = opts.effort || ledger.effort || 'high';
-  const maxTokens = Number(opts.maxTokens ?? 24000);
+  const maxTokens = Number(opts.maxTokens ?? 120000);
 
   const ing = ingestRepo(repoRoot);
   const chunks = buildChunks(ing, Number(opts.chunkLines ?? 60), Number(opts.overlap ?? 12));

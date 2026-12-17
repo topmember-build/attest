@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400" });
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://topmember-build.github.io";
+const metadataBaseUrl = appUrl.endsWith("/") ? appUrl : `${appUrl}/`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://topmember-build.github.io"),
+  metadataBase: new URL(metadataBaseUrl),
   title: "Attest: the truth score for repositories",
   description:
     "Attest reads an entire repository in a single request to SubQ Savant (4M-token context) and checks every claim its docs make against its code. The result is one number: a Truth Score.",
@@ -20,12 +18,14 @@ export const metadata: Metadata = {
     description:
       "Every repo makes promises about itself. Attest checks them against the code in one 4M-token request and returns a Truth Score, with a verbatim citation for every verdict.",
     type: "website",
+    images: [{ url: "og.png", width: 1200, height: 630, alt: "Attest: the truth score for repositories" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Attest: the truth score for repositories",
     description:
       "Every repo makes promises about itself. Attest checks them against the code in one 4M-token request and returns a Truth Score.",
+    images: ["og.png"],
   },
 };
 
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}>
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
         <div className="flex min-h-dvh flex-col">
           <Nav />

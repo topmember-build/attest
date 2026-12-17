@@ -34,6 +34,8 @@ Baseline options:
   --sample <n>         claims to test (default 150)
   --k <n>              chunks retrieved per claim (default 8)
   --concurrency <n>    parallel baseline requests (default 3)
+  --batch <n>          claims per baseline request (default 5)
+  --max-tokens <n>     output cap per baseline request (default 120000, includes reasoning)
   --effort <level>     override reasoning effort (default: same as the scan)
 `;
 
@@ -78,7 +80,7 @@ async function main() {
       if (!outDir) { console.error('Missing <outDir>'); process.exitCode = 2; return; }
       await runBaseline(outDir, {
         repo: args.repo, sample: args.sample, k: args.k, concurrency: args.concurrency, batch: args.batch,
-        effort: args.effort, model: args.model, seed: args.seed
+        effort: args.effort, model: args.model, seed: args.seed, maxTokens: args['max-tokens']
       });
       return;
     }

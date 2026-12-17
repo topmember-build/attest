@@ -1,0 +1,3149 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "celery",
+ "slug": "celery",
+ "generated_at": "2026-12-17T08:11:44.693Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "corpus": {
+  "hash": "e1e49e1ea6a8012f25963fb70be6119b1e71ddd212f551a4f12ee1cd41032bf1",
+  "files_total": 797,
+  "files_included": 797,
+  "lines_included": 204301,
+  "est_input_tokens": 2042010,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "config": {
+    "files": 76,
+    "chars": 119593,
+    "tokens": 36270,
+    "lines": 4120
+   },
+   "other": {
+    "files": 20,
+    "chars": 57187,
+    "tokens": 17108,
+    "lines": 1829
+   },
+   "doc": {
+    "files": 257,
+    "chars": 1917814,
+    "tokens": 483147,
+    "lines": 59291
+   },
+   "source": {
+    "files": 242,
+    "chars": 1873403,
+    "tokens": 554500,
+    "lines": 53185
+   },
+   "test": {
+    "files": 202,
+    "chars": 3223417,
+    "tokens": 950985,
+    "lines": 85876
+   }
+  },
+  "requested_paths": null
+ },
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:celery:e1e49e1ea6a8012f25963fb7",
+  "prompt_tokens": 1845735,
+  "completion_tokens": 108550,
+  "reasoning_tokens": 92725,
+  "cached_tokens": 1845632,
+  "total_tokens": 1954285,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 1191021,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4"
+ },
+ "grounding": {
+  "input": 94,
+  "kept": 92,
+  "duplicates": 0,
+  "invalidDocPath": 0,
+  "missingDocQuote": 2,
+  "downgradedNoEvidence": 1,
+  "evidenceItems": 122,
+  "evidenceDropped": 1,
+  "looseMatches": 5
+ },
+ "deterministic": {
+  "brokenLinks": 0,
+  "ms": 1
+ },
+ "score": {
+  "truth_score": 0.9011,
+  "weighted_truth_score": 0.8817,
+  "coverage": 0.9891,
+  "counts": {
+   "total": 92,
+   "supported": 82,
+   "contradicted": 9,
+   "unverifiable": 1,
+   "decided": 91,
+   "contradicted_critical": 0
+  },
+  "by_severity": {
+   "critical": {
+    "supported": 0,
+    "contradicted": 0
+   },
+   "major": {
+    "supported": 0,
+    "contradicted": 2
+   },
+   "minor": {
+    "supported": 82,
+    "contradicted": 7
+   }
+  },
+  "by_class": {
+   "config": {
+    "supported": 44,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "meta": {
+    "supported": 4,
+    "contradicted": 4,
+    "unverifiable": 0
+   },
+   "api": {
+    "supported": 10,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "behavior": {
+    "supported": 17,
+    "contradicted": 4,
+    "unverifiable": 1
+   },
+   "cli": {
+    "supported": 3,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "quant": {
+    "supported": 4,
+    "contradicted": 1,
+    "unverifiable": 0
+   }
+  },
+  "by_source": {
+   "model": 92
+  },
+  "ungrounded": 0
+ },
+ "claims": [
+  {
+   "id": "c0001",
+   "doc_path": "README.rst",
+   "doc_line_start": 225,
+   "doc_line_end": 225,
+   "claim_quote": "RabbitMQ_, Redis_, Amazon SQS, Google Pub/Sub",
+   "claim": "Celery supports RabbitMQ, Redis, Amazon SQS and Google Pub/Sub as message transports.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "requirements/extras/sqs.txt",
+     "kind": "config",
+     "quote": "kombu[sqs]>=5.5.0",
+     "line_start": 5,
+     "line_end": 5,
+     "match": "exact"
+    },
+    {
+     "path": "requirements/extras/gcpubsub.txt",
+     "kind": "config",
+     "quote": "kombu[gcpubsub]>=5.5.0",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    },
+    {
+     "path": "celery/worker/consumer/mingle.py",
+     "kind": "source",
+     "quote": "compatible_transports = {'amqp', 'redis', 'gcpubsub'}",
+     "line_start": 25,
+     "line_end": 25,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The SQS and Pub/Sub extras exist, and Celery's own code treats amqp, redis and gcpubsub as broker transports.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0002",
+   "doc_path": "README.rst",
+   "doc_line_start": 229,
+   "doc_line_end": 229,
+   "claim_quote": "Prefork, Eventlet_, gevent_, single threaded (``solo``)",
+   "claim": "The supported concurrency pools are prefork, eventlet, gevent and solo.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/concurrency/__init__.py",
+     "kind": "source",
+     "quote": "ALIASES = {\n    'prefork': 'celery.concurrency.prefork:TaskPool',\n    'eventlet': 'celery.concurrency.eventlet:TaskPool',\n    'gevent': 'celery.concurrency.gevent:TaskPool',\n    'solo': 'celery.concurrency.solo:TaskPool',",
+     "line_start": 11,
+     "line_end": 15,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "All four names are registered pool aliases.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0003",
+   "doc_path": "docs/django/first-steps-with-django.rst",
+   "doc_line_start": 22,
+   "doc_line_end": 22,
+   "claim_quote": "Celery 5.5.x supports Django 2.2 LTS or newer versions.",
+   "claim": "Celery 5.5.x supports Django 2.2 LTS or newer.",
+   "class": "meta",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "requirements/extras/django.txt",
+     "kind": "config",
+     "quote": "Django>=3.2.1",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The Django extra requires Django 3.2.1 or newer, not 2.2.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0004",
+   "doc_path": "docs/django/first-steps-with-django.rst",
+   "doc_line_start": 213,
+   "doc_line_end": 214,
+   "claim_quote": "One key difference compared to the ``delay`` method, is that ``delay_on_commit``\nwill NOT return the task ID back to the caller.",
+   "claim": "delay_on_commit does not return the task ID to the caller.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/contrib/django/task.py",
+     "kind": "source",
+     "quote": "def delay_on_commit(self, *args, **kwargs) -> None:",
+     "line_start": 15,
+     "line_end": 15,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The method is annotated to return None.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0005",
+   "doc_path": "docs/django/first-steps-with-django.rst",
+   "doc_line_start": 226,
+   "doc_line_end": 228,
+   "claim_quote": "Celery will automatically\nhandle connection pool closing in worker processes via ``close_pool``\ndatabase backend method",
+   "claim": "Celery closes Django's database connection pool in worker processes through the close_pool method.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/fixups/django.py",
+     "kind": "source",
+     "quote": "if pool_enabled and is_prefork and hasattr(conn, \"close_pool\"):",
+     "line_start": 270,
+     "line_end": 270,
+     "match": "exact"
+    },
+    {
+     "path": "celery/fixups/django.py",
+     "kind": "source",
+     "quote": "conn.close_pool()",
+     "line_start": 272,
+     "line_end": 272,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The Django fixup closes the pool when pooling is enabled and the worker uses prefork.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0006",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 141,
+   "doc_line_end": 142,
+   "claim_quote": "The default serialization support used to be pickle, but since 4.0 the default\nis now JSON.",
+   "claim": "JSON is the default serializer since 4.0.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "serializer=Option('json', old={'celery_task_serializer'}),",
+     "line_start": 320,
+     "line_end": 320,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The task serializer default is json.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0007",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 520,
+   "doc_line_end": 520,
+   "claim_quote": "Results expire after 1 day by default.",
+   "claim": "Stored results expire after one day by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "expires=Option(\n            timedelta(days=1),\n            type='float', old={'celery_task_result_expires'},\n        ),",
+     "line_start": 218,
+     "line_end": 221,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "result_expires defaults to one day.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0008",
+   "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+   "doc_line_start": 188,
+   "doc_line_end": 188,
+   "claim_quote": "Celery supports `Quorum Queues`_ by setting the ``x-queue-type`` header to ``quorum`` like so:",
+   "claim": "Celery supports RabbitMQ quorum queues selected with the x-queue-type argument.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/utils/quorum_queues.py",
+     "kind": "source",
+     "quote": "if qarguments.get(\"x-queue-type\") == \"quorum\":",
+     "line_start": 17,
+     "line_end": 17,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Quorum queue detection keys on x-queue-type == quorum.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0009",
+   "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+   "doc_line_start": 197,
+   "doc_line_end": 197,
+   "claim_quote": "If you'd like to change the type of the default queue, set the :setting:`task_default_queue_type` setting to ``quorum``.",
+   "claim": "task_default_queue_type='quorum' makes the default queue a quorum queue.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "if conf.task_default_queue_type == 'quorum':",
+     "line_start": 333,
+     "line_end": 333,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "queue_arguments = {'x-queue-type': 'quorum'}",
+     "line_start": 334,
+     "line_end": 334,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The AMQP queue constructor applies the quorum argument from that setting.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0010",
+   "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+   "doc_line_start": 302,
+   "doc_line_end": 302,
+   "claim_quote": "Native Delayed Delivery is automatically enabled when quorum queues are detected.",
+   "claim": "Native delayed delivery is enabled automatically when quorum queues are detected.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/consumer/delayed_delivery.py",
+     "kind": "source",
+     "quote": "return detect_quorum_queues(c.app, c.app.connection_for_write().transport.driver_type)[0]",
+     "line_start": 64,
+     "line_end": 64,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The DelayedDelivery bootstep is only included when quorum queues are detected.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0011",
+   "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+   "doc_line_start": 304,
+   "doc_line_end": 304,
+   "claim_quote": "By default the Native Delayed Delivery queues are quorum queues.",
+   "claim": "Native delayed delivery queues are quorum queues by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "native_delayed_delivery_queue_type=Option(default='quorum', type='string'),",
+     "line_start": 100,
+     "line_end": 100,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "broker_native_delayed_delivery_queue_type defaults to quorum.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0012",
+   "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+   "doc_line_start": 38,
+   "doc_line_end": 39,
+   "claim_quote": "all fields after the scheme are optional, and will default to ``localhost``\non port 6379, using database 0.",
+   "claim": "A Redis backend URL defaults to localhost, port 6379 and database 0.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "'host': _get('redis_host') or 'localhost',",
+     "line_start": 562,
+     "line_end": 562,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "'port': _get('redis_port') or 6379,",
+     "line_start": 563,
+     "line_end": 563,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "'db': _get('redis_db') or 0,",
+     "line_start": 564,
+     "line_end": 564,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The connection parameters use those defaults.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0013",
+   "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+   "doc_line_start": 107,
+   "doc_line_end": 107,
+   "claim_quote": "It saves header results with a Lua script.",
+   "claim": "Chord header results are saved by a Lua script in the Redis backend.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "self.client.register_script(CHORD_PART_RETURN_LUA)",
+     "line_start": 929,
+     "line_end": 929,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "redis.call('SISMEMBER', dkey, member)",
+     "line_start": 113,
+     "line_end": 113,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/redis.py",
+     "kind": "source",
+     "quote": "redis.call('SADD', dkey, member)",
+     "line_start": 119,
+     "line_end": 119,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "CHORD_PART_RETURN_LUA is registered and run, using SISMEMBER/SADD.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0014",
+   "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+   "doc_line_start": 123,
+   "doc_line_end": 123,
+   "claim_quote": "The global key prefix will be prepended to all keys used for the result backend",
+   "claim": "global_keyprefix is prepended to every result-backend key.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/base.py",
+     "kind": "source",
+     "quote": "self.task_keyprefix = f\"{global_keyprefix}{self.task_keyprefix}\"",
+     "line_start": 1482,
+     "line_end": 1482,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The base KV backend prepends the configured prefix to every key prefix.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0015",
+   "doc_path": "docs/getting-started/first-steps-with-celery.rst",
+   "doc_line_start": 209,
+   "doc_line_end": 209,
+   "claim_quote": "Results are not enabled by default.",
+   "claim": "The result backend is disabled by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "backend=Option(type='string'),",
+     "line_start": 210,
+     "line_end": 210,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "result_backend has no default value.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0016",
+   "doc_path": "docs/getting-started/next-steps.rst",
+   "doc_line_start": 106,
+   "doc_line_end": 107,
+   "claim_quote": "The default concurrency number is the number of CPU's on that machine\n(including cores).",
+   "claim": "Worker concurrency defaults to the machine's CPU count.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/worker.py",
+     "kind": "source",
+     "quote": "self.concurrency = cpu_count()",
+     "line_start": 136,
+     "line_end": 136,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "WorkController falls back to billiard.cpu_count().",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0017",
+   "doc_path": "docs/getting-started/next-steps.rst",
+   "doc_line_start": 199,
+   "doc_line_end": 199,
+   "claim_quote": "By default it'll create pid and log files in the current directory.",
+   "claim": "celery multi creates its pid and log files in the current directory by default.",
+   "class": "meta",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/apps/multi.py",
+     "kind": "source",
+     "quote": "self._setdefaultopt(options, ['--pidfile', '-p'], '/var/run/celery/%n.pid')",
+     "line_start": 139,
+     "line_end": 139,
+     "match": "exact"
+    },
+    {
+     "path": "celery/apps/multi.py",
+     "kind": "source",
+     "quote": "self._setdefaultopt(options, ['--logfile', '-f'], '/var/log/celery/%n%I.log')",
+     "line_start": 140,
+     "line_end": 140,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Node defaults to absolute /var/run/celery and /var/log/celery paths.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0018",
+   "doc_path": "docs/glossary.rst",
+   "doc_line_start": 107,
+   "doc_line_end": 107,
+   "claim_quote": "by the number of pool slots (threads/processes/greenthreads).",
+   "claim": "The prefetch count is the prefetch multiplier times the number of pool slots.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/components.py",
+     "kind": "source",
+     "quote": "prefetch_count = w.concurrency * w.prefetch_multiplier",
+     "line_start": 230,
+     "line_end": 230,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The consumer's initial prefetch count multiplies concurrency by the multiplier.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0019",
+   "doc_path": "docs/history/whatsnew-5.7.rst",
+   "doc_line_start": 40,
+   "doc_line_end": 41,
+   "claim_quote": "This version is officially supported on CPython 3.10, 3.11, 3.12, 3.13 and 3.14, and is also supported on PyPy3.11+.",
+   "claim": "Celery 5.7 supports CPython 3.10 through 3.14.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "setup.py",
+     "kind": "source",
+     "quote": "python_requires=\">=3.10\",",
+     "line_start": 151,
+     "line_end": 151,
+     "match": "exact"
+    },
+    {
+     "path": "setup.py",
+     "kind": "source",
+     "quote": "\"Programming Language :: Python :: 3.14\",",
+     "line_start": 178,
+     "line_end": 178,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Packaging requires >=3.10 and advertises 3.14.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0020",
+   "doc_path": "docs/history/whatsnew-5.7.rst",
+   "doc_line_start": 168,
+   "doc_line_end": 168,
+   "claim_quote": "Starting from Celery v5.7, the minimum required version is Kombu 5.7.",
+   "claim": "Celery 5.7 requires Kombu 5.7 or newer.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "requirements/default.txt",
+     "kind": "config",
+     "quote": "kombu>=5.7.0",
+     "line_start": 2,
+     "line_end": 2,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default requirements pin Kombu to >=5.7.0.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0021",
+   "doc_path": "docs/history/whatsnew-5.7.rst",
+   "doc_line_start": 190,
+   "doc_line_end": 190,
+   "claim_quote": "Minimum django version is bumped to Django>=3.2.1.",
+   "claim": "Celery 5.7 requires Django 3.2.1 or newer.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "requirements/extras/django.txt",
+     "kind": "config",
+     "quote": "Django>=3.2.1",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The Django extra requires >=3.2.1.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0022",
+   "doc_path": "docs/history/whatsnew-5.7.rst",
+   "doc_line_start": 280,
+   "doc_line_end": 280,
+   "claim_quote": "New pymemcache backend: A result backend using ``pymemcache`` is now available.",
+   "claim": "The cache result backend can use pymemcache.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "requirements/extras/memcache.txt",
+     "kind": "config",
+     "quote": "pymemcache>=4.0.0",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/cache.py",
+     "kind": "source",
+     "quote": "from pymemcache.client.base import Client",
+     "line_start": 54,
+     "line_end": 54,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The cache backend uses the pymemcache client.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0023",
+   "doc_path": "docs/includes/introduction.txt",
+   "doc_line_start": 42,
+   "doc_line_end": 42,
+   "claim_quote": "Python 3.11 or newer versions",
+   "claim": "Celery 5.7 runs on Python 3.11 or newer.",
+   "class": "meta",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "setup.py",
+     "kind": "source",
+     "quote": "python_requires=\">=3.10\",",
+     "line_start": 151,
+     "line_end": 151,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Packaging still allows Python 3.10, and the 5.7 what's-new doc lists 3.10 as supported.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0024",
+   "doc_path": "docs/includes/resources.txt",
+   "doc_line_start": 54,
+   "doc_line_end": 54,
+   "claim_quote": "This software is licensed under the `New BSD License`.",
+   "claim": "Celery is licensed under the new BSD license.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "LICENSE",
+     "kind": "other",
+     "quote": "Celery is licensed under The BSD License (3 Clause, also known as\nthe new BSD license).",
+     "line_start": 6,
+     "line_end": 7,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The LICENSE file states the same license.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0025",
+   "doc_path": "docs/internals/deprecation.rst",
+   "doc_line_start": 27,
+   "doc_line_end": 27,
+   "claim_quote": "are deprecated and must be set by :setting:`task_routes` instead.",
+   "claim": "Task routing attributes such as queue and exchange are deprecated in favor of task_routes.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/task.py",
+     "kind": "source",
+     "quote": "for attr in ('queue', 'exchange', 'exchange_type',",
+     "line_start": 467,
+     "line_end": 467,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/task.py",
+     "kind": "source",
+     "quote": "alternative='Use the task_routes setting instead.',",
+     "line_start": 474,
+     "line_end": 474,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "bind() warns about exactly those attributes and points to task_routes.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0026",
+   "doc_path": "docs/internals/protocol.rst",
+   "doc_line_start": 104,
+   "doc_line_end": 104,
+   "claim_quote": "Support for multiple languages via the ``lang`` header.",
+   "claim": "Task messages carry a lang header for language interoperability.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "'lang': 'py',",
+     "line_start": 416,
+     "line_end": 416,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Protocol v2 messages include the lang header.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0027",
+   "doc_path": "docs/internals/protocol.rst",
+   "doc_line_start": 154,
+   "doc_line_end": 154,
+   "claim_quote": "``correlation_id`` replaces ``task_id`` field.",
+   "claim": "Protocol v2 uses correlation_id instead of task_id.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "'correlation_id': task_id,",
+     "line_start": 440,
+     "line_end": 440,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "as_task_v2 puts the task id in the correlation_id property.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0028",
+   "doc_path": "docs/internals/protocol.rst",
+   "doc_line_start": 326,
+   "doc_line_end": 327,
+   "claim_quote": "Event messages are always JSON serialized and can contain arbitrary message body fields.",
+   "claim": "Event messages are always JSON serialized.",
+   "class": "behavior",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "celery/events/dispatcher.py",
+     "kind": "source",
+     "quote": "self.serializer = serializer or self.app.conf.event_serializer",
+     "line_start": 75,
+     "line_end": 75,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "serializer=Option('json'),",
+     "line_start": 189,
+     "line_end": 189,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "JSON is only the default: event_serializer is configurable (the security guide even shows setting it to auth).",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0029",
+   "doc_path": "docs/internals/worker.rst",
+   "doc_line_start": 13,
+   "doc_line_end": 14,
+   "claim_quote": "The worker consists of 4 main components: the consumer, the scheduler,\nthe mediator and the task pool.",
+   "claim": "The worker is made of a consumer, a scheduler, a mediator and a task pool.",
+   "class": "behavior",
+   "verdict": "unverifiable",
+   "original_verdict": "contradicted",
+   "downgraded": "no grounded evidence",
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [],
+   "rejected_evidence": [
+    {
+     "path": "celery/worker/components.py",
+     "reason": "quote-not-found"
+    }
+   ],
+   "rationale": "The current worker blueprints have no mediator or scheduler component; this page predates the thread-less worker.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0030",
+   "doc_path": "docs/userguide/application.rst",
+   "doc_line_start": 143,
+   "doc_line_end": 144,
+   "claim_quote": "The configuration object consists of multiple dictionaries\nthat are consulted in order:",
+   "claim": "Configuration is looked up in run-time changes, then the configuration module, then defaults.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/utils.py",
+     "kind": "source",
+     "quote": "preconf, [conf, defaults],",
+     "line_start": 294,
+     "line_end": 294,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "detect_settings builds the view with pre-config changes first, then the config module, then defaults.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0031",
+   "doc_path": "docs/userguide/application.rst",
+   "doc_line_start": 295,
+   "doc_line_end": 296,
+   "claim_quote": "A configuration setting will be censored if the name contains any of\nthese sub-strings:",
+   "claim": "Settings whose names contain API, TOKEN, KEY, SECRET, PASS, SIGNATURE or DATABASE are censored.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/utils.py",
+     "kind": "source",
+     "quote": "HIDDEN_SETTINGS = re.compile(\n    'API|TOKEN|KEY|SECRET|PASS|PROFANITIES_LIST|SIGNATURE|DATABASE|BEAT_DBURI',\n    re.IGNORECASE,\n)",
+     "line_start": 35,
+     "line_end": 38,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The censor regex contains every listed substring, plus two more.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0032",
+   "doc_path": "docs/userguide/calling.rst",
+   "doc_line_start": 272,
+   "doc_line_end": 273,
+   "claim_quote": "``countdown`` and numeric ``expires`` values use elapsed seconds across\ndaylight saving time (DST) changes. A value of ``86400`` means 24 hours.",
+   "claim": "countdown and numeric expires are elapsed seconds across DST changes, so 86400 is 24 hours.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/utils/time.py",
+     "kind": "source",
+     "quote": "return (dt.astimezone(datetime_timezone.utc) + delta).astimezone(dt.tzinfo)",
+     "line_start": 394,
+     "line_end": 394,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "add_seconds_to_datetime does the arithmetic in UTC before converting back, so it is elapsed time.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0033",
+   "doc_path": "docs/userguide/calling.rst",
+   "doc_line_start": 421,
+   "doc_line_end": 421,
+   "claim_quote": "The default is to retry 3 times.",
+   "claim": "Task publishing retries three times by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "{'max_retries': 3,\n             'interval_start': 0,\n             'interval_max': 1,\n             'interval_step': 0.2},",
+     "line_start": 304,
+     "line_end": 307,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default publish retry policy sets max_retries to 3.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0034",
+   "doc_path": "docs/userguide/calling.rst",
+   "doc_line_start": 635,
+   "doc_line_end": 635,
+   "claim_quote": "By default, only JSON is accepted",
+   "claim": "Only JSON-serialized task messages are accepted by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "DEFAULT_ACCEPT_CONTENT = ('json',)",
+     "line_start": 13,
+     "line_end": 13,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "accept_content defaults to ('json',).",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0035",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 853,
+   "doc_line_end": 853,
+   "claim_quote": "A group with a single signature will be unrolled to a single signature when chained.",
+   "claim": "A one-task group is unrolled into that task when chained.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/canvas.py",
+     "kind": "source",
+     "quote": "return group.tasks[0] if size == 1 else group",
+     "line_start": 59,
+     "line_end": 59,
+     "match": "exact"
+    },
+    {
+     "path": "celery/canvas.py",
+     "kind": "source",
+     "quote": "other = maybe_unroll_group(other)",
+     "line_start": 90,
+     "line_end": 90,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "maybe_unroll_group and _chain.__or__ implement exactly that.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0036",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 899,
+   "doc_line_end": 899,
+   "claim_quote": "Tasks used within a chord must *not* ignore their results.",
+   "claim": "Chord header tasks must store their results.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/base.py",
+     "kind": "source",
+     "quote": "'ignores its result: header tasks must store it')",
+     "line_start": 1539,
+     "line_end": 1539,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The chord bookkeeping fails a chord whose header task ignored its result.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0037",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 901,
+   "doc_line_end": 902,
+   "claim_quote": "Chords are not currently supported with the RPC result backend.",
+   "claim": "The RPC result backend does not support chords.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/rpc.py",
+     "kind": "source",
+     "quote": "raise NotImplementedError(E_NO_CHORD_SUPPORT.strip())",
+     "line_start": 229,
+     "line_end": 229,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "RPCBackend.ensure_chords_allowed raises NotImplementedError.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0038",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 923,
+   "doc_line_end": 924,
+   "claim_quote": "a result backend attribute,\n60 seconds by default",
+   "claim": "The chord_unlock claim lease defaults to 60 seconds.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/base.py",
+     "kind": "source",
+     "quote": "chord_unlock_claim_lease = 60.0",
+     "line_start": 1149,
+     "line_end": 1149,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The backend attribute is 60.0 seconds.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0039",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 931,
+   "doc_line_end": 931,
+   "claim_quote": "The database backend decides claims and lease takeovers atomically.",
+   "claim": "The database backend decides chord_unlock claims atomically.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/backends/database/__init__.py",
+     "kind": "source",
+     "quote": "def try_claim_chord_unlock(self, group_id):",
+     "line_start": 330,
+     "line_end": 330,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/database/__init__.py",
+     "kind": "source",
+     "quote": "taken = session.query(self.task_cls).filter(",
+     "line_start": 425,
+     "line_end": 425,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/database/__init__.py",
+     "kind": "source",
+     "quote": "if taken == 1:",
+     "line_start": 435,
+     "line_end": 435,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "It inserts against the unique task_id and takes a lease over with a conditional UPDATE.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0040",
+   "doc_path": "docs/userguide/canvas.rst",
+   "doc_line_start": 1182,
+   "doc_line_end": 1182,
+   "claim_quote": "This is used by all result backends except Redis, Memcached and DynamoDB",
+   "claim": "Only Redis, Memcached and DynamoDB use counter-based chord completion rather than chord_unlock.",
+   "class": "behavior",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "celery/backends/gcs.py",
+     "kind": "source",
+     "quote": "implements_incr = True",
+     "line_start": 167,
+     "line_end": 167,
+     "match": "exact"
+    },
+    {
+     "path": "celery/backends/gcs.py",
+     "kind": "source",
+     "quote": "implements_add = True",
+     "line_start": 168,
+     "line_end": 168,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The GCS backend also implements incr/add chord completion, so the list is incomplete.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0041",
+   "doc_path": "docs/userguide/concurrency/eventlet.rst",
+   "doc_line_start": 48,
+   "doc_line_end": 49,
+   "claim_quote": "You can enable the Eventlet pool by using the :option:`celery worker -P`\nworker option.",
+   "claim": "The eventlet pool is selected with the -P/--pool worker option.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/bin/worker.py",
+     "kind": "source",
+     "quote": "@click.option('-P',\n              '--pool',",
+     "line_start": 230,
+     "line_end": 231,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The worker command defines -P/--pool.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0042",
+   "doc_path": "docs/userguide/concurrency/index.rst",
+   "doc_line_start": 28,
+   "doc_line_end": 29,
+   "claim_quote": "threads: Utilizes threading for concurrency, available if the\n  `concurrent.futures` module is present.",
+   "claim": "The threads pool is only registered when concurrent.futures imports.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/concurrency/__init__.py",
+     "kind": "source",
+     "quote": "import concurrent.futures  # noqa",
+     "line_start": 20,
+     "line_end": 20,
+     "match": "exact"
+    },
+    {
+     "path": "celery/concurrency/__init__.py",
+     "kind": "source",
+     "quote": "ALIASES['threads'] = 'celery.concurrency.thread:TaskPool'",
+     "line_start": 24,
+     "line_end": 24,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The threads alias is added in the else branch of that import.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0043",
+   "doc_path": "docs/userguide/concurrency/index.rst",
+   "doc_line_start": 30,
+   "doc_line_end": 31,
+   "claim_quote": "custom: Enables specifying a custom worker pool implementation through\n  environment variables.",
+   "claim": "A custom pool implementation can be selected through an environment variable.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/concurrency/__init__.py",
+     "kind": "source",
+     "quote": "custom = os.environ.get('CELERY_CUSTOM_WORKER_POOL')",
+     "line_start": 34,
+     "line_end": 34,
+     "match": "exact"
+    },
+    {
+     "path": "celery/concurrency/__init__.py",
+     "kind": "source",
+     "quote": "ALIASES['custom'] = custom",
+     "line_start": 38,
+     "line_end": 38,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "CELERY_CUSTOM_WORKER_POOL is read and registered as the 'custom' pool.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0044",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 241,
+   "doc_line_end": 241,
+   "claim_quote": "Default: ``{'json'}``  (set, list, or tuple).",
+   "claim": "accept_content defaults to json.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "accept_content=Option(DEFAULT_ACCEPT_CONTENT, type='list', old=OLD_NS),",
+     "line_start": 67,
+     "line_end": 67,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "DEFAULT_ACCEPT_CONTENT = ('json',)",
+     "line_start": 13,
+     "line_end": 13,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default option is the ('json',) tuple.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0045",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 322,
+   "doc_line_end": 322,
+   "claim_quote": "If not set the UTC timezone is used.",
+   "claim": "The timezone is UTC when none is configured.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/base.py",
+     "kind": "source",
+     "quote": "if not conf.timezone:\n            if conf.enable_utc:\n                return timezone.utc",
+     "line_start": 1824,
+     "line_end": 1826,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "With enable_utc on (the default) the app falls back to UTC.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0046",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 400,
+   "doc_line_end": 400,
+   "claim_quote": "Default: 2 (since 4.0).",
+   "claim": "task_protocol defaults to 2.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "protocol=Option(2, type='int', old={'celery_task_protocol'}),",
+     "line_start": 299,
+     "line_end": 299,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The protocol option defaults to 2.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0047",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 412,
+   "doc_line_end": 412,
+   "claim_quote": "Default: ``\"json\"`` (since 4.0, earlier: pickle).",
+   "claim": "task_serializer defaults to json.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "serializer=Option('json', old={'celery_task_serializer'}),",
+     "line_start": 320,
+     "line_end": 320,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The task serializer option defaults to json.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0048",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 680,
+   "doc_line_end": 683,
+   "claim_quote": "Default: Enabled\n\nWhen enabled messages for all tasks will be acknowledged even if they\nfail or time out.",
+   "claim": "task_acks_on_failure_or_timeout is enabled by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "acks_on_failure_or_timeout=Option(\n            True, type='bool',",
+     "line_start": 272,
+     "line_end": 273,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The option defaults to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0049",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 1188,
+   "doc_line_end": 1190,
+   "claim_quote": "Default: 3.0.\n\nThe timeout in seconds (int/float) when joining a group's results within a chord.",
+   "claim": "result_chord_join_timeout defaults to 3 seconds.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "chord_join_timeout=Option(3.0, type='float'),",
+     "line_start": 229,
+     "line_end": 229,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The chord join timeout defaults to 3.0.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0050",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 1357,
+   "doc_line_end": 1359,
+   "claim_quote": "Default: True by default.\n\n- If `True`, Celery will create the tables in the database during setup.",
+   "claim": "Database result tables are created during backend setup by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "create_tables_at_setup=Option(True, type='bool'),",
+     "line_start": 267,
+     "line_end": 267,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "database_create_tables_at_setup defaults to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0051",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 1892,
+   "doc_line_end": 1894,
+   "claim_quote": "Default: 120.0 seconds.\n\nSocket timeout for reading/writing operations to the Redis server",
+   "claim": "redis_socket_timeout defaults to 120 seconds.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "socket_timeout=Option(120.0, type='float'),",
+     "line_start": 202,
+     "line_end": 202,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The Redis socket timeout defaults to 120.0.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0052",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3183,
+   "doc_line_end": 3184,
+   "claim_quote": "The queue name for each worker is automatically generated based on\nthe worker hostname and a ``.dq`` suffix, using the ``C.dq2`` exchange.",
+   "claim": "A worker's direct queue is named <hostname>.dq.",
+   "class": "meta",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/utils/nodenames.py",
+     "kind": "source",
+     "quote": "WORKER_DIRECT_QUEUE_FORMAT = '{hostname}.dq2'",
+     "line_start": 17,
+     "line_end": 17,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The code names the queue <hostname>.dq2, not .dq.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0053",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3203,
+   "doc_line_end": 3205,
+   "claim_quote": "Default: Enabled.\n\nIf enabled (default), any queues specified that aren't defined in",
+   "claim": "Missing task queues are created automatically by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "create_missing_queues=Option(True, type='bool'),",
+     "line_start": 282,
+     "line_end": 282,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "task_create_missing_queues defaults to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0054",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3259,
+   "doc_line_end": 3261,
+   "claim_quote": "Default: ``\"celery\"``.\n\nThe name of the default queue used by .apply_async if the message has",
+   "claim": "The default task queue is named celery.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "default_queue=Option('celery'),",
+     "line_start": 287,
+     "line_end": 287,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "task_default_queue defaults to 'celery'.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0055",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3316,
+   "doc_line_end": 3318,
+   "claim_quote": "Default: ``\"direct\"``.\n\nDefault exchange type used when no custom exchange type is specified",
+   "claim": "The default exchange type is direct.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "default_exchange_type=Option('direct'),",
+     "line_start": 290,
+     "line_end": 290,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "task_default_exchange_type defaults to 'direct'.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0056",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3437,
+   "doc_line_end": 3437,
+   "claim_quote": "Default: ``120.0`` (negotiated by server).",
+   "claim": "broker_heartbeat defaults to 120 seconds.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "heartbeat=Option(120, type='int'),",
+     "line_start": 97,
+     "line_end": 97,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The heartbeat setting defaults to 120.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0057",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3533,
+   "doc_line_end": 3535,
+   "claim_quote": "Default: 10.\n\nThe maximum number of connections that can be open in the connection pool.",
+   "claim": "broker_pool_limit defaults to 10 connections.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "pool_limit=Option(10, type='int'),",
+     "line_start": 101,
+     "line_end": 101,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The connection pool limit defaults to 10.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0058",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3663,
+   "doc_line_end": 3663,
+   "claim_quote": "Default: ``\"quorum\"``.",
+   "claim": "Native delayed delivery queues are quorum queues by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "native_delayed_delivery_queue_type=Option(default='quorum', type='string'),",
+     "line_start": 100,
+     "line_end": 100,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The setting defaults to quorum.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0059",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3771,
+   "doc_line_end": 3771,
+   "claim_quote": "Default: Number of CPU cores.",
+   "claim": "worker_concurrency defaults to the number of CPU cores.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/worker.py",
+     "kind": "source",
+     "quote": "self.concurrency = cpu_count()",
+     "line_start": 136,
+     "line_end": 136,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "When unset, the worker uses cpu_count().",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0060",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3820,
+   "doc_line_end": 3823,
+   "claim_quote": "Default: 4.\n\nHow many messages to prefetch at a time multiplied by the number of\nconcurrent processes.",
+   "claim": "worker_prefetch_multiplier defaults to 4.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "prefetch_multiplier=Option(4, type='int'),",
+     "line_start": 365,
+     "line_end": 365,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The prefetch multiplier defaults to 4.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0061",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 3860,
+   "doc_line_end": 3862,
+   "claim_quote": "Default: No limit (None).\n\nThe maximum number of ETA/countdown tasks that a worker can hold in memory at once.",
+   "claim": "worker_eta_task_limit has no limit by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "eta_task_limit=Option(None, type='int'),",
+     "line_start": 366,
+     "line_end": 366,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The option defaults to None.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0062",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 4073,
+   "doc_line_end": 4075,
+   "claim_quote": "Default: Enabled.\n\nAutomatically detect if any of the queues in",
+   "claim": "worker_detect_quorum_queues is enabled by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "detect_quorum_queues=Option(True, type='bool'),",
+     "line_start": 383,
+     "line_end": 383,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The detection option defaults to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0063",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 4585,
+   "doc_line_end": 4585,
+   "claim_quote": "Default: ``\"prefork\"`` (``celery.concurrency.prefork:TaskPool``).",
+   "claim": "worker_pool defaults to prefork.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "DEFAULT_POOL = 'prefork'",
+     "line_start": 11,
+     "line_end": 11,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "pool=Option(DEFAULT_POOL),",
+     "line_start": 360,
+     "line_end": 360,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The pool option defaults to the prefork constant.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0064",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 4613,
+   "doc_line_end": 4615,
+   "claim_quote": "Default: ``\"fork\"``.\n\nStart method used to create the child processes of the prefork pool.",
+   "claim": "worker_pool_start_method defaults to fork.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "pool_start_method=Option('fork', type='string'),",
+     "line_start": 363,
+     "line_end": 363,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The start method option defaults to fork.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0065",
+   "doc_path": "docs/userguide/configuration.rst",
+   "doc_line_start": 4791,
+   "doc_line_end": 4792,
+   "claim_quote": "The default for this value is scheduler specific.\nFor the default Celery beat scheduler the value is 300 (5 minutes)",
+   "claim": "The default beat scheduler sleeps at most 300 seconds between checks.",
+   "class": "quant",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/beat.py",
+     "kind": "source",
+     "quote": "DEFAULT_MAX_INTERVAL = 300  # 5 minutes",
+     "line_start": 49,
+     "line_end": 49,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default scheduler's max interval is 300 seconds.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0066",
+   "doc_path": "docs/userguide/daemonizing.rst",
+   "doc_line_start": 521,
+   "doc_line_end": 521,
+   "claim_quote": "By default Celery won't run workers as root.",
+   "claim": "Workers refuse to run as root by default.",
+   "class": "behavior",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "celery/platforms.py",
+     "kind": "source",
+     "quote": "if pickle_or_serialize and not c_force_root:",
+     "line_start": 900,
+     "line_end": 900,
+     "match": "exact"
+    },
+    {
+     "path": "celery/platforms.py",
+     "kind": "source",
+     "quote": "warnings.warn(SecurityWarning(ROOT_DISCOURAGED.format(",
+     "line_start": 905,
+     "line_end": 905,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Running as root is only refused when pickle (or the group-python serializer) is accepted; with the default JSON content it merely warns.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0067",
+   "doc_path": "docs/userguide/debugging.rst",
+   "doc_line_start": 39,
+   "doc_line_end": 39,
+   "claim_quote": "starting from the base port (6900 by default).",
+   "claim": "The remote debugger starts looking for a port at 6900.",
+   "class": "quant",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/contrib/rdb.py",
+     "kind": "source",
+     "quote": "DEFAULT_PORT = 6899",
+     "line_start": 56,
+     "line_end": 56,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The base port in the code is 6899.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0068",
+   "doc_path": "docs/userguide/extending.rst",
+   "doc_line_start": 876,
+   "doc_line_end": 877,
+   "claim_quote": "Celery caches the result of this scan for the lifetime\n    of the process",
+   "claim": "Entry-point discovery results are cached for the life of the process.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/utils/imports.py",
+     "kind": "source",
+     "quote": "@lru_cache(maxsize=None)",
+     "line_start": 145,
+     "line_end": 145,
+     "match": "exact"
+    },
+    {
+     "path": "celery/utils/imports.py",
+     "kind": "source",
+     "quote": "def load_extension_class_names(namespace):",
+     "line_start": 146,
+     "line_end": 146,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "load_extension_class_names is lru_cached without a size limit.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0069",
+   "doc_path": "docs/userguide/monitoring.rst",
+   "doc_line_start": 76,
+   "doc_line_end": 77,
+   "claim_quote": "This command will remove all messages from queues configured in\nthe :setting:`CELERY_QUEUES` setting",
+   "claim": "celery purge removes messages from the configured task queues.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/bin/purge.py",
+     "kind": "source",
+     "quote": "queues = set(queues or app.amqp.queues.keys())",
+     "line_start": 39,
+     "line_end": 39,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Without -Q it purges every configured queue.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0070",
+   "doc_path": "docs/userguide/monitoring.rst",
+   "doc_line_start": 361,
+   "doc_line_end": 361,
+   "claim_quote": ":program:`celery events -d` runs dump mode again",
+   "claim": "celery events -d runs dump mode.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/bin/events.py",
+     "kind": "source",
+     "quote": "@click.option('-d',\n              '--dump',",
+     "line_start": 52,
+     "line_end": 53,
+     "match": "exact"
+    },
+    {
+     "path": "celery/bin/events.py",
+     "kind": "source",
+     "quote": "@click.option('-D',\n              '--detach',",
+     "line_start": 61,
+     "line_end": 62,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The short options are now -d for dump and -D for detach.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0071",
+   "doc_path": "docs/userguide/monitoring.rst",
+   "doc_line_start": 836,
+   "doc_line_end": 837,
+   "claim_quote": "Sent every minute, if the worker hasn't sent a heartbeat in 2 minutes,\nit is considered to be offline.",
+   "claim": "Worker heartbeats are sent every minute and expire after two.",
+   "class": "behavior",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "celery/worker/heartbeat.py",
+     "kind": "source",
+     "quote": "self.interval = float(interval or 2.0)",
+     "line_start": 28,
+     "line_end": 28,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The worker's heartbeat interval defaults to 2 seconds, and the event expiry is derived from the freq field it sends.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0072",
+   "doc_path": "docs/userguide/periodic-tasks.rst",
+   "doc_line_start": 16,
+   "doc_line_end": 16,
+   "claim_quote": "By default the entries are taken from the :setting:`beat_schedule` setting",
+   "claim": "Beat reads its schedule from beat_schedule by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/beat.py",
+     "kind": "source",
+     "quote": "self.merge_inplace(self.app.conf.beat_schedule)",
+     "line_start": 465,
+     "line_end": 465,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The scheduler merges the beat_schedule configuration into its entries.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0073",
+   "doc_path": "docs/userguide/periodic-tasks.rst",
+   "doc_line_start": 361,
+   "doc_line_end": 363,
+   "claim_quote": "A crontab whose ``day_of_month`` never occurs in its ``month_of_year``\n    (e.g., ``crontab(0, 0, day_of_month='30', month_of_year='2')``) now raises\n    :exc:`ValueError` when created.",
+   "claim": "Crontabs with a day that never occurs in the given month raise ValueError.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/schedules.py",
+     "kind": "source",
+     "quote": "if not any(day <= CRON_DAYS_IN_MONTH[month]\n                   for month in self.month_of_year\n                   for day in self.day_of_month):",
+     "line_start": 448,
+     "line_end": 450,
+     "match": "exact"
+    },
+    {
+     "path": "celery/schedules.py",
+     "kind": "source",
+     "quote": "raise ValueError(CRON_INVALID_DATE.format(",
+     "line_start": 451,
+     "line_end": 451,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The constructor validates day/month combinations and raises.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0074",
+   "doc_path": "docs/userguide/periodic-tasks.rst",
+   "doc_line_start": 680,
+   "doc_line_end": 682,
+   "claim_quote": "If an entry's ``is_due()`` raises an exception, :program:`celery beat`\n    now logs the error with its traceback and tries that entry again after\n    ``max_interval``",
+   "claim": "A failing schedule entry is logged and retried after max_interval without stopping beat.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/beat.py",
+     "kind": "source",
+     "quote": "return False, self.max_interval",
+     "line_start": 312,
+     "line_end": 312,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "_is_due_failed returns a retry delay of max_interval.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0075",
+   "doc_path": "docs/userguide/routing.rst",
+   "doc_line_start": 107,
+   "doc_line_end": 109,
+   "claim_quote": "{'exchange': 'video',\n     'exchange_type': 'direct',\n     'routing_key': 'video'}",
+   "claim": "A missing queue named video is declared on exchange video with direct routing and routing key video.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "exchange = self.autoexchange(name)",
+     "line_start": 248,
+     "line_end": 248,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/amqp.py",
+     "kind": "source",
+     "quote": "return Queue(name, exchange, name, queue_arguments=queue_arguments)",
+     "line_start": 250,
+     "line_end": 250,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "default_exchange_type=Option('direct'),",
+     "line_start": 290,
+     "line_end": 290,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "new_missing binds the queue to an exchange of its own name with its name as routing key, and the default exchange type is direct.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0076",
+   "doc_path": "docs/userguide/routing.rst",
+   "doc_line_start": 723,
+   "doc_line_end": 724,
+   "claim_quote": "The routers will then be traversed in order, it will stop at the first router returning a true value, and use that as the final route for the task.",
+   "claim": "The first router that returns a non-None value decides the task's route.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/routes.py",
+     "kind": "source",
+     "quote": "for router in self.routes:\n            route = query(router, name, args, kwargs, options, task_type)\n            if route is not None:\n                return route",
+     "line_start": 104,
+     "line_end": 107,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "lookup_route returns the first non-None route.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0077",
+   "doc_path": "docs/userguide/security.rst",
+   "doc_line_start": 132,
+   "doc_line_end": 133,
+   "claim_quote": "Celery also comes with a special `auth` serializer that validates\ncommunication between Celery clients and workers",
+   "claim": "The auth serializer validates messages between clients and workers.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/security/serialization.py",
+     "kind": "source",
+     "quote": "registry.register('auth', s.serialize, s.deserialize,",
+     "line_start": 88,
+     "line_end": 88,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The auth serializer is registered with Kombu, signing on serialize and verifying on deserialize.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0078",
+   "doc_path": "docs/userguide/security.rst",
+   "doc_line_start": 156,
+   "doc_line_end": 157,
+   "claim_quote": "Enforcing the workers to only accept signed messages, you should set ``accept_content`` to ``['auth']``.",
+   "claim": "accept_content must be ['auth'] to enforce signed messages.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/security/__init__.py",
+     "kind": "source",
+     "quote": "if conf.task_serializer != 'auth' or conf.accept_content != ['auth']:",
+     "line_start": 55,
+     "line_end": 55,
+     "match": "exact"
+    },
+    {
+     "path": "celery/security/__init__.py",
+     "kind": "source",
+     "quote": "raise ImproperlyConfigured(SETTING_MISSING)",
+     "line_start": 56,
+     "line_end": 56,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "setup_security refuses to run unless the task serializer and accepted content are exactly auth.",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0079",
+   "doc_path": "docs/userguide/signals.rst",
+   "doc_line_start": 264,
+   "doc_line_end": 265,
+   "claim_quote": "Time in seconds the task took, measured from the start of tracing until\n    the return value has been stored in the result backend",
+   "claim": "The task_success runtime is measured from tracing start until the result is stored.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/trace.py",
+     "kind": "source",
+     "quote": "T = monotonic() - time_start",
+     "line_start": 648,
+     "line_end": 648,
+     "match": "exact"
+    },
+    {
+     "path": "celery/app/trace.py",
+     "kind": "source",
+     "quote": "send_success(sender=task, result=retval, runtime=T)",
+     "line_start": 668,
+     "line_end": 668,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "time_start is taken at the top of the trace, and T is computed after the result is stored, then sent with the signal.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0080",
+   "doc_path": "docs/userguide/signals.rst",
+   "doc_line_start": 620,
+   "doc_line_end": 621,
+   "claim_quote": "The sender is the host name (node name) of the worker the process belongs\nto",
+   "claim": "worker_process_init's sender is the worker's host name.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/concurrency/prefork.py",
+     "kind": "source",
+     "quote": "signals.worker_process_init.send(sender=hostname)",
+     "line_start": 100,
+     "line_end": 100,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The prefork initializer sends the signal with the worker hostname as sender.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0081",
+   "doc_path": "docs/userguide/tasks.rst",
+   "doc_line_start": 1068,
+   "doc_line_end": 1068,
+   "claim_quote": "Default is a three minute delay.",
+   "claim": "default_retry_delay is three minutes.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/task.py",
+     "kind": "source",
+     "quote": "default_retry_delay = 3 * 60",
+     "line_start": 270,
+     "line_end": 270,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The Task attribute is 180 seconds.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0082",
+   "doc_path": "docs/userguide/testing.rst",
+   "doc_line_start": 38,
+   "doc_line_end": 38,
+   "claim_quote": "Note that eagerly executed tasks don't write results to backend by default.",
+   "claim": "Eager tasks don't store a result unless task_store_eager_result is enabled.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/trace.py",
+     "kind": "source",
+     "quote": "if eager and not ignore_result and task.store_eager_result:\n                publish_result = True\n            else:\n                publish_result = not eager and not ignore_result",
+     "line_start": 494,
+     "line_end": 497,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "publish_result is False for eager runs unless store_eager_result is set.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0083",
+   "doc_path": "docs/userguide/testing.rst",
+   "doc_line_start": 190,
+   "doc_line_end": 191,
+   "claim_quote": "By default the fixture will wait up to 10 seconds for the worker to complete\noutstanding tasks",
+   "claim": "The pytest worker fixture waits up to 10 seconds at shutdown.",
+   "class": "quant",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/contrib/testing/worker.py",
+     "kind": "test",
+     "quote": "shutdown_timeout=10.0,",
+     "line_start": 108,
+     "line_end": 108,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "start_worker's shutdown timeout defaults to 10 seconds.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0084",
+   "doc_path": "docs/userguide/testing.rst",
+   "doc_line_start": 219,
+   "doc_line_end": 219,
+   "claim_quote": "Heartbeats are disabled by default",
+   "claim": "The embedded test worker has heartbeats disabled by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/contrib/testing/worker.py",
+     "kind": "test",
+     "quote": "without_heartbeat=kwargs.pop(\"without_heartbeat\", True),",
+     "line_start": 170,
+     "line_end": 170,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The worker is started with without_heartbeat=True unless overridden.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0085",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 138,
+   "doc_line_end": 138,
+   "claim_quote": "When the worker receives the :sig:`TERM` signal, it will initiate a warm shutdown.",
+   "claim": "SIGTERM starts a warm shutdown.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/apps/worker.py",
+     "kind": "source",
+     "quote": "_shutdown_handler, sig='SIGTERM', how='Warm',",
+     "line_start": 531,
+     "line_end": 531,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The SIGTERM handler is installed for a warm shutdown.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0086",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 165,
+   "doc_line_end": 165,
+   "claim_quote": "Cold shutdown is initiated when the worker receives the :sig:`QUIT` signal.",
+   "claim": "SIGQUIT starts a cold shutdown.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/apps/worker.py",
+     "kind": "source",
+     "quote": "_shutdown_handler, sig='SIGQUIT', how='Cold', callback=on_cold_shutdown, exitcode=EX_FAILURE,",
+     "line_start": 537,
+     "line_end": 537,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The SIGQUIT handler is installed for a cold shutdown.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0087",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 176,
+   "doc_line_end": 177,
+   "claim_quote": "If the environment variable ``REMAP_SIGTERM`` is set to ``SIGQUIT``, the worker will also initiate\n    a cold shutdown when it receives the :sig:`TERM` signal instead of a warm shutdown.",
+   "claim": "REMAP_SIGTERM=SIGQUIT makes SIGTERM trigger a cold shutdown.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/apps/worker.py",
+     "kind": "source",
+     "quote": "if REMAP_SIGTERM == \"SIGQUIT\":",
+     "line_start": 491,
+     "line_end": 491,
+     "match": "exact"
+    },
+    {
+     "path": "celery/apps/worker.py",
+     "kind": "source",
+     "quote": "_shutdown_handler, sig='SIGTERM', how='Cold', callback=on_cold_shutdown, exitcode=EX_FAILURE,",
+     "line_start": 527,
+     "line_end": 527,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The SIGTERM handler is rebound to cold shutdown when that variable is set.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0088",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 222,
+   "doc_line_end": 223,
+   "claim_quote": "The soft shutdown is disabled by default to maintain backward compatibility with the :ref:`worker-cold-shutdown`\nbehavior.",
+   "claim": "Soft shutdown is off by default.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/app/defaults.py",
+     "kind": "source",
+     "quote": "soft_shutdown_timeout=Option(0.0, type='float'),",
+     "line_start": 338,
+     "line_end": 338,
+     "match": "exact"
+    },
+    {
+     "path": "celery/worker/worker.py",
+     "kind": "source",
+     "quote": "if app.conf.worker_soft_shutdown_timeout > 0 and requests:",
+     "line_start": 527,
+     "line_end": 527,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default timeout is 0, and the wait only happens for a positive timeout.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0089",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 278,
+   "doc_line_end": 279,
+   "claim_quote": "The worker will stop all currently executing tasks and\nterminate immediately by raising a :exc:`@WorkerTerminate` exception in the MainProcess.",
+   "claim": "A hard shutdown terminates the worker by raising WorkerTerminate in the main process.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/apps/worker.py",
+     "kind": "source",
+     "quote": "raise WorkerTerminate(EX_FAILURE)",
+     "line_start": 415,
+     "line_end": 415,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "on_hard_shutdown raises WorkerTerminate.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0090",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 407,
+   "doc_line_end": 407,
+   "claim_quote": "``%I``:  Prefork pool process index with separator.",
+   "claim": "%I expands to the pool process index with a separator.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/utils/nodenames.py",
+     "kind": "source",
+     "quote": "_fmt_process_index_with_prefix = partial(_fmt_process_index, '-', '')",
+     "line_start": 102,
+     "line_end": 102,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "%I is the index prefixed by '-'.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0091",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 581,
+   "doc_line_end": 583,
+   "claim_quote": "The maximum number of revoked tasks to keep in memory can be\nspecified using the ``CELERY_WORKER_REVOKES_MAX`` environment\nvariable, which defaults to 50000.",
+   "claim": "The in-memory revoke set holds at most 50000 ids by default.",
+   "class": "quant",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/state.py",
+     "kind": "source",
+     "quote": "REVOKES_MAX = _int_env('CELERY_WORKER_REVOKES_MAX', 50000)",
+     "line_start": 65,
+     "line_end": 65,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The LimitedSet for revoked ids defaults to 50000.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0092",
+   "doc_path": "docs/userguide/workers.rst",
+   "doc_line_start": 932,
+   "doc_line_end": 934,
+   "claim_quote": "Before removing processes, it waits for the keepalive period (30 seconds\nby default) to pass since the last task was accepted for immediate execution\nor the pool was grown.",
+   "claim": "The autoscaler keepalive is 30 seconds by default.",
+   "class": "quant",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "celery/worker/autoscale.py",
+     "kind": "source",
+     "quote": "AUTOSCALE_KEEPALIVE = float(os.environ.get('AUTOSCALE_KEEPALIVE', 30))",
+     "line_start": 28,
+     "line_end": 28,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The keepalive defaults to 30 seconds.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  }
+ ]
+}

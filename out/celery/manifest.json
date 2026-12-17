@@ -1,0 +1,6656 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "celery",
+ "slug": "celery",
+ "generated_at": "2026-12-17T08:11:44.693Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "source_url": "https://github.com/celery/celery",
+ "corpus": {
+  "hash": "e1e49e1ea6a8012f25963fb70be6119b1e71ddd212f551a4f12ee1cd41032bf1",
+  "files_total": 797,
+  "files_included": 797,
+  "lines_included": 204301,
+  "est_input_tokens": 2042010,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "config": {
+    "files": 76,
+    "chars": 119593,
+    "tokens": 36270,
+    "lines": 4120
+   },
+   "other": {
+    "files": 20,
+    "chars": 57187,
+    "tokens": 17108,
+    "lines": 1829
+   },
+   "doc": {
+    "files": 257,
+    "chars": 1917814,
+    "tokens": 483147,
+    "lines": 59291
+   },
+   "source": {
+    "files": 242,
+    "chars": 1873403,
+    "tokens": 554500,
+    "lines": 53185
+   },
+   "test": {
+    "files": 202,
+    "chars": 3223417,
+    "tokens": 950985,
+    "lines": 85876
+   }
+  },
+  "requested_paths": null
+ },
+ "excluded": [
+  {
+   "path": "celery/apps/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "celery/bin/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "celery/contrib/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "celery/contrib/django/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "celery/contrib/testing/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "celery/utils/static/celery_128.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/_static/.keep",
+   "reason": "empty"
+  },
+  {
+   "path": "docs/images/blacksmith-logo-white-on-black.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/celery-banner-small.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/celery-banner.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/celery_128.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/celery_512.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/celeryevshotsm.jpg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/cloudamqp-logo-lightbg.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/dashboard.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/dragonfly.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/favicon.ico",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/monitor.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/result_graph.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/images/worker_graph_full.png",
+   "reason": "binary"
+  },
+  {
+   "path": "examples/celery_http_gateway/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/django/demoapp/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/django/demoapp/migrations/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/next-steps/proj/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/pydantic/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/security/ssl/worker.key",
+   "reason": "binary"
+  },
+  {
+   "path": "examples/security/ssl/worker.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "t/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/integration/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/operations/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/tests/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/tests/failover/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/tests/stamping/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/tests/stamping/workers/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/smoke/workers/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/app/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/apps/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/backends/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/bin/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/bin/test_multi.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/concurrency/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/contrib/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/contrib/django/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/contrib/proj/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/events/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/fixups/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/tasks/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/utils/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "t/unit/worker/__init__.py",
+   "reason": "empty"
+  }
+ ],
+ "included": [
+  {
+   "path": "README.rst",
+   "kind": "doc",
+   "lines": 608,
+   "chars": 18083,
+   "estTokens": 4535,
+   "sha256": "98da63a2f731efa864afa1692741f17dfb8d7a86703427ff5437892b85840eb2"
+  },
+  {
+   "path": "docs/index.rst",
+   "kind": "doc",
+   "lines": 71,
+   "chars": 1689,
+   "estTokens": 437,
+   "sha256": "ed424ceb8f281d30f6bede6a4e48268329002d3eebb7998e6de76407886a992d"
+  },
+  {
+   "path": "docs/THANKS",
+   "kind": "doc",
+   "lines": 9,
+   "chars": 494,
+   "estTokens": 138,
+   "sha256": "b4188eb85f6f4305b1e18228b02cb03b897fde51b9f2b88da55d6323d7828ada"
+  },
+  {
+   "path": "docs/changelog.rst",
+   "kind": "doc",
+   "lines": 2,
+   "chars": 30,
+   "estTokens": 22,
+   "sha256": "aea0f18d363ea5238c369371cea4862cce11246b0ad222b24b63c95f05a177c0"
+  },
+  {
+   "path": "docs/community.rst",
+   "kind": "doc",
+   "lines": 56,
+   "chars": 981,
+   "estTokens": 260,
+   "sha256": "75dc23b8aadee117175b3f35a5206ece695abee2367dd189ad21e6c351437b2a"
+  },
+  {
+   "path": "docs/contributing.rst",
+   "kind": "doc",
+   "lines": 2,
+   "chars": 33,
+   "estTokens": 23,
+   "sha256": "87d5c7434971ff248a817426c2a84940b3c3ed51251ddcaed6bb8a7d85afad80"
+  },
+  {
+   "path": "docs/copyright.rst",
+   "kind": "doc",
+   "lines": 29,
+   "chars": 931,
+   "estTokens": 247,
+   "sha256": "c20bf23cbe4fb3acd26d2a77c741ddac02c211feda40733dcf21b35be32b75ab"
+  },
+  {
+   "path": "docs/django/first-steps-with-django.rst",
+   "kind": "doc",
+   "lines": 342,
+   "chars": 11740,
+   "estTokens": 2949,
+   "sha256": "d3d3bdd14ea9af56df15a830b6e510aa0c50c1683a3649f0439ab83c32deae78"
+  },
+  {
+   "path": "docs/django/index.rst",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 137,
+   "estTokens": 49,
+   "sha256": "24350d8fc439eec921de0ca2702b4c5f98089e8bf717dd2adb523a631cecc5a1"
+  },
+  {
+   "path": "docs/faq.rst",
+   "kind": "doc",
+   "lines": 967,
+   "chars": 30331,
+   "estTokens": 7597,
+   "sha256": "5c20c50069f045ba79a95741d481a4bcba53253277d3111158d2981c83eb8ffb"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/gcpubsub.rst",
+   "kind": "doc",
+   "lines": 162,
+   "chars": 4817,
+   "estTokens": 1219,
+   "sha256": "ef68c10322fe637223fab4a44380447ca58426cbdfedde1557a36434ca547924"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/index.rst",
+   "kind": "doc",
+   "lines": 143,
+   "chars": 5378,
+   "estTokens": 1359,
+   "sha256": "24d3f44b547e62d59b25608dae45c83ba3379cd12b3134084914bb9a628ae97b"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/kafka.rst",
+   "kind": "doc",
+   "lines": 102,
+   "chars": 2789,
+   "estTokens": 712,
+   "sha256": "a7f3eae6ee3b467c24337cc917ca00678acbc7a047739fdb1c6002480b88380e"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/lavinmq.rst",
+   "kind": "doc",
+   "lines": 190,
+   "chars": 5995,
+   "estTokens": 1513,
+   "sha256": "370cdfb3b3444614075a883781b3d1c2aa813a1c7724a2bd6d3dc19197a6ed27"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/pgmq.rst",
+   "kind": "doc",
+   "lines": 295,
+   "chars": 9609,
+   "estTokens": 2417,
+   "sha256": "ebafb62c2bfca41783977d47f2fd251e71eeeed67a107110b8b1ae56742942a4"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+   "kind": "doc",
+   "lines": 307,
+   "chars": 10171,
+   "estTokens": 2557,
+   "sha256": "4a6398db6ad90bf572bf4ac03c9414e3fbb2cbbad313b67bfb1aec0a28e9e618"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/redis.rst",
+   "kind": "doc",
+   "lines": 448,
+   "chars": 17538,
+   "estTokens": 4399,
+   "sha256": "4c9a7fb7cdc2abf8711e502dd74f7dd713b9bbef1f5a3a71f2921bfc4ea59118"
+  },
+  {
+   "path": "docs/getting-started/backends-and-brokers/sqs.rst",
+   "kind": "doc",
+   "lines": 365,
+   "chars": 14120,
+   "estTokens": 3544,
+   "sha256": "9bb57b89634ec3fa746f61fa690fdb5dc27bcbba6946460c1124b8affddd7f8b"
+  },
+  {
+   "path": "docs/getting-started/first-steps-with-celery.rst",
+   "kind": "doc",
+   "lines": 488,
+   "chars": 15015,
+   "estTokens": 3768,
+   "sha256": "20db23e9e2945e46cd951bef6baca11a869b98f50074f79f9335d1d521ab8c1c"
+  },
+  {
+   "path": "docs/getting-started/index.rst",
+   "kind": "doc",
+   "lines": 16,
+   "chars": 226,
+   "estTokens": 71,
+   "sha256": "bf6c6e44fdf038c9688177ecbdeb96afda95de9c3aaea9453bd350180b5790e2"
+  },
+  {
+   "path": "docs/getting-started/introduction.rst",
+   "kind": "doc",
+   "lines": 315,
+   "chars": 10909,
+   "estTokens": 2742,
+   "sha256": "9d5b3397aa4809d288741a6e6642afde2e25e9acac62cab40728941b0a1dd6d3"
+  },
+  {
+   "path": "docs/getting-started/next-steps.rst",
+   "kind": "doc",
+   "lines": 781,
+   "chars": 23096,
+   "estTokens": 5788,
+   "sha256": "63659ab09030d897231f7d5edf7612073e32f71bc2d1e40ec6cc426dbac75154"
+  },
+  {
+   "path": "docs/getting-started/resources.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 132,
+   "estTokens": 47,
+   "sha256": "824d396b9091358c254f847e6a6e75c835718af6bb11970bdb416796fedf6e08"
+  },
+  {
+   "path": "docs/glossary.rst",
+   "kind": "doc",
+   "lines": 123,
+   "chars": 4861,
+   "estTokens": 1230,
+   "sha256": "fab78887506c68e9ab8d5d001f622a50148d258e711c69a09b08b93b2eddbd48"
+  },
+  {
+   "path": "docs/history/changelog-1.0.rst",
+   "kind": "doc",
+   "lines": 1885,
+   "chars": 58101,
+   "estTokens": 14540,
+   "sha256": "85c282d418f47b45a5ed996b6d399509f9e25ecd4d87b3731fac4eac21258a48"
+  },
+  {
+   "path": "docs/history/changelog-2.0.rst",
+   "kind": "doc",
+   "lines": 1080,
+   "chars": 34009,
+   "estTokens": 8517,
+   "sha256": "928b41ae9c7a1c01a2dd045588589ff00c496a88f5d3980512ea23a85e928709"
+  },
+  {
+   "path": "docs/history/changelog-2.1.rst",
+   "kind": "doc",
+   "lines": 768,
+   "chars": 23550,
+   "estTokens": 5902,
+   "sha256": "d6a9432e29d66bc3ed9213de654ac7dd83887c84fdbd114f287f1c18acc0cee6"
+  },
+  {
+   "path": "docs/history/changelog-2.2.rst",
+   "kind": "doc",
+   "lines": 1029,
+   "chars": 33558,
+   "estTokens": 8404,
+   "sha256": "ef0fbd37d2b4b236caa4a4eb28a92e54a6a5d468ea1189ce3c33f72f290d0f61"
+  },
+  {
+   "path": "docs/history/changelog-2.3.rst",
+   "kind": "doc",
+   "lines": 371,
+   "chars": 11199,
+   "estTokens": 2814,
+   "sha256": "2384b3fea235a3296a5ac329d37d326c31651d1c958fcf0c9a4f0d5c77bfaaea"
+  },
+  {
+   "path": "docs/history/changelog-2.4.rst",
+   "kind": "doc",
+   "lines": 416,
+   "chars": 13010,
+   "estTokens": 3267,
+   "sha256": "cdeaaa728aac49bf3c8bb1ff88d94c5b6de418bf1e5113a183a736de92cbcb21"
+  },
+  {
+   "path": "docs/history/changelog-2.5.rst",
+   "kind": "doc",
+   "lines": 219,
+   "chars": 5414,
+   "estTokens": 1368,
+   "sha256": "9f4cab900350d6310a0d8210643007e8b31d2206b3e39e909976bdef7f935b96"
+  },
+  {
+   "path": "docs/history/changelog-3.0.rst",
+   "kind": "doc",
+   "lines": 1606,
+   "chars": 49332,
+   "estTokens": 12347,
+   "sha256": "a7342ba56064ca7106e8187f3a4ac511fea919dec253723f834b2af179d4d71f"
+  },
+  {
+   "path": "docs/history/changelog-3.1.rst",
+   "kind": "doc",
+   "lines": 1736,
+   "chars": 52321,
+   "estTokens": 13095,
+   "sha256": "2beffde6895859f5adc23e457652f5da5ccb3c03c5bad657fd7f73330d7349cc"
+  },
+  {
+   "path": "docs/history/changelog-4.0.rst",
+   "kind": "doc",
+   "lines": 232,
+   "chars": 6424,
+   "estTokens": 1620,
+   "sha256": "f88bab5da2c6676238289c37a6f75b037d92b4abbfad09d893311138e53becf6"
+  },
+  {
+   "path": "docs/history/changelog-4.1.rst",
+   "kind": "doc",
+   "lines": 345,
+   "chars": 8947,
+   "estTokens": 2251,
+   "sha256": "593123cd2742f16986e304b46d6546f8434cccd5f5f31c1316ec769eda86b9a3"
+  },
+  {
+   "path": "docs/history/changelog-4.2.rst",
+   "kind": "doc",
+   "lines": 453,
+   "chars": 13588,
+   "estTokens": 3411,
+   "sha256": "2f240b4d5bbd4aa736b5912616f009e70613d43f2d4acba0f8d72f8004cb3280"
+  },
+  {
+   "path": "docs/history/changelog-4.3.rst",
+   "kind": "doc",
+   "lines": 560,
+   "chars": 17171,
+   "estTokens": 4307,
+   "sha256": "e9d8cc231abbd283e879d708fa5c9b9a111aed0a1f3602d84a8532ff6d6db5b3"
+  },
+  {
+   "path": "docs/history/changelog-4.4.rst",
+   "kind": "doc",
+   "lines": 777,
+   "chars": 24248,
+   "estTokens": 6076,
+   "sha256": "3c1ce3af9e1d84a9ceef77a777ecf0dedd06bf20d18aff3c258419f117d05894"
+  },
+  {
+   "path": "docs/history/changelog-5.0.rst",
+   "kind": "doc",
+   "lines": 174,
+   "chars": 5720,
+   "estTokens": 1444,
+   "sha256": "0366bd0d4d3589f9d46dcb121f1a85b793fb3bedda74830cee955c6db5fa026f"
+  },
+  {
+   "path": "docs/history/changelog-5.1.rst",
+   "kind": "doc",
+   "lines": 140,
+   "chars": 5592,
+   "estTokens": 1412,
+   "sha256": "cf7de71c24882eae2d717f3d8998693a2d1883a78b247bc3dfffb197a7492345"
+  },
+  {
+   "path": "docs/history/changelog-5.3.rst",
+   "kind": "doc",
+   "lines": 505,
+   "chars": 24829,
+   "estTokens": 6222,
+   "sha256": "7576ea4f4e6a489a95b9c4231ff8a17c6104744f31727d0abc63434ba48ca42c"
+  },
+  {
+   "path": "docs/history/changelog-5.4.rst",
+   "kind": "doc",
+   "lines": 195,
+   "chars": 9691,
+   "estTokens": 2437,
+   "sha256": "f5c26c3c625296ccd74557c298312b2255ef3a2e00f8b114ca8231b4e020b777"
+  },
+  {
+   "path": "docs/history/changelog-5.5.rst",
+   "kind": "doc",
+   "lines": 1723,
+   "chars": 75127,
+   "estTokens": 18796,
+   "sha256": "a9199673ea7aa90e66c5de9cad7e1ba3bcee8f52472ee152515c691efb62c254"
+  },
+  {
+   "path": "docs/history/changelog-5.6.rst",
+   "kind": "doc",
+   "lines": 309,
+   "chars": 11315,
+   "estTokens": 2843,
+   "sha256": "0661faeeebe1f9daaaaa20a1fdec8cb8d40b12af75906774b56b9494a71e87b3"
+  },
+  {
+   "path": "docs/history/changelog-5.7.rst",
+   "kind": "doc",
+   "lines": 634,
+   "chars": 30282,
+   "estTokens": 7585,
+   "sha256": "05bb30d93fc76bae11f140c1dc20009595a52753a38a3c27e829028ae793ad80"
+  },
+  {
+   "path": "docs/history/index.rst",
+   "kind": "doc",
+   "lines": 53,
+   "chars": 855,
+   "estTokens": 228,
+   "sha256": "cfe61eebec7a914422cf84f34178574bbb25a5fc6319c06bd9c0e906e5e601cb"
+  },
+  {
+   "path": "docs/history/whatsnew-2.5.rst",
+   "kind": "doc",
+   "lines": 518,
+   "chars": 16021,
+   "estTokens": 4020,
+   "sha256": "8f8a67aaba7ccfd01e5ea1736bf12f21ad9413481ac3b9dbb09137de24ca6b3e"
+  },
+  {
+   "path": "docs/history/whatsnew-3.0.rst",
+   "kind": "doc",
+   "lines": 1033,
+   "chars": 30889,
+   "estTokens": 7737,
+   "sha256": "7b68b58f4c050f54bb03272d47536b61725ba0dd7cf858341eca2658755fa582"
+  },
+  {
+   "path": "docs/history/whatsnew-3.1.rst",
+   "kind": "doc",
+   "lines": 1279,
+   "chars": 44115,
+   "estTokens": 11043,
+   "sha256": "e8b8cbb318e7a3235015bc1fa035a24a11a73a09e6fc8c3c238341b19cefa1fc"
+  },
+  {
+   "path": "docs/history/whatsnew-4.0.rst",
+   "kind": "doc",
+   "lines": 2352,
+   "chars": 76437,
+   "estTokens": 19124,
+   "sha256": "3846a9a3990ab167c3afa16eef3af6b0155d3fe90e2c87a59e15c8f0e35461e6"
+  },
+  {
+   "path": "docs/history/whatsnew-4.1.rst",
+   "kind": "doc",
+   "lines": 259,
+   "chars": 8231,
+   "estTokens": 2072,
+   "sha256": "84f1db1e16e7383e88a1b833e84d7ac2681d20e0b322d5d55a62c5257c447932"
+  },
+  {
+   "path": "docs/history/whatsnew-4.2.rst",
+   "kind": "doc",
+   "lines": 999,
+   "chars": 35654,
+   "estTokens": 8928,
+   "sha256": "a37adef353026d4f920669f29809216e4ffd3717e1c75c95b451c0cfd9ea0a13"
+  },
+  {
+   "path": "docs/history/whatsnew-4.3.rst",
+   "kind": "doc",
+   "lines": 557,
+   "chars": 16812,
+   "estTokens": 4217,
+   "sha256": "7ed8955a525930c008a88983a47d42ceb121013b2f29e4fc8d7635c1198463ca"
+  },
+  {
+   "path": "docs/history/whatsnew-4.4.rst",
+   "kind": "doc",
+   "lines": 251,
+   "chars": 6997,
+   "estTokens": 1764,
+   "sha256": "f0a046935d846b3091f7dd782ad4918b8e340e8954a62f7e45689afaa38c7a47"
+  },
+  {
+   "path": "docs/history/whatsnew-5.0.rst",
+   "kind": "doc",
+   "lines": 344,
+   "chars": 11612,
+   "estTokens": 2917,
+   "sha256": "064234f0a96e58c8652bf7a36d2ba1c173449501004cbefae60d74a13d5d46bb"
+  },
+  {
+   "path": "docs/history/whatsnew-5.1.rst",
+   "kind": "doc",
+   "lines": 440,
+   "chars": 14119,
+   "estTokens": 3544,
+   "sha256": "ac00c9c3a64b0f1f462aeacb68ac1cbd8e3a33683de9713aa2212bcadc787644"
+  },
+  {
+   "path": "docs/history/whatsnew-5.3.rst",
+   "kind": "doc",
+   "lines": 351,
+   "chars": 11261,
+   "estTokens": 2830,
+   "sha256": "895c3033e28d6a0230043ad67e1b140350d2ca71cd2d55843214f908e90a1535"
+  },
+  {
+   "path": "docs/history/whatsnew-5.4.rst",
+   "kind": "doc",
+   "lines": 234,
+   "chars": 7057,
+   "estTokens": 1779,
+   "sha256": "9f4cd5f476d452b84daf876a08871e4f6af6a0a4ceef3314356eb6c5aa60b74f"
+  },
+  {
+   "path": "docs/history/whatsnew-5.5.rst",
+   "kind": "doc",
+   "lines": 361,
+   "chars": 11531,
+   "estTokens": 2897,
+   "sha256": "4e52c0fbb29529a4c6ec6887902eae4d92278c170da52425ab7bfedee1f30b22"
+  },
+  {
+   "path": "docs/history/whatsnew-5.6.rst",
+   "kind": "doc",
+   "lines": 287,
+   "chars": 9054,
+   "estTokens": 2278,
+   "sha256": "4b042cb06bfae34af66f5d51eacbd8eaae20a0b9da2eca5290b2ad73347e9062"
+  },
+  {
+   "path": "docs/history/whatsnew-5.7.rst",
+   "kind": "doc",
+   "lines": 385,
+   "chars": 22550,
+   "estTokens": 5652,
+   "sha256": "983e4db183bee59626b858e33ccd9c3bccc6dc13f460be45c518e1ce61e344e1"
+  },
+  {
+   "path": "docs/includes/installation.txt",
+   "kind": "doc",
+   "lines": 175,
+   "chars": 4225,
+   "estTokens": 1071,
+   "sha256": "eb5dbfc45d61d3b487303a5acf0522a9c8abb526e1e801a74b88db70a02e165a"
+  },
+  {
+   "path": "docs/includes/introduction.txt",
+   "kind": "doc",
+   "lines": 202,
+   "chars": 6409,
+   "estTokens": 1617,
+   "sha256": "22f36a3b685863e9310561c03af2bf6545cd515b7013503c992fe6c79112639a"
+  },
+  {
+   "path": "docs/includes/resources.txt",
+   "kind": "doc",
+   "lines": 58,
+   "chars": 1413,
+   "estTokens": 368,
+   "sha256": "f184ab0b45d1e3905e50c8aa9cfa7096158fbac4c3f83efb95bf9dd6b902fe1d"
+  },
+  {
+   "path": "docs/internals/app-overview.rst",
+   "kind": "doc",
+   "lines": 215,
+   "chars": 5985,
+   "estTokens": 1511,
+   "sha256": "449c54cfba9bb2a9eafce99fc1ed01d66ed58e2603509d8262e86bda5c62d897"
+  },
+  {
+   "path": "docs/internals/deprecation.rst",
+   "kind": "doc",
+   "lines": 243,
+   "chars": 5752,
+   "estTokens": 1452,
+   "sha256": "46d6821872240fdaa54749c1e15926cbb426d76910c88c3918f79339a18d5322"
+  },
+  {
+   "path": "docs/internals/guide.rst",
+   "kind": "doc",
+   "lines": 335,
+   "chars": 8584,
+   "estTokens": 2160,
+   "sha256": "f47c61a2598682f8716c6531512f643b1005f95f61eda232cd08d1d48c23b771"
+  },
+  {
+   "path": "docs/internals/index.rst",
+   "kind": "doc",
+   "lines": 19,
+   "chars": 206,
+   "estTokens": 66,
+   "sha256": "9e23797f7bc4532167fe91e7c4b9db6ab186363ab626a80266d547e3a5098238"
+  },
+  {
+   "path": "docs/internals/protocol.rst",
+   "kind": "doc",
+   "lines": 399,
+   "chars": 10061,
+   "estTokens": 2530,
+   "sha256": "e7163aecc716ba4d80f7944dd072559683fc4687af4e41d72388b1b3df0e2918"
+  },
+  {
+   "path": "docs/internals/reference/celery._state.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 226,
+   "estTokens": 71,
+   "sha256": "02f3b5697a9201bff4c0a746dc4392bce4d36f0a751279f0f085dcf9960a0063"
+  },
+  {
+   "path": "docs/internals/reference/celery.app.annotations.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 257,
+   "estTokens": 79,
+   "sha256": "9adeb255875a8ab657109a91d8779d96be170a09b9535a2204fde07b7428396e"
+  },
+  {
+   "path": "docs/internals/reference/celery.app.routes.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 224,
+   "estTokens": 70,
+   "sha256": "66c61a0d0644296c3b47b50564240f5a8d625d3d4f4b689b23c28fae8278b445"
+  },
+  {
+   "path": "docs/internals/reference/celery.app.trace.rst",
+   "kind": "doc",
+   "lines": 16,
+   "chars": 331,
+   "estTokens": 97,
+   "sha256": "fcdc9759fcea84e6ffa88b129c2e71a74c0db86b7062f927207d576ece1f8ae6"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.arangodb.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "999f57f585da3a4697d249b72af632004282b05dcf5c3d7e5631afea7642f49e"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.asynchronous.rst",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "ef297a958a201c2719421e505332d7bebaf5f6689793c506e9328a1d7c72ac9e"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.azureblockblob.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 293,
+   "estTokens": 88,
+   "sha256": "63a071b12e16bda2369b808ddc508ec43aec96da4e5ec6512b0ec99059ae56f8"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.base.rst",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 243,
+   "estTokens": 75,
+   "sha256": "7f7995bb9f61e7847960495ab7b12bd8c7b587397902131b71286fb42d2591a8"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.cache.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 256,
+   "estTokens": 78,
+   "sha256": "bad0531c41d0b344f376ad60e83ec46d3b7e9091ae7b986f566db61cbbc6a837"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.cassandra.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 278,
+   "estTokens": 84,
+   "sha256": "d0059d0e33921d2b30b19f1a1fad782082a67f048d3a4b4b6d8fd301d6902160"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.consul.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 253,
+   "estTokens": 78,
+   "sha256": "15f1ed1cf5938c2ed65dfd57b2acc9f2ed99988b90d6dd1a2d9b54c020613aa3"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.cosmosdbsql.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 284,
+   "estTokens": 85,
+   "sha256": "e7dfa10546de5808ee7561957c70f53e3a53641b9b8bc20faf2db13020f2b68d"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.couchbase.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 270,
+   "estTokens": 82,
+   "sha256": "2cb8c3f86fac2ad7e22a13d7fd314ec6c96f320253fea112c4c635e0fff60508"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.couchdb.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 262,
+   "estTokens": 80,
+   "sha256": "9e6fa73c2432ba7f3435a077e71a25b1a1aca65ec5c24b276353851719fdcecc"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.database.models.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 276,
+   "estTokens": 83,
+   "sha256": "a708eb3fbeb1b9a8e73569646b196a15846e45a6816f8377297c9cdb23c7fa6b"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.database.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 293,
+   "estTokens": 88,
+   "sha256": "83310b00f074349abf05fb5d1d029bcb8808dda1e92e1bf9578410107ec0b7f3"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.database.session.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 283,
+   "estTokens": 85,
+   "sha256": "e10985b3eb702abfded0a5d2e809c0eb3f58655f7d098fbf6d4d6147869c4f4c"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.dynamodb.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 265,
+   "estTokens": 81,
+   "sha256": "aff3839534e1c026a3054faab3a6c96f953031729b11086ce91c3594e3400a47"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.elasticsearch.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 280,
+   "estTokens": 84,
+   "sha256": "8043e25d7fe507e7b999e40590fd898c0e164b1b2d44ed5f13e033b349581602"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.filesystem.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 269,
+   "estTokens": 82,
+   "sha256": "ab7204b9cf07354c2581cdf7852e22ba66f4427825d27228a22dd7494d439666"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.gcs.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 248,
+   "estTokens": 76,
+   "sha256": "f9b1ec4e38e5603827f184a5b3b6bc816b289d3567cdc08fab449ac7a6e551e3"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.mongodb.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 264,
+   "estTokens": 80,
+   "sha256": "36bbe3b0234acad3bb2622e0115f372f7e228f8b6a62ab88511443300fea843d"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.redis.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 254,
+   "estTokens": 78,
+   "sha256": "1161e1c90b25bc5fad9cd8dbcaeeb1cfc64609405f16daa3ce17a6665df8a5d0"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.rpc.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 242,
+   "estTokens": 75,
+   "sha256": "0d50c69913a2a90966cd25865660efdfaed1635062211861a41006e219240a34"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 206,
+   "estTokens": 66,
+   "sha256": "cabe6c088de2a25a0c0b0479424e96a6ae1a1187ba85e61b759985803c63e6eb"
+  },
+  {
+   "path": "docs/internals/reference/celery.backends.s3.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 245,
+   "estTokens": 76,
+   "sha256": "5b3fb3f0ecbdce5b8c27cd8a991b7b34407116f57a790c1132c8d44b48857933"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.base.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 270,
+   "estTokens": 82,
+   "sha256": "291f4d865012024b9c262a4977a9bc5e214d7d18a8cfd3359fcfee5f5d39bd7b"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.eventlet.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 310,
+   "estTokens": 92,
+   "sha256": "a6f98244abb7e8a75adc81467ba97a6a24788ee949a18e8cc326f8088460a04c"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.gevent.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 304,
+   "estTokens": 90,
+   "sha256": "34653cf7242a2cb0c6dc1e3c70834bc08eb73036fa3297209762e79a00d7ce7e"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.prefork.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 307,
+   "estTokens": 91,
+   "sha256": "5b913104eac6ec93e3ef24ab16000d1fb41f099b63fdb42f2590ba9aadca2b1c"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 229,
+   "estTokens": 72,
+   "sha256": "cdf7b05b0d6cd3ace54882f214cc685509784ebf81747520225dc28dc3232f85"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.solo.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 310,
+   "estTokens": 92,
+   "sha256": "d11d30a6f6bad8e66ab915f7ad463ed2adca007dfce7bd7f5900c669c5b1293b"
+  },
+  {
+   "path": "docs/internals/reference/celery.concurrency.thread.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 304,
+   "estTokens": 90,
+   "sha256": "c54ae97381289ae8317c05fee135edbc6d29aaa96eb4ca94445e5cbb1c1f57a6"
+  },
+  {
+   "path": "docs/internals/reference/celery.events.cursesmon.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 260,
+   "estTokens": 79,
+   "sha256": "8c7b6b01d5aca20be52fedab65ef75f4170ae250e5a9cc730dd3092a96b0ec8e"
+  },
+  {
+   "path": "docs/internals/reference/celery.events.dumper.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 251,
+   "estTokens": 77,
+   "sha256": "426ed0572f2a4d26f78ae9dcf7791cbd6a6956a7aa11333f88a6a9c88a4dcd7a"
+  },
+  {
+   "path": "docs/internals/reference/celery.events.snapshot.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 257,
+   "estTokens": 79,
+   "sha256": "73c69462bd469d2ca322fefb77380fccd6ad2721ef8bf56530b96d1a596b8f1c"
+  },
+  {
+   "path": "docs/internals/reference/celery.platforms.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 231,
+   "estTokens": 72,
+   "sha256": "2a611135e25ea9d6109abd7ada578f7d0d78ab914d22c2c34946a618a268a770"
+  },
+  {
+   "path": "docs/internals/reference/celery.security.certificate.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 272,
+   "estTokens": 82,
+   "sha256": "6022fc116d9e0716263221f92b5443ff99ee0d00fedb6edb74a318673c826254"
+  },
+  {
+   "path": "docs/internals/reference/celery.security.key.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 248,
+   "estTokens": 76,
+   "sha256": "ce0569ba18fb5a263842255c7fbb182d8ffe3ae508ec3bc092bda577610fbddf"
+  },
+  {
+   "path": "docs/internals/reference/celery.security.serialization.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 278,
+   "estTokens": 84,
+   "sha256": "f33594e55f88d21c419acd99622f1f04ddb2f80ec0958f80e9a877f401b12372"
+  },
+  {
+   "path": "docs/internals/reference/celery.security.utils.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 254,
+   "estTokens": 78,
+   "sha256": "e974bc375ef7a062bc6200ab42c4b5c3e1a55399c3f0fe894dfd79e1c2564c90"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.abstract.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 256,
+   "estTokens": 78,
+   "sha256": "10aa0e13feb2d4704d8506ff8004bb823e35a5bc26189b098b2299048d9e7241"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.collections.rst",
+   "kind": "doc",
+   "lines": 13,
+   "chars": 252,
+   "estTokens": 77,
+   "sha256": "015d9734f2792016534ae0acfb99e6322d20cd8907ec2f5227f277519e9fb339"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.deprecated.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 260,
+   "estTokens": 79,
+   "sha256": "f5e9c9d810a67b6b825283df4968b3cf2ca3945b7fd06b6b30248d2ab470f7a6"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.dispatch.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 252,
+   "estTokens": 77,
+   "sha256": "66ab872375a4226d30329803c70a1075f3c438e7bbf6946ed701226a94d44bd1"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.dispatch.signal.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 295,
+   "estTokens": 88,
+   "sha256": "7f3e68181f0872d13048494df174a931684115ad9eab23b13bb04615cfbdecaa"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.functional.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 282,
+   "estTokens": 85,
+   "sha256": "24bc5247ff459b25632e206c69145a6287953a8b15bb039b62887e79c8fe1f09"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.graph.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 245,
+   "estTokens": 76,
+   "sha256": "0bde9927aeaa639a516249bd9140bed5767244fef9b7faa3ba2d30be615ef8ef"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.imports.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 273,
+   "estTokens": 83,
+   "sha256": "a606ceb47cb74c21be87afe4bd3dbbf368d00a2125417a6e7230f9f4a48429ae"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.iso8601.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "6abf8b5ac1d653682cae370f52a1fa406df3d6545f5dbe90428733eee8b75d99"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.log.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 261,
+   "estTokens": 80,
+   "sha256": "1503fdece78227005074528d0e40e812e177d8e6523725ecdd5fd0a6feb5b638"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.nodenames.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 257,
+   "estTokens": 79,
+   "sha256": "062ae1d3b494a7118d7f46aaebd2f99e484f07972349fcc3077e9f514beb3b89"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.objects.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "867f4af63c65da787e51fc6c8035a230c380c2e6099947cf36903011b0f9f42b"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 195,
+   "estTokens": 63,
+   "sha256": "b62f47c4f21ace6b590927ba3bc904073d6850ee3242ed3d710a5c6bcb91ec01"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.saferepr.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 256,
+   "estTokens": 78,
+   "sha256": "08ebee4141542552b5ad5133b4f1b60ad7f4585315d3a5f173239fffcc88efdd"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.serialization.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 273,
+   "estTokens": 83,
+   "sha256": "2f54508748f6f05effeb26308d27d181e70d22d51a0256f9d6fd322a89001555"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.sysinfo.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "97d93e4061e16a86265b9ae717eb3bb3b1d9dad3cb75dff5de3a42b17187c551"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.term.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 264,
+   "estTokens": 80,
+   "sha256": "4408f39bdde37f2b8b2c3e772ae781c00cff492ae9cf8493367a501831a46d7e"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.text.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 264,
+   "estTokens": 80,
+   "sha256": "5453b1368c2d1424bff516e678c6564e04778bf36e939d3f9eead6fbb9b76a5c"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.threads.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 251,
+   "estTokens": 77,
+   "sha256": "1179ab2da6f2598a62980747d7cc6cee71c12d5bed53c50c18e0e9dee1466a24"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.time.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 258,
+   "estTokens": 79,
+   "sha256": "9373f84ae4817954117b9eb6615aa2b834f1aaea955f582476dad2bf28de77f6"
+  },
+  {
+   "path": "docs/internals/reference/celery.utils.timer2.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 224,
+   "estTokens": 70,
+   "sha256": "1e80cfae4126e96d3162d3b30193c6727c969b704cc87cb2ffcd1352ecb12c46"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.autoscale.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 256,
+   "estTokens": 78,
+   "sha256": "ed5767a7594339aab2f735edc3452ac2dec927d398e3c80ac2ec7d62d60266be"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.components.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 259,
+   "estTokens": 79,
+   "sha256": "d22daf44945c268ffeb3e6e8ad14e2535bad2eb61f7b79bec1d05dbfb2342fbe"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.control.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 260,
+   "estTokens": 79,
+   "sha256": "e9973a906f95c93a3a9c59fa30dd8db871182471cb29cc7379218c720cbd6bda"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.heartbeat.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 266,
+   "estTokens": 81,
+   "sha256": "d0ea7ea43546edbf7fa5603107044d5d30c84d7f0811dc2390cb35a684154451"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.loops.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 236,
+   "estTokens": 73,
+   "sha256": "06022b6a9de64c0c6e4e5cd5ad62da514a84565cb6b51af781eda6a577fd9f75"
+  },
+  {
+   "path": "docs/internals/reference/celery.worker.pidbox.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 239,
+   "estTokens": 74,
+   "sha256": "2afe76e69dc90e5e27e0261a6f94a6bd1a878b8ea064efbd433703af6b1956c9"
+  },
+  {
+   "path": "docs/internals/reference/index.rst",
+   "kind": "doc",
+   "lines": 79,
+   "chars": 1984,
+   "estTokens": 510,
+   "sha256": "d7f671b0a7c34fbbe39380899ed11fa26bf16c18dd5720f4415b4c32f5756ff5"
+  },
+  {
+   "path": "docs/internals/worker.rst",
+   "kind": "doc",
+   "lines": 58,
+   "chars": 1452,
+   "estTokens": 377,
+   "sha256": "d1987f3285dba1b7733e33681613aaea8fdd9610b8a6e9f39008762576e7ab79"
+  },
+  {
+   "path": "docs/reference/celery.app.amqp.rst",
+   "kind": "doc",
+   "lines": 57,
+   "chars": 1379,
+   "estTokens": 359,
+   "sha256": "7c3559385e2fe541399638ed92120422d3f2f278b0632da0ac4cf4e3f2b9d990"
+  },
+  {
+   "path": "docs/reference/celery.app.autoretry.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 237,
+   "estTokens": 74,
+   "sha256": "02d0219b2ceed822a29fef7be5c5b4a3135cbe6447c7b686db3a724a66764666"
+  },
+  {
+   "path": "docs/reference/celery.app.backends.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 234,
+   "estTokens": 73,
+   "sha256": "3f3b7f7e9fcb4f3981f577f9d1007ef9f4cd06e5bb23e14046779f9fac73f383"
+  },
+  {
+   "path": "docs/reference/celery.app.builtins.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 268,
+   "estTokens": 81,
+   "sha256": "e4186b03c8d7e6ddb5724c0481aa030c2cbb35a82d19530d608e3638d89ada1b"
+  },
+  {
+   "path": "docs/reference/celery.app.control.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 265,
+   "estTokens": 81,
+   "sha256": "9cb58017efb5b74c3f74d3985f3dfb3bf83fc0ce2ca4c55e0910814d6bfc0d78"
+  },
+  {
+   "path": "docs/reference/celery.app.defaults.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 528,
+   "estTokens": 146,
+   "sha256": "00441e0ae2ea85839d4261ad38a6f031939697ada60be386a87024f1469d7a4c"
+  },
+  {
+   "path": "docs/reference/celery.app.events.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 222,
+   "estTokens": 70,
+   "sha256": "285da8262a3f6ccf8500f8fbe67c079bfc69ef110c0fa6ee49ca24c403802072"
+  },
+  {
+   "path": "docs/reference/celery.app.log.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 213,
+   "estTokens": 68,
+   "sha256": "4485481c337b375befb61f4d317358e4768f563a89ad39435c639fe4718363d4"
+  },
+  {
+   "path": "docs/reference/celery.app.registry.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 228,
+   "estTokens": 71,
+   "sha256": "34f125a8145b4b87b2f3a7af8fbf2912ecb2b6cd0ca8fb2639ecbd0afda3e8c0"
+  },
+  {
+   "path": "docs/reference/celery.app.rst",
+   "kind": "doc",
+   "lines": 20,
+   "chars": 288,
+   "estTokens": 86,
+   "sha256": "82fef869eaaea5fa816956046eefd9f72fcc034226d0d87393831eaa708047de"
+  },
+  {
+   "path": "docs/reference/celery.app.task.rst",
+   "kind": "doc",
+   "lines": 11,
+   "chars": 226,
+   "estTokens": 71,
+   "sha256": "adb36fa441372a4c5c2fd985b392b0f7183401c1893524338f23caf0ce726ed9"
+  },
+  {
+   "path": "docs/reference/celery.app.utils.rst",
+   "kind": "doc",
+   "lines": 20,
+   "chars": 444,
+   "estTokens": 125,
+   "sha256": "e71bd78d13320ef91bb0f1789f38fedd9d05b302a92cfd9ad8c57b151389c498"
+  },
+  {
+   "path": "docs/reference/celery.apps.beat.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 253,
+   "estTokens": 78,
+   "sha256": "975576d65abf54261623a92f7fb3043d5931730ed7a6da6bf0f6d20d8b3b462c"
+  },
+  {
+   "path": "docs/reference/celery.apps.multi.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 236,
+   "estTokens": 73,
+   "sha256": "509e72d0c4c22ac3725e23d39ed92dba84b53cc60174be3a4cf2c65ab5f6968f"
+  },
+  {
+   "path": "docs/reference/celery.apps.worker.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 239,
+   "estTokens": 74,
+   "sha256": "c19e537a533cc2df653ce0db08adfc8231937a8efccb4266e2fcde447b148a65"
+  },
+  {
+   "path": "docs/reference/celery.beat.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 220,
+   "estTokens": 69,
+   "sha256": "4c4a7f19bae86b2709842f4bd4ecb54c294d13e511ef436ff7dcf8a4ff6c098a"
+  },
+  {
+   "path": "docs/reference/celery.bin.amqp.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 189,
+   "estTokens": 62,
+   "sha256": "df8ced8e2cd1308fe5e6fc735728367c6a77f4c13d5d0a45ac0b30e97c9ec66d"
+  },
+  {
+   "path": "docs/reference/celery.bin.base.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 216,
+   "estTokens": 68,
+   "sha256": "df2c61789bbbd6463178b5f60379979ee620f9df87a5ca371d33fd3c21d8992f"
+  },
+  {
+   "path": "docs/reference/celery.bin.beat.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 254,
+   "estTokens": 78,
+   "sha256": "ba34be304b7e248c0c5720112c34cc1e279f0019e5cb69578aafa362c95738bd"
+  },
+  {
+   "path": "docs/reference/celery.bin.call.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 258,
+   "estTokens": 79,
+   "sha256": "88fb5fd3b323bacfcec8268f0b9240529f76d064dfc376e5969e0eefe78a5ba8"
+  },
+  {
+   "path": "docs/reference/celery.bin.celery.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 242,
+   "estTokens": 75,
+   "sha256": "08d22389ea7bf67774f59764a04edf52d0d8ae03e52f064923b70014fbb8e3d6"
+  },
+  {
+   "path": "docs/reference/celery.bin.control.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "210e9a8cdde551622c305443dd5c8e7feeded359d4f9d4dfdcdc03c175f98577"
+  },
+  {
+   "path": "docs/reference/celery.bin.events.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 264,
+   "estTokens": 80,
+   "sha256": "4b55f5c7b6957eca6e348e42696ad30cacf10f79daf3b7fd14d41f3788d0d70b"
+  },
+  {
+   "path": "docs/reference/celery.bin.graph.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 261,
+   "estTokens": 80,
+   "sha256": "984edb479ad18e5dc0200d93a2f48cd17b6a6a4e36a96423dce6d6f406200ad0"
+  },
+  {
+   "path": "docs/reference/celery.bin.list.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 258,
+   "estTokens": 79,
+   "sha256": "d8d290b281cc308678d1009ef2d525d56d96e6b2fcde0889a994d77f4a8907a8"
+  },
+  {
+   "path": "docs/reference/celery.bin.logtool.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "626a1171e313184d4106598a191841d5c9323ba4f442adf6ef3c1a69cd204702"
+  },
+  {
+   "path": "docs/reference/celery.bin.migrate.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "ab5a8d2ed1402a3e970c94b111932c16a45a3a9355b953d4750b045fb4fc03f3"
+  },
+  {
+   "path": "docs/reference/celery.bin.multi.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 249,
+   "estTokens": 77,
+   "sha256": "a438dde898bd4aa245b8596be26ee1bbc651777224d56727473feabfdf114fb7"
+  },
+  {
+   "path": "docs/reference/celery.bin.purge.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 261,
+   "estTokens": 80,
+   "sha256": "b20d59a6807d91acec5685d5c3bca6e499d80884184fc0471853824c7610ee2d"
+  },
+  {
+   "path": "docs/reference/celery.bin.result.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 264,
+   "estTokens": 80,
+   "sha256": "a30d797049eb573b7c4fb80b823d59f6804eae1aae89224be4ce62904274c2ed"
+  },
+  {
+   "path": "docs/reference/celery.bin.shell.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 261,
+   "estTokens": 80,
+   "sha256": "dee7bb37261420b530ad3e93d25f6f5b42217b48eefc8fa9d106701585bc2ad6"
+  },
+  {
+   "path": "docs/reference/celery.bin.upgrade.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 267,
+   "estTokens": 81,
+   "sha256": "76c432084760753dffabdcb06dd0c861aef1a78b5ebb8c3e9246770f3978bd8e"
+  },
+  {
+   "path": "docs/reference/celery.bin.worker.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 242,
+   "estTokens": 75,
+   "sha256": "cab4b5193e999e38d2e559d17824c7e017c5ed680b5aa202c4ef8721bf2a5170"
+  },
+  {
+   "path": "docs/reference/celery.bootsteps.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 239,
+   "estTokens": 74,
+   "sha256": "442bd430112716a33f5b355287a78587d9cce2c16708a9a5efc699e1dcca9ad5"
+  },
+  {
+   "path": "docs/reference/celery.contrib.abortable.rst",
+   "kind": "doc",
+   "lines": 13,
+   "chars": 290,
+   "estTokens": 87,
+   "sha256": "893d58c217079a879d76ce853fc480ee7d4c149e6f8227899cf05666231b77f0"
+  },
+  {
+   "path": "docs/reference/celery.contrib.django.task.rst",
+   "kind": "doc",
+   "lines": 18,
+   "chars": 310,
+   "estTokens": 92,
+   "sha256": "b09bb88824a2e616c680608b5f3f950ffc300d2dfb3a9b95c6e2dddbc6f63f52"
+  },
+  {
+   "path": "docs/reference/celery.contrib.migrate.rst",
+   "kind": "doc",
+   "lines": 13,
+   "chars": 230,
+   "estTokens": 72,
+   "sha256": "a08c85e98f6a9752ab5dffe68f3252c6d72c3ed1bc2121a5ef1f3b9b4cd1ad7c"
+  },
+  {
+   "path": "docs/reference/celery.contrib.pytest.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 273,
+   "estTokens": 83,
+   "sha256": "4403a368207a74eeb0c946fc6b1cf4f00e72cc65d7dee4462b4b4bb6b77c2f0d"
+  },
+  {
+   "path": "docs/reference/celery.contrib.rdb.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 256,
+   "estTokens": 78,
+   "sha256": "05c770f9eca8dab4dc3c9f89d2c7a699a4d0f2da22c12b13e1fb8359fb035bd6"
+  },
+  {
+   "path": "docs/reference/celery.contrib.sphinx.rst",
+   "kind": "doc",
+   "lines": 9,
+   "chars": 184,
+   "estTokens": 60,
+   "sha256": "46459fe470e7826cfcd4ecc0fe5b0c30e6ff1ee4fd6239c8d061f189e52846f9"
+  },
+  {
+   "path": "docs/reference/celery.contrib.testing.app.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 288,
+   "estTokens": 86,
+   "sha256": "e431c42c2d114539416037720eaa1894d3710ed9aa92c4f4a6fc46bb4e4ad86f"
+  },
+  {
+   "path": "docs/reference/celery.contrib.testing.manager.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 300,
+   "estTokens": 89,
+   "sha256": "7b7be5ffb449f925349f2ad453f11a9ffec8f162b8a5a6c71dd0c5663b094f4a"
+  },
+  {
+   "path": "docs/reference/celery.contrib.testing.mocks.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "1a7366ddd59ebac5cfcfb34768441267906ddd3a398ecbfd6a8ae9a06badfc9d"
+  },
+  {
+   "path": "docs/reference/celery.contrib.testing.worker.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 297,
+   "estTokens": 89,
+   "sha256": "a597daf454cbe1a2267b77e8a610aaf80e9a3984b92795af6152eb407f385cc2"
+  },
+  {
+   "path": "docs/reference/celery.events.dispatcher.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 304,
+   "estTokens": 90,
+   "sha256": "77021349f102121b0e3bee96511e75948c2878017bd0fdd74e5c99f03179fe5f"
+  },
+  {
+   "path": "docs/reference/celery.events.event.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "e1aa023bfe712139cae598080fedfa68675cfc94ce0392b78f2ac76b4cc00570"
+  },
+  {
+   "path": "docs/reference/celery.events.receiver.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 303,
+   "estTokens": 90,
+   "sha256": "6eed7e7449762ea9407ac03c0702db52a2142ac9b38e16bb1e82045ac84cabe5"
+  },
+  {
+   "path": "docs/reference/celery.events.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 194,
+   "estTokens": 63,
+   "sha256": "d1f00878ccd6d69c96d5a7466a03b1349253661a44153ed2aee3e7f9f014fddc"
+  },
+  {
+   "path": "docs/reference/celery.events.state.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "49cac17ae5faebb80bd2ebd772afaa28a5583b3811831753b4b215e073c690d7"
+  },
+  {
+   "path": "docs/reference/celery.exceptions.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 222,
+   "estTokens": 70,
+   "sha256": "36a1ee6b874e0630e77c0b9c2fe5a4ad11a86578d53de950ff37a8bd28a504ca"
+  },
+  {
+   "path": "docs/reference/celery.loaders.app.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 227,
+   "estTokens": 71,
+   "sha256": "37245cbb0a6472ef344280da8c5de2f030c59116876655deedf006a21c70bc09"
+  },
+  {
+   "path": "docs/reference/celery.loaders.base.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 250,
+   "estTokens": 77,
+   "sha256": "4a781eb9241b09b6f0d56d25d7e1730061124f640a72197eb4973d8e599a1013"
+  },
+  {
+   "path": "docs/reference/celery.loaders.default.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 255,
+   "estTokens": 78,
+   "sha256": "d9e797edc3cc3ea55b01e9037016379dfc3b155bef577e0495db8511acb89b5e"
+  },
+  {
+   "path": "docs/reference/celery.loaders.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 237,
+   "estTokens": 74,
+   "sha256": "57ed87a304f0b6aaa484eff9b0907a6a0e720e6cb404c5b0ee1e85fb10009274"
+  },
+  {
+   "path": "docs/reference/celery.result.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 204,
+   "estTokens": 65,
+   "sha256": "feb303041d03bce366d88c68e3051b2a24ed13f4745b32eab3d102dd66f99fab"
+  },
+  {
+   "path": "docs/reference/celery.rst",
+   "kind": "doc",
+   "lines": 168,
+   "chars": 3895,
+   "estTokens": 988,
+   "sha256": "59109cea868fa1adb67f5db123e2c93a11e63fcf38fd083a7507d74de2070135"
+  },
+  {
+   "path": "docs/reference/celery.schedules.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 261,
+   "estTokens": 80,
+   "sha256": "76d8cf13c5c094453ee5d84765ccd42e57dac3a676381d01611aa6d66b5d396f"
+  },
+  {
+   "path": "docs/reference/celery.security.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 200,
+   "estTokens": 64,
+   "sha256": "1d0d72837eceb598c8745662def3d04714af403213a509ae2fa79034d6e759d7"
+  },
+  {
+   "path": "docs/reference/celery.signals.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 257,
+   "estTokens": 79,
+   "sha256": "ced4f869e0c353806a066c62342db39623bf8f03349fa91f255d1f10be9f2baf"
+  },
+  {
+   "path": "docs/reference/celery.states.rst",
+   "kind": "doc",
+   "lines": 9,
+   "chars": 106,
+   "estTokens": 41,
+   "sha256": "06296f6ea802cd421b25c2bf4051f24b9243541221473316bfc7d0e31cc1d939"
+  },
+  {
+   "path": "docs/reference/celery.utils.debug.rst",
+   "kind": "doc",
+   "lines": 49,
+   "chars": 871,
+   "estTokens": 232,
+   "sha256": "c83407af7e17f0c7ac2fe82deea772d4d23478b42673eac8a667fd6bfcf2777a"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.agent.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 291,
+   "estTokens": 87,
+   "sha256": "f17b720ae99f7715d1a366c2e2d8ad4722ff046ae29175f966d4c1f20bce1f3e"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.connection.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 306,
+   "estTokens": 91,
+   "sha256": "c40dffcb391b84dcc65ecd39e0a2fc1b942832c1aa36e2e429b0fe033ff77f0d"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.consumer.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 300,
+   "estTokens": 89,
+   "sha256": "deba3a3f3820ca2f68d7d29de24fd36c244d45bf8e1f1620351b4783883056f3"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.control.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 297,
+   "estTokens": 89,
+   "sha256": "acb1a7fab05b4e5c9efece281e28085cdeb655958aa518e4d3f0f23435913bcb"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.events.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "3bca9c085b121f04909735cf054f7bab9e49c4af96a1b099d3236e84ad0c9e67"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.gossip.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "a8c5a18a4f14617e1323e40a3a9f8c5c46813a2d46cda780f1aa752f849f7f94"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.heart.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 291,
+   "estTokens": 87,
+   "sha256": "74d503a3e60edb5354361b7e9a845154eb251537176a47b5c06b2bd08c08b516"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.mingle.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 294,
+   "estTokens": 88,
+   "sha256": "5809e168c982c43c95e9d0ec93074efd29a414d1d07d07f9e9ed081855cd7de4"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 273,
+   "estTokens": 83,
+   "sha256": "4bec4ba2c4509e9442447e04294009e97df7f41cc50b29359f58e8d3f6880b80"
+  },
+  {
+   "path": "docs/reference/celery.worker.consumer.tasks.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 291,
+   "estTokens": 87,
+   "sha256": "3cc2a932af271d99a5be3bec98fc7494bf63f94cfd0c3cb759129f8af6332a21"
+  },
+  {
+   "path": "docs/reference/celery.worker.request.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 244,
+   "estTokens": 75,
+   "sha256": "337a01ea25fed45c2c74d113b4201b459e40fed5bf4ab9789d837f4640150736"
+  },
+  {
+   "path": "docs/reference/celery.worker.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 226,
+   "estTokens": 71,
+   "sha256": "440a7ab748e5868164aaccec26e8c698c5c1d22b357548c86fc51fef9d60e373"
+  },
+  {
+   "path": "docs/reference/celery.worker.state.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 236,
+   "estTokens": 73,
+   "sha256": "7f73e0b56ec885aee2779ea412606ee9282d8c2e570cdb6ae6d7a9627800d71c"
+  },
+  {
+   "path": "docs/reference/celery.worker.strategy.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 245,
+   "estTokens": 76,
+   "sha256": "8566fd0d9e63f7eda65f200aee91bf929fac6258c59fb49803a48e4fef6c69d5"
+  },
+  {
+   "path": "docs/reference/celery.worker.worker.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 239,
+   "estTokens": 74,
+   "sha256": "dd81c5101fc38a0ee6810824af93450ac208dee632aacc8e1587230d189e0585"
+  },
+  {
+   "path": "docs/reference/cli.rst",
+   "kind": "doc",
+   "lines": 11,
+   "chars": 285,
+   "estTokens": 86,
+   "sha256": "47b3005796fdbd95486e8e4859b17c71d9895349982390a30b71b31d24603512"
+  },
+  {
+   "path": "docs/reference/index.rst",
+   "kind": "doc",
+   "lines": 90,
+   "chars": 1983,
+   "estTokens": 510,
+   "sha256": "75639f81d938518b000252d51567e8013f3d71133e494ecde5b409e44b5655f9"
+  },
+  {
+   "path": "docs/sec/CELERYSA-0001.txt",
+   "kind": "doc",
+   "lines": 94,
+   "chars": 2921,
+   "estTokens": 745,
+   "sha256": "85492741870f0fd3e125b58c4bfdeb3eacf8b0907400ba7ae25ebd87c2c1c0ae"
+  },
+  {
+   "path": "docs/sec/CELERYSA-0002.txt",
+   "kind": "doc",
+   "lines": 91,
+   "chars": 2656,
+   "estTokens": 678,
+   "sha256": "7dd185d26674d9ad7f0d5568defc8aaff7173869f24288bdac2fbb5703199213"
+  },
+  {
+   "path": "docs/sec/CELERYSA-0003.txt",
+   "kind": "doc",
+   "lines": 60,
+   "chars": 1551,
+   "estTokens": 402,
+   "sha256": "38850627b95e74bf13c773863d06eae4b3fab2779f241ebdf463de3aff882cf6"
+  },
+  {
+   "path": "docs/spelling_wordlist.txt",
+   "kind": "doc",
+   "lines": 598,
+   "chars": 4855,
+   "estTokens": 1228,
+   "sha256": "ef886670a3d0cb92f19bf218aab0cfe88098432866090b6bb3c6bd3164e87cf8"
+  },
+  {
+   "path": "docs/templates/readme.txt",
+   "kind": "doc",
+   "lines": 33,
+   "chars": 1186,
+   "estTokens": 311,
+   "sha256": "421c4b8b13849b36cb8d89dea160b06eee18c7eff0db1a3b502717af8551fcac"
+  },
+  {
+   "path": "docs/tutorials/index.rst",
+   "kind": "doc",
+   "lines": 12,
+   "chars": 121,
+   "estTokens": 45,
+   "sha256": "b3c758fea07ca5a504e396dfe9b28b702385aef0f828e5d2b32c71bbbc66cb81"
+  },
+  {
+   "path": "docs/tutorials/task-cookbook.rst",
+   "kind": "doc",
+   "lines": 81,
+   "chars": 2766,
+   "estTokens": 706,
+   "sha256": "8a2c12671f7099daf8fc346bedab19cbffe6362f68282b67ba6323730876701e"
+  },
+  {
+   "path": "docs/userguide/application.rst",
+   "kind": "doc",
+   "lines": 557,
+   "chars": 14779,
+   "estTokens": 3709,
+   "sha256": "efa6589ad072bfa8ba84ab8ae5c0111618f6fd96a9db1354339e1ccb8cfd415b"
+  },
+  {
+   "path": "docs/userguide/calling.rst",
+   "kind": "doc",
+   "lines": 934,
+   "chars": 30372,
+   "estTokens": 7607,
+   "sha256": "1383cf77cc5052a1a5be1039dbf8626b2d884f83746a3221c702c51c44bf6f30"
+  },
+  {
+   "path": "docs/userguide/canvas.rst",
+   "kind": "doc",
+   "lines": 1506,
+   "chars": 46376,
+   "estTokens": 11608,
+   "sha256": "9e29961e94d256a315aaa84847ae06cd8191468f6fb7cb0fbf4f992fd9cc25a9"
+  },
+  {
+   "path": "docs/userguide/concurrency/eventlet.rst",
+   "kind": "doc",
+   "lines": 72,
+   "chars": 2665,
+   "estTokens": 681,
+   "sha256": "ce8713a8fdccd78ec8b3cfc5b47a848fb697f4cc94de60074a9551c3f4908217"
+  },
+  {
+   "path": "docs/userguide/concurrency/gevent.rst",
+   "kind": "doc",
+   "lines": 93,
+   "chars": 3305,
+   "estTokens": 841,
+   "sha256": "a4271af021b19b4d32a1313f8e6f47ca06549709d30cf43ad3fac2ddbba45730"
+  },
+  {
+   "path": "docs/userguide/concurrency/index.rst",
+   "kind": "doc",
+   "lines": 51,
+   "chars": 1924,
+   "estTokens": 495,
+   "sha256": "eafe614ca868345a85695e46fdeca0a30f535b48d394a4888f4695acf149dfda"
+  },
+  {
+   "path": "docs/userguide/configuration.rst",
+   "kind": "doc",
+   "lines": 4991,
+   "chars": 151318,
+   "estTokens": 37844,
+   "sha256": "c294653157f44184b0075e3ef069a7dc2cbf026408ce4bdb54ca8e12f259d8a1"
+  },
+  {
+   "path": "docs/userguide/daemonizing.rst",
+   "kind": "doc",
+   "lines": 551,
+   "chars": 17593,
+   "estTokens": 4413,
+   "sha256": "a7dd17335580dfb4039f6ec7221ab81638487a00f11e8f79147ccdfddc737737"
+  },
+  {
+   "path": "docs/userguide/debugging.rst",
+   "kind": "doc",
+   "lines": 120,
+   "chars": 3131,
+   "estTokens": 797,
+   "sha256": "b7680c82d52d8fdd897cf7842fa2f7fa616c5731155516c2d00220ecc0d656c5"
+  },
+  {
+   "path": "docs/userguide/extending.rst",
+   "kind": "doc",
+   "lines": 935,
+   "chars": 30540,
+   "estTokens": 7649,
+   "sha256": "c8527d114b8567fa96b787046b76899c1e09f6e37d75d4632354e8c4a89ba37a"
+  },
+  {
+   "path": "docs/userguide/index.rst",
+   "kind": "doc",
+   "lines": 31,
+   "chars": 372,
+   "estTokens": 107,
+   "sha256": "81f1b8ba8c8cca78c4e2ef4d7230323f8db99cbc32d55a93943c53cb648d7702"
+  },
+  {
+   "path": "docs/userguide/monitoring.rst",
+   "kind": "doc",
+   "lines": 877,
+   "chars": 23970,
+   "estTokens": 6007,
+   "sha256": "e5eb13334313cac5c5342fad133050cc10c2c60da21ef44e6866c01ff4510bbe"
+  },
+  {
+   "path": "docs/userguide/optimizing.rst",
+   "kind": "doc",
+   "lines": 408,
+   "chars": 16485,
+   "estTokens": 4136,
+   "sha256": "58dc8fc8cb4312169936a94e98e2c4d019f871a7e858ab3058d761861d0b1c56"
+  },
+  {
+   "path": "docs/userguide/periodic-tasks.rst",
+   "kind": "doc",
+   "lines": 729,
+   "chars": 30965,
+   "estTokens": 7756,
+   "sha256": "134bd78955b6167893f8e06af9087aa3f5da7aa96a9187709932712c6f4500e0"
+  },
+  {
+   "path": "docs/userguide/routing.rst",
+   "kind": "doc",
+   "lines": 828,
+   "chars": 25056,
+   "estTokens": 6278,
+   "sha256": "84375bafdce934e34cd8a0bf9a53d3b2f4961c9b102bd2e4fab9c253a4d337e8"
+  },
+  {
+   "path": "docs/userguide/security.rst",
+   "kind": "doc",
+   "lines": 267,
+   "chars": 9041,
+   "estTokens": 2275,
+   "sha256": "e3a0386c109bb40d84c81073f5a53b4a3d9a297800bcdb6149b8f7cdff7dad82"
+  },
+  {
+   "path": "docs/userguide/signals.rst",
+   "kind": "doc",
+   "lines": 922,
+   "chars": 20366,
+   "estTokens": 5106,
+   "sha256": "43dc11c5c4664f64e33ff6627add0e76ce0011bf3ba644f633b1c81ae735e177"
+  },
+  {
+   "path": "docs/userguide/sphinx.rst",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 345,
+   "estTokens": 101,
+   "sha256": "2fe15dca420651402ef03369b1bf26b3d6b6ca3d80fd116c89b604fdc19b1210"
+  },
+  {
+   "path": "docs/userguide/tasks.rst",
+   "kind": "doc",
+   "lines": 2478,
+   "chars": 80444,
+   "estTokens": 20125,
+   "sha256": "b1c63633ef8f451716f0405ec211e60740ecbc357ae22f65a3f42ac6820df1a7"
+  },
+  {
+   "path": "docs/userguide/testing.rst",
+   "kind": "doc",
+   "lines": 404,
+   "chars": 12223,
+   "estTokens": 3070,
+   "sha256": "b818ad541c04766f927f57c011c9c8f6374e7e69c35d7ab09a0d832f4c64b079"
+  },
+  {
+   "path": "docs/userguide/workers.rst",
+   "kind": "doc",
+   "lines": 1344,
+   "chars": 47756,
+   "estTokens": 11953,
+   "sha256": "03645ab2f1a8c1c386afd07cab65c5d4e17791d9888ae8f48c1c05c695782669"
+  },
+  {
+   "path": "CONTRIBUTING.rst",
+   "kind": "doc",
+   "lines": 1535,
+   "chars": 45145,
+   "estTokens": 11301,
+   "sha256": "a28e659e08407705a3b98b515737fcfefb7ea890a1af4274eb5c52685ac2f297"
+  },
+  {
+   "path": "SECURITY.md",
+   "kind": "doc",
+   "lines": 16,
+   "chars": 381,
+   "estTokens": 110,
+   "sha256": "f66874a8c54f8faf8871c732cacf0095c56784899a9703dbb2f296a8fd192568"
+  },
+  {
+   "path": "docker/docs/start",
+   "kind": "doc",
+   "lines": 7,
+   "chars": 73,
+   "estTokens": 33,
+   "sha256": "3ffd5a01b265407454744e2601fa68872687fdfa82b524e4f4aef1a5d596ffc0"
+  },
+  {
+   "path": "examples/README.rst",
+   "kind": "doc",
+   "lines": 19,
+   "chars": 303,
+   "estTokens": 90,
+   "sha256": "135126bb0193476924080c62c146faeb1cfb63a9c91b4fbaf9983ee232d234ed"
+  },
+  {
+   "path": "examples/celery_http_gateway/README.rst",
+   "kind": "doc",
+   "lines": 41,
+   "chars": 1382,
+   "estTokens": 360,
+   "sha256": "fe260de1208f7d2ec8d56530f46d645c76dbd07135a38c8185b9705fa0c9e2f8"
+  },
+  {
+   "path": "examples/django/README.rst",
+   "kind": "doc",
+   "lines": 67,
+   "chars": 1754,
+   "estTokens": 453,
+   "sha256": "df7c664d52e08d8f41dc8884d98a19834a411ed2410b59632b880d9fcfb8d179"
+  },
+  {
+   "path": "examples/eventlet/README.rst",
+   "kind": "doc",
+   "lines": 63,
+   "chars": 1907,
+   "estTokens": 491,
+   "sha256": "e9be15da85acd96bc3b8ffcce6988ff62f3c429cdbed1b6304cbf88f93d16b82"
+  },
+  {
+   "path": "examples/gevent/README.rst",
+   "kind": "doc",
+   "lines": 52,
+   "chars": 1303,
+   "estTokens": 340,
+   "sha256": "ae2a83247fa979814ea53b6a59c6201febb9d2c097b59652bd0d78f31b78f54c"
+  },
+  {
+   "path": "helm-chart/README.rst",
+   "kind": "doc",
+   "lines": 78,
+   "chars": 1894,
+   "estTokens": 488,
+   "sha256": "6aeb63287f95d7c8b4e1d5903c505d00a3c5eac5dde1bf17848af8f051e56a39"
+  },
+  {
+   "path": "requirements/README.rst",
+   "kind": "doc",
+   "lines": 66,
+   "chars": 1368,
+   "estTokens": 356,
+   "sha256": "b4abccdd885b129e04c4af4e5f13496fb2a1136ba1a050f80c96a9ed7966340d"
+  },
+  {
+   "path": "t/unit/contrib/proj/contents.rst",
+   "kind": "doc",
+   "lines": 10,
+   "chars": 132,
+   "estTokens": 47,
+   "sha256": "0c2749b963ea29bdbbd464d107bbb85d96cd20e2147d2ae300fbb1b667322f6a"
+  },
+  {
+   "path": "Changelog.rst",
+   "kind": "doc",
+   "lines": 3640,
+   "chars": 159944,
+   "estTokens": 40000,
+   "sha256": "326bd7e80489ec717b234cb443a519b25c1e36d5341a5d8303930fcc6256fecf"
+  },
+  {
+   "path": ".bumpversion.cfg",
+   "kind": "config",
+   "lines": 15,
+   "chars": 343,
+   "estTokens": 115,
+   "sha256": "4c9dcd24500214ff0fef418c42a2ba780d291df9f39d41fb2624cf84931723ef"
+  },
+  {
+   "path": ".dockerignore",
+   "kind": "config",
+   "lines": 34,
+   "chars": 306,
+   "estTokens": 104,
+   "sha256": "310657cd6de38844ea7a75fcd08730e981f85f6529ca934d79c1f769b0e45833"
+  },
+  {
+   "path": ".gitignore",
+   "kind": "config",
+   "lines": 43,
+   "chars": 437,
+   "estTokens": 143,
+   "sha256": "ddfd2223fee8a7027b41c029db83e02668addf828190bf2a98f8156f053fefad"
+  },
+  {
+   "path": ".pre-commit-config.yaml",
+   "kind": "config",
+   "lines": 48,
+   "chars": 1124,
+   "estTokens": 345,
+   "sha256": "3cc8a8bab2cd301ed2babaa7675152dbc64c9c638a8b7e83e9ce7882f87b09f6"
+  },
+  {
+   "path": ".readthedocs.yaml",
+   "kind": "config",
+   "lines": 27,
+   "chars": 616,
+   "estTokens": 196,
+   "sha256": "ce21a2d206d738a62fe25ec879fa6d2c54609f57be07a1b325894c58a785b9d1"
+  },
+  {
+   "path": "MANIFEST.in",
+   "kind": "config",
+   "lines": 27,
+   "chars": 709,
+   "estTokens": 223,
+   "sha256": "a0e6c9afb5880d877c7cd9415119cb131d4c98e094d7d77318eb15f943b6aa3e"
+  },
+  {
+   "path": "Makefile",
+   "kind": "config",
+   "lines": 209,
+   "chars": 5952,
+   "estTokens": 1765,
+   "sha256": "04c2e3294b73fb178a6eb4e5b967ea1cc806a512de0f4c9c7cfbc5a016b7188e"
+  },
+  {
+   "path": "bandit.json",
+   "kind": "config",
+   "lines": 2477,
+   "chars": 75754,
+   "estTokens": 22295,
+   "sha256": "339a97b4d87baff86374dd3ec16015e3c97f295d86cce2f02a78b671374271ef"
+  },
+  {
+   "path": "docker/Dockerfile",
+   "kind": "config",
+   "lines": 76,
+   "chars": 2080,
+   "estTokens": 626,
+   "sha256": "262ebb96baccf026a74d10ee544cfa90168d6518adc9ab4a29afd41e3aae35b9"
+  },
+  {
+   "path": "docker/docker-compose.yml",
+   "kind": "config",
+   "lines": 106,
+   "chars": 2650,
+   "estTokens": 794,
+   "sha256": "16786b28165e5cb40f3e1b0566275fb34512f6a8053e6f038d4741868aa33ef0"
+  },
+  {
+   "path": "docker/docs/Dockerfile",
+   "kind": "config",
+   "lines": 33,
+   "chars": 982,
+   "estTokens": 303,
+   "sha256": "c83735ab7a8cac9a6f9dfb2f77e7818ad5899c51d03887c02ac8f211e1cbf8e9"
+  },
+  {
+   "path": "docs/Makefile",
+   "kind": "config",
+   "lines": 253,
+   "chars": 8707,
+   "estTokens": 2575,
+   "sha256": "c5e45f2eac35b2fded21f21f70e5597890436be9afd1b0bf29a58f92391bd657"
+  },
+  {
+   "path": "examples/django/requirements.txt",
+   "kind": "config",
+   "lines": 4,
+   "chars": 47,
+   "estTokens": 28,
+   "sha256": "f9f565d8b85c34fec823a901c93e6759a50a9c1eb6d50fdd2f0b09dc29f1ec24"
+  },
+  {
+   "path": "extra/supervisord/celerybeat.conf",
+   "kind": "config",
+   "lines": 26,
+   "chars": 699,
+   "estTokens": 220,
+   "sha256": "5501accea7ecbd1f415ff3160f9120ef4727d7b906497815fde6038ea1894913"
+  },
+  {
+   "path": "extra/supervisord/celeryd.conf",
+   "kind": "config",
+   "lines": 35,
+   "chars": 949,
+   "estTokens": 294,
+   "sha256": "3b76fd81627009b1830a5df0d6931b343c8b3373f2e1651761e736345f2377e0"
+  },
+  {
+   "path": "extra/supervisord/supervisord.conf",
+   "kind": "config",
+   "lines": 29,
+   "chars": 982,
+   "estTokens": 303,
+   "sha256": "f751fe2ba446abb0115f869ce3b9327791a6d683e709277e169babe22f9bd845"
+  },
+  {
+   "path": "extra/systemd/celery.conf",
+   "kind": "config",
+   "lines": 17,
+   "chars": 498,
+   "estTokens": 161,
+   "sha256": "ac3f20f5a7bcdef2ee600378ad5c4a0ff6a20241b4cafdd14ecb97f79c1816ff"
+  },
+  {
+   "path": "helm-chart/Chart.yaml",
+   "kind": "config",
+   "lines": 7,
+   "chars": 119,
+   "estTokens": 49,
+   "sha256": "3361c26ef541f9625435406871570bd02002ce53b8f26cac9cb6fc3d87f88902"
+  },
+  {
+   "path": "helm-chart/templates/configmap.yaml",
+   "kind": "config",
+   "lines": 9,
+   "chars": 183,
+   "estTokens": 68,
+   "sha256": "13952c264556faa733254820cb553190763cfdac343f6169260bb65ddcfd6af8"
+  },
+  {
+   "path": "helm-chart/templates/deployment.yaml",
+   "kind": "config",
+   "lines": 70,
+   "chars": 2211,
+   "estTokens": 665,
+   "sha256": "3b3d000ae0460d29300a98992a3511849ec25c3027e593f560e471bd03c5015b"
+  },
+  {
+   "path": "helm-chart/templates/secret.yaml",
+   "kind": "config",
+   "lines": 14,
+   "chars": 287,
+   "estTokens": 99,
+   "sha256": "233e109ff5cfc19b80e0d4f2d4f7756ba3f82a73d2543f90b7174ca7a0e09fb6"
+  },
+  {
+   "path": "helm-chart/templates/serviceaccount.yaml",
+   "kind": "config",
+   "lines": 15,
+   "chars": 416,
+   "estTokens": 137,
+   "sha256": "416f99842f6544a9e5f4388ed79be7c28b671bf02743ca060c4d7b7785fbad70"
+  },
+  {
+   "path": "helm-chart/values.yaml",
+   "kind": "config",
+   "lines": 94,
+   "chars": 2025,
+   "estTokens": 610,
+   "sha256": "d1b741450e827cbdd80721b2acd5cc04740968b53021a46161f5de640a170a11"
+  },
+  {
+   "path": "pyproject.toml",
+   "kind": "config",
+   "lines": 56,
+   "chars": 1383,
+   "estTokens": 421,
+   "sha256": "2f46121a037f2470525106f7d657d63a9500e84f8665f77287497ab201ddc797"
+  },
+  {
+   "path": "requirements/constraints.txt",
+   "kind": "config",
+   "lines": 4,
+   "chars": 155,
+   "estTokens": 60,
+   "sha256": "e718d36ef88e2d1244bacd04c0c71f76cbfdec2a651943756f6cce595c80aa85"
+  },
+  {
+   "path": "requirements/default.txt",
+   "kind": "config",
+   "lines": 11,
+   "chars": 181,
+   "estTokens": 68,
+   "sha256": "c64ec6ff0cbb4267a2198316ea4fa5aff0329dd989af58a4e183259a83f95eb3"
+  },
+  {
+   "path": "requirements/deps/mock.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 12,
+   "estTokens": 18,
+   "sha256": "f285df6bc1a4e474df3647fdb615be43afce9666f27d3d526f4b26b8b578742e"
+  },
+  {
+   "path": "requirements/dev.txt",
+   "kind": "config",
+   "lines": 6,
+   "chars": 150,
+   "estTokens": 59,
+   "sha256": "5255490d31fa39acf32c72c62712f48704964632c27b415ad1f63525cfe1356d"
+  },
+  {
+   "path": "requirements/docs.txt",
+   "kind": "config",
+   "lines": 9,
+   "chars": 150,
+   "estTokens": 59,
+   "sha256": "824103118e4f9c42f376b7206d6d481e3537f724972c23a2ccbd0cadff841c0d"
+  },
+  {
+   "path": "requirements/extras/arangodb.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 16,
+   "estTokens": 19,
+   "sha256": "ff80b3a706be3b6f5c2144cd8e804d73965c124731b5b55c5187cf338bca4b24"
+  },
+  {
+   "path": "requirements/extras/auth.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 21,
+   "estTokens": 21,
+   "sha256": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568"
+  },
+  {
+   "path": "requirements/extras/azureblockblob.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 50,
+   "estTokens": 29,
+   "sha256": "f1140196655dadb162ff06ae05f890548e55cbcdcaaea0460a3a095f53553940"
+  },
+  {
+   "path": "requirements/extras/brotli.txt",
+   "kind": "config",
+   "lines": 3,
+   "chars": 115,
+   "estTokens": 48,
+   "sha256": "79a84bb24da866f7864d712ca997fd0b305cba419630217cd636ca49a1ac258d"
+  },
+  {
+   "path": "requirements/extras/cassandra.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 25,
+   "estTokens": 22,
+   "sha256": "919baa0366da103c856722efd3e71bf56104f03984cd53db36de8486bbbc9510"
+  },
+  {
+   "path": "requirements/extras/consul.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 22,
+   "estTokens": 21,
+   "sha256": "579f31d1f57db014eb17d8d9395cf7a7dbee876e90a40cac23991822ae7948b1"
+  },
+  {
+   "path": "requirements/extras/cosmosdbsql.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 20,
+   "estTokens": 20,
+   "sha256": "5787d51db288813282cbca023b20aa0ea736bfd9bd4bdce33706ac5501d44f38"
+  },
+  {
+   "path": "requirements/extras/couchbase.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 119,
+   "estTokens": 49,
+   "sha256": "79d8411fb08b2dd42b5372720282c59e9bca6c2b6b446577ad16c2f0419928f2"
+  },
+  {
+   "path": "requirements/extras/couchdb.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "38947446cf34b6cfd4d009451cf6a5425f81782f5b251714c11bdf72150266be"
+  },
+  {
+   "path": "requirements/extras/django.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 14,
+   "estTokens": 19,
+   "sha256": "dcb73a6d751114f40fb9f6306a9c7673f8cbb61df2cc29e180674981420c7702"
+  },
+  {
+   "path": "requirements/extras/dynamodb.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 16,
+   "estTokens": 19,
+   "sha256": "98a595d0581e58285fa4ebc2a04c59ad54644e06430131c5864244d210b97750"
+  },
+  {
+   "path": "requirements/extras/elasticsearch.txt",
+   "kind": "config",
+   "lines": 3,
+   "chars": 46,
+   "estTokens": 28,
+   "sha256": "cdff44919fd524df5ae31560ea132767579e735b6e600289e6b8efdf9ab3bf03"
+  },
+  {
+   "path": "requirements/extras/eventlet.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 40,
+   "estTokens": 26,
+   "sha256": "0ef8c1ae2acf57f9b55cb985ef36f5eafaf1913fe93f0386acfe6c8f6951dbda"
+  },
+  {
+   "path": "requirements/extras/gcpubsub.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 23,
+   "estTokens": 21,
+   "sha256": "6bd3637ed421d354fe9303541a9c5c0b5846aaefb80c2a39170b7d44a2f70e5a"
+  },
+  {
+   "path": "requirements/extras/gcs.txt",
+   "kind": "config",
+   "lines": 6,
+   "chars": 77,
+   "estTokens": 37,
+   "sha256": "2d762a24a709a35895c8ebd7aaf498cdcbc9c5417cb568f24ae79bce943568c7"
+  },
+  {
+   "path": "requirements/extras/gevent.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 15,
+   "estTokens": 19,
+   "sha256": "2f766526099607638864ec04b29831d90963a686ff997d150233132f7049191f"
+  },
+  {
+   "path": "requirements/extras/librabbitmq.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 44,
+   "estTokens": 27,
+   "sha256": "2be2f1d3c5f48211e74f1ceb1058c4d7c93fee2cbfac4f0e1413056aa4558484"
+  },
+  {
+   "path": "requirements/extras/memcache.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "5097a81f771e1c4001a226b25157794262ed29984d7e5158e1bb4d807ce03405"
+  },
+  {
+   "path": "requirements/extras/mongodb.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 15,
+   "estTokens": 19,
+   "sha256": "b27e4e19a13dad1ae4bd7603e68d6f192a7738ec99cbc4287c8e2438056bb406"
+  },
+  {
+   "path": "requirements/extras/msgpack.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 15,
+   "estTokens": 19,
+   "sha256": "c3fbe0c9c9f9f4846aef17c34f592a033ef44165e836a834d413eafb33b8d44e"
+  },
+  {
+   "path": "requirements/extras/pydantic.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 17,
+   "estTokens": 19,
+   "sha256": "bf63ef4c715a2acb88e2fb9cb0f0ffe543d42542288c4f3ff3599b0a1bcfce8f"
+  },
+  {
+   "path": "requirements/extras/pymemcache.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "5097a81f771e1c4001a226b25157794262ed29984d7e5158e1bb4d807ce03405"
+  },
+  {
+   "path": "requirements/extras/pyro.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 37,
+   "estTokens": 25,
+   "sha256": "3b35778c9a0df2aa8f35e348fd7a904356824f89b549f165766f2829dc5acf9b"
+  },
+  {
+   "path": "requirements/extras/pytest.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 26,
+   "estTokens": 22,
+   "sha256": "83b5eba5e8be7d0f11bc2d23ae30086d45063ea7a9172dd2def1c5a1b4dc5095"
+  },
+  {
+   "path": "requirements/extras/redis.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 13,
+   "estTokens": 18,
+   "sha256": "83f7bb30d92970e12fed195d0ded6ac1a270839a4fc45db04d49a64c96377dfa"
+  },
+  {
+   "path": "requirements/extras/s3.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 16,
+   "estTokens": 19,
+   "sha256": "98a595d0581e58285fa4ebc2a04c59ad54644e06430131c5864244d210b97750"
+  },
+  {
+   "path": "requirements/extras/slmq.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 27,
+   "estTokens": 22,
+   "sha256": "34da3b8d0166442ead8bee7726989e8c8ba72cc02e70d4bd725f2224239d2e68"
+  },
+  {
+   "path": "requirements/extras/solar.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 53,
+   "estTokens": 30,
+   "sha256": "a7b210973a328b744b8f15556317c32a31987e70b63d53034cda331a11d4b6db"
+  },
+  {
+   "path": "requirements/extras/sphinxautobuild.txt",
+   "kind": "config",
+   "lines": 1,
+   "chars": 27,
+   "estTokens": 22,
+   "sha256": "6ecd3ef1f7300a3fc522e73a98bfe910ba70be202780203576d448dd42ed7f8c"
+  },
+  {
+   "path": "requirements/extras/sqlalchemy.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "9faeb73f401299697c312c03a28b206057655cd8d5cda4247ff0affd24eb7407"
+  },
+  {
+   "path": "requirements/extras/sqs.txt",
+   "kind": "config",
+   "lines": 6,
+   "chars": 288,
+   "estTokens": 99,
+   "sha256": "e5f957478d5723f658502e8c49ba1bc25075542f5f58f82cc14d37605c353758"
+  },
+  {
+   "path": "requirements/extras/tblib.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 13,
+   "estTokens": 18,
+   "sha256": "a9981cab8511aee86d777420fffe519008e453fc6af145577ee2de8069ef384f"
+  },
+  {
+   "path": "requirements/extras/thread.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 39,
+   "estTokens": 26,
+   "sha256": "c8c5e26cfb3fa3631e2680c1d4d9bcaf248b3f5e6e9d2150c78a527c5f025e2b"
+  },
+  {
+   "path": "requirements/extras/yaml.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 12,
+   "estTokens": 18,
+   "sha256": "e675e2ff93df947487c8f661c21c960f3cb588a3519c5867baf299fdff68f0b7"
+  },
+  {
+   "path": "requirements/extras/zeromq.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 14,
+   "estTokens": 19,
+   "sha256": "420b580ff00d82b76a4ef69e039e5a0f2e83ce7bb4fb9d624d99f47dfe00624c"
+  },
+  {
+   "path": "requirements/extras/zookeeper.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 13,
+   "estTokens": 18,
+   "sha256": "5d1c8e4c1586f8055c567a9116da836c55f3cf9338c41141652bd3b117ecafbe"
+  },
+  {
+   "path": "requirements/extras/zstd.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "0deb411316da0130aa01af82fd4cf277c138a932343f2c21303fda9901d08457"
+  },
+  {
+   "path": "requirements/pkgutils.txt",
+   "kind": "config",
+   "lines": 12,
+   "chars": 218,
+   "estTokens": 79,
+   "sha256": "5fc2721ae7107301f03ebbf6207e984cb49135547bc5998b5de941ac3d5db002"
+  },
+  {
+   "path": "requirements/security.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 19,
+   "estTokens": 20,
+   "sha256": "8ffdfa70450f242d43221a33f8a05981b51c83ed4627950998c349f854f19b81"
+  },
+  {
+   "path": "requirements/test-ci-base.txt",
+   "kind": "config",
+   "lines": 8,
+   "chars": 222,
+   "estTokens": 80,
+   "sha256": "97ce9a799e17c7131a88b1d19105bacaa7b156a49e0318d036a68d9be2389bab"
+  },
+  {
+   "path": "requirements/test-ci-default.txt",
+   "kind": "config",
+   "lines": 32,
+   "chars": 1118,
+   "estTokens": 343,
+   "sha256": "603d66eb830f270e88c8087d6f3f4b56cec7ad5b4e631623f0c6ef7a92942fb2"
+  },
+  {
+   "path": "requirements/test-integration.txt",
+   "kind": "config",
+   "lines": 9,
+   "chars": 177,
+   "estTokens": 67,
+   "sha256": "6dd4a80ee79230d85aa8c6de34241a063b9e64f0569031508ab2336eb5e449c3"
+  },
+  {
+   "path": "requirements/test-pypy3.txt",
+   "kind": "config",
+   "lines": 2,
+   "chars": 17,
+   "estTokens": 19,
+   "sha256": "e75503943c5b1fbcaa0a69d7dd26dca05c981e4460411d2e42314b939949a192"
+  },
+  {
+   "path": "requirements/test.txt",
+   "kind": "config",
+   "lines": 21,
+   "chars": 441,
+   "estTokens": 144,
+   "sha256": "4d3b228b6ccdfd240795e3ad458ed1ea6d35e767d35a63309c3f8780299f3551"
+  },
+  {
+   "path": "setup.cfg",
+   "kind": "config",
+   "lines": 44,
+   "chars": 1093,
+   "estTokens": 336,
+   "sha256": "b56da7a0dfd33122d9776c09f09381d4fe73f1908cef966bec1de112e62c5621"
+  },
+  {
+   "path": "t/smoke/redis.conf",
+   "kind": "config",
+   "lines": 7,
+   "chars": 98,
+   "estTokens": 43,
+   "sha256": "de63e747dfed599827a9d6f7f499d1cfa6b173081838ed7f47d98fd2069087f2"
+  },
+  {
+   "path": "tox.ini",
+   "kind": "config",
+   "lines": 144,
+   "chars": 4705,
+   "estTokens": 1398,
+   "sha256": "bafa19bdca722c08b015882d323244bdb2935d3523be22f9ba90d111634fd123"
+  },
+  {
+   "path": "celery/__init__.py",
+   "kind": "source",
+   "lines": 177,
+   "chars": 6163,
+   "estTokens": 1827,
+   "sha256": "35fac3192a07a7615ccfe1c2d43026f33136c52f28a030834bed5f450e2c014c"
+  },
+  {
+   "path": "celery/__main__.py",
+   "kind": "source",
+   "lines": 20,
+   "chars": 409,
+   "estTokens": 135,
+   "sha256": "d224f758273cd2603cf1785d0314e9b7f83a4c54609b01d273d186f8788fce41"
+  },
+  {
+   "path": "celery/_state.py",
+   "kind": "source",
+   "lines": 198,
+   "chars": 5029,
+   "estTokens": 1494,
+   "sha256": "93b4fd0b37984793d94abd0c8d256f16ceb3a5f9196a5f41ae5f31bbebcfa579"
+  },
+  {
+   "path": "celery/app/__init__.py",
+   "kind": "source",
+   "lines": 82,
+   "chars": 2664,
+   "estTokens": 798,
+   "sha256": "2a193d088090a577832845ce58799ae5447226206d1aacb9b1239a992d717fb0"
+  },
+  {
+   "path": "celery/app/amqp.py",
+   "kind": "source",
+   "lines": 752,
+   "chars": 29636,
+   "estTokens": 8731,
+   "sha256": "516c79d665e3e39c9173b574a85b07f2da5b4b072bdb287678997575073bc1d1"
+  },
+  {
+   "path": "celery/app/annotations.py",
+   "kind": "source",
+   "lines": 53,
+   "chars": 1445,
+   "estTokens": 439,
+   "sha256": "f77cee28d084ee970c0f72b9b4ce4731e54243995f251ff486d169a2db6039e5"
+  },
+  {
+   "path": "celery/app/autoretry.py",
+   "kind": "source",
+   "lines": 67,
+   "chars": 2514,
+   "estTokens": 754,
+   "sha256": "861604e1538387e1fa2e48afc249dd8a9238f153d1f93045a623f28fb1a27c19"
+  },
+  {
+   "path": "celery/app/backends.py",
+   "kind": "source",
+   "lines": 70,
+   "chars": 2763,
+   "estTokens": 827,
+   "sha256": "f198280f0f25c93ca089a1a206bef933ef578b155b1c08a77177e7f3257b096b"
+  },
+  {
+   "path": "celery/app/base.py",
+   "kind": "source",
+   "lines": 1833,
+   "chars": 71283,
+   "estTokens": 20980,
+   "sha256": "e8a8fb209b1dc8f8a6aea8a021e5edc3160d19b4e5f8793cc4e12e92e96bfbf9"
+  },
+  {
+   "path": "celery/app/builtins.py",
+   "kind": "source",
+   "lines": 279,
+   "chars": 11193,
+   "estTokens": 3307,
+   "sha256": "7967df7ebe6e7d0a736d815d14156b2bd4a6ec7a0e373ad386113355352a351e"
+  },
+  {
+   "path": "celery/app/control.py",
+   "kind": "source",
+   "lines": 791,
+   "chars": 29759,
+   "estTokens": 8767,
+   "sha256": "90262124fbcaa76d02b28627aa5c297c8017e72a9f7fd94f20720cfe539c7158"
+  },
+  {
+   "path": "celery/app/defaults.py",
+   "kind": "source",
+   "lines": 463,
+   "chars": 17213,
+   "estTokens": 5077,
+   "sha256": "926beab09745de9c4dedb07c8821e74511f18d283a375d7d8a35aebf86e139fa"
+  },
+  {
+   "path": "celery/app/events.py",
+   "kind": "source",
+   "lines": 41,
+   "chars": 1326,
+   "estTokens": 404,
+   "sha256": "f59ca3761515bebb7ac4b74e30e5533cdee08f274b59018daf886f1683eba2e0"
+  },
+  {
+   "path": "celery/app/log.py",
+   "kind": "source",
+   "lines": 261,
+   "chars": 9748,
+   "estTokens": 2882,
+   "sha256": "e8cabd21c7a428b2484f4a03da6b19094c93ce926e018e14cafb989ad9dbf105"
+  },
+  {
+   "path": "celery/app/registry.py",
+   "kind": "source",
+   "lines": 69,
+   "chars": 2001,
+   "estTokens": 603,
+   "sha256": "8a67465056fd092e22899d69c40c1c4006ded4928a8f2bfd593cbde2a1c742f9"
+  },
+  {
+   "path": "celery/app/routes.py",
+   "kind": "source",
+   "lines": 140,
+   "chars": 4735,
+   "estTokens": 1407,
+   "sha256": "c5cdd2d2fda54abbd668316ed7ac3e64dbd66e3f655b2cbc0201f4f137f434bb"
+  },
+  {
+   "path": "celery/app/task.py",
+   "kind": "source",
+   "lines": 1413,
+   "chars": 56045,
+   "estTokens": 16498,
+   "sha256": "a0b3b446e987605b7402953a79dd2876e9801bfcf2391460bb60504c58bd0858"
+  },
+  {
+   "path": "celery/app/trace.py",
+   "kind": "source",
+   "lines": 948,
+   "chars": 38476,
+   "estTokens": 11331,
+   "sha256": "cf756f2b8b0d31093c6873a5e87895845193dcd7c9563f3e7aa97102958aaf31"
+  },
+  {
+   "path": "celery/app/utils.py",
+   "kind": "source",
+   "lines": 561,
+   "chars": 19388,
+   "estTokens": 5717,
+   "sha256": "fda4caf293a9eec23dcf98ef5c4165680611520a69201894d24f0cb893355290"
+  },
+  {
+   "path": "celery/apps/beat.py",
+   "kind": "source",
+   "lines": 173,
+   "chars": 6283,
+   "estTokens": 1862,
+   "sha256": "c3e0cdd0ba7f0bf4e24513feb8fbd7a4d5e84e43279424833db63fbeb958d494"
+  },
+  {
+   "path": "celery/apps/multi.py",
+   "kind": "source",
+   "lines": 539,
+   "chars": 18203,
+   "estTokens": 5368,
+   "sha256": "64bae0a620e2aa8036aeeccc7d2fd03d3bc2da12072f5e9681cea522d55f542e"
+  },
+  {
+   "path": "celery/apps/worker.py",
+   "kind": "source",
+   "lines": 615,
+   "chars": 25169,
+   "estTokens": 7417,
+   "sha256": "5e03c1e12067b24d10a4c5ea9d2aaa8e6041cae60fe0328d27a5dd118e19242b"
+  },
+  {
+   "path": "celery/backends/__init__.py",
+   "kind": "source",
+   "lines": 2,
+   "chars": 23,
+   "estTokens": 21,
+   "sha256": "d6437dd9d7f58c3a77802ea6ac6119236784fa438450829d38e1d101daf2d9ad"
+  },
+  {
+   "path": "celery/backends/arangodb.py",
+   "kind": "source",
+   "lines": 190,
+   "chars": 5899,
+   "estTokens": 1749,
+   "sha256": "df4e0a16bc64f25f7b95c5dd1268f964b871bf464f22b092a52910926a7fea03"
+  },
+  {
+   "path": "celery/backends/asynchronous.py",
+   "kind": "source",
+   "lines": 470,
+   "chars": 15679,
+   "estTokens": 4626,
+   "sha256": "d5396795ec801333c3d33d168a01cd4ba8d97d33991bc67b6ef1bb114c8b0aea"
+  },
+  {
+   "path": "celery/backends/azureblockblob.py",
+   "kind": "source",
+   "lines": 201,
+   "chars": 6561,
+   "estTokens": 1944,
+   "sha256": "cfe2e63c040d7b82f6e98400223e3c91e606671258aeee5ab93cdba6eb1ac220"
+  },
+  {
+   "path": "celery/backends/base.py",
+   "kind": "source",
+   "lines": 1959,
+   "chars": 82794,
+   "estTokens": 24366,
+   "sha256": "009ded5692f1df998b60f33fe8e06b367b15a1e9697dfc275c4ea3c6492a1e65"
+  },
+  {
+   "path": "celery/backends/cache.py",
+   "kind": "source",
+   "lines": 294,
+   "chars": 10194,
+   "estTokens": 3013,
+   "sha256": "86aaf883acfdadfaec2e7a0f4b8b10c0cdcb47a52ea97ee292a375891fb9f527"
+  },
+  {
+   "path": "celery/backends/cassandra.py",
+   "kind": "source",
+   "lines": 344,
+   "chars": 13394,
+   "estTokens": 3954,
+   "sha256": "4fa0aba53b8bd1d5f9468937f55a60bc3cac45b1a16e7b8b89ba2b364476ccba"
+  },
+  {
+   "path": "celery/backends/consul.py",
+   "kind": "source",
+   "lines": 117,
+   "chars": 3816,
+   "estTokens": 1137,
+   "sha256": "a0007ff787ed4bde668f2710e182f8cc8740fad1a6c05caadc1d0eadec813cd4"
+  },
+  {
+   "path": "celery/backends/cosmosdbsql.py",
+   "kind": "source",
+   "lines": 231,
+   "chars": 7462,
+   "estTokens": 2209,
+   "sha256": "23fdf6e48b52b94bef516a51c6ce6869139594761eb8d9f851da3039ec08ff0d"
+  },
+  {
+   "path": "celery/backends/couchbase.py",
+   "kind": "source",
+   "lines": 181,
+   "chars": 6220,
+   "estTokens": 1844,
+   "sha256": "b71fca028681a23d781c09a251dc88175f787336a530a8972034e4249a727555"
+  },
+  {
+   "path": "celery/backends/couchdb.py",
+   "kind": "source",
+   "lines": 115,
+   "chars": 3660,
+   "estTokens": 1091,
+   "sha256": "8fd1fa5e2eab28743743ba66afb498a26c010701af28e943de57c8be5e5e9be3"
+  },
+  {
+   "path": "celery/backends/database/__init__.py",
+   "kind": "source",
+   "lines": 503,
+   "chars": 21326,
+   "estTokens": 6287,
+   "sha256": "2f887cf52ca63a791a53aa13688d6a7d39e764e4be859f769a5342471d0b12b8"
+  },
+  {
+   "path": "celery/backends/database/models.py",
+   "kind": "source",
+   "lines": 148,
+   "chars": 4875,
+   "estTokens": 1448,
+   "sha256": "e4c75f7745dd9e62ffa9915f40dc893052762dd5df26486a1a664e9192e8e39b"
+  },
+  {
+   "path": "celery/backends/database/session.py",
+   "kind": "source",
+   "lines": 142,
+   "chars": 5525,
+   "estTokens": 1639,
+   "sha256": "f0228e5a7b46a4d1d8a6324068f71ba433ce9de1b97c4d4fc5a73d4890a381fc"
+  },
+  {
+   "path": "celery/backends/dynamodb.py",
+   "kind": "source",
+   "lines": 602,
+   "chars": 21692,
+   "estTokens": 6394,
+   "sha256": "654fbb2b2e8095d6fc4dc0c9403e02af1a090671c12a15b1a3977237a590bef2"
+  },
+  {
+   "path": "celery/backends/elasticsearch.py",
+   "kind": "source",
+   "lines": 292,
+   "chars": 10051,
+   "estTokens": 2971,
+   "sha256": "98b415a5748df1522c06b9685c10d214e2275644c03c9027bf3d1e64864586e7"
+  },
+  {
+   "path": "celery/backends/filesystem.py",
+   "kind": "source",
+   "lines": 115,
+   "chars": 3893,
+   "estTokens": 1159,
+   "sha256": "4ae6f27fdd1b2536c6af4d484c580c26bc1fc0d59039dcdb66aa034c7013ac38"
+  },
+  {
+   "path": "celery/backends/gcs.py",
+   "kind": "source",
+   "lines": 390,
+   "chars": 14090,
+   "estTokens": 4159,
+   "sha256": "7fc15325f576031e61fcd5403fde30bfb55c510c2cfc3fabf88e85b9bf2b9cb4"
+  },
+  {
+   "path": "celery/backends/mongodb.py",
+   "kind": "source",
+   "lines": 369,
+   "chars": 13091,
+   "estTokens": 3865,
+   "sha256": "ed21583ff38322fc96648e35c3b4cf614b756cc7dfc51e9c01d8452672a694bb"
+  },
+  {
+   "path": "celery/backends/redis.py",
+   "kind": "source",
+   "lines": 1225,
+   "chars": 50887,
+   "estTokens": 14981,
+   "sha256": "0e33e7d9f894dc18263af5b0e9e2958c8f9687ae7adb27dba47f7b8edeb28767"
+  },
+  {
+   "path": "celery/backends/rpc.py",
+   "kind": "source",
+   "lines": 450,
+   "chars": 16216,
+   "estTokens": 4784,
+   "sha256": "6a700be69919c2affcebf1f09c04c95baf554b5fabed2edcc6e82c64cb238ac2"
+  },
+  {
+   "path": "celery/backends/s3.py",
+   "kind": "source",
+   "lines": 88,
+   "chars": 2753,
+   "estTokens": 824,
+   "sha256": "0815b0aafdeeed785748ea06fff893290eef365a8fd04049aa722b706d7126e5"
+  },
+  {
+   "path": "celery/beat.py",
+   "kind": "source",
+   "lines": 1167,
+   "chars": 43497,
+   "estTokens": 12808,
+   "sha256": "ae1ae90fdba901a62a2f1ba2823543b0bb34cf1bc6e71e61758a2245d1679e2a"
+  },
+  {
+   "path": "celery/bin/amqp.py",
+   "kind": "source",
+   "lines": 313,
+   "chars": 10023,
+   "estTokens": 2962,
+   "sha256": "2d33b4159ccab36674301c6471c6831be75012c99b68b2e12a9fb4811e077500"
+  },
+  {
+   "path": "celery/bin/base.py",
+   "kind": "source",
+   "lines": 398,
+   "chars": 12301,
+   "estTokens": 3632,
+   "sha256": "91fb27ec803349897d1b77b8bdaf67dc45495e152c1656d0b679f051b814a03c"
+  },
+  {
+   "path": "celery/bin/beat.py",
+   "kind": "source",
+   "lines": 88,
+   "chars": 3243,
+   "estTokens": 968,
+   "sha256": "6e32a2745c52ed0bd59c0c73553cdaa4b064e01b45dd7060d00ecb5883e2b4d1"
+  },
+  {
+   "path": "celery/bin/call.py",
+   "kind": "source",
+   "lines": 72,
+   "chars": 2370,
+   "estTokens": 712,
+   "sha256": "ff8728ff29f680ce6e18fefb163795a9f6bbc3a566ac40c64822cf497611a7ec"
+  },
+  {
+   "path": "celery/bin/celery.py",
+   "kind": "source",
+   "lines": 233,
+   "chars": 7832,
+   "estTokens": 2318,
+   "sha256": "73c8cf8d6aef784407a84c09c12998a4d5b07cb117e87aa9fbd51011db450907"
+  },
+  {
+   "path": "celery/bin/control.py",
+   "kind": "source",
+   "lines": 263,
+   "chars": 9042,
+   "estTokens": 2674,
+   "sha256": "b93bac79a54c4979f02bd02e1c81773622091c0ccdbc91077946fa305d6ad8e8"
+  },
+  {
+   "path": "celery/bin/events.py",
+   "kind": "source",
+   "lines": 99,
+   "chars": 2975,
+   "estTokens": 889,
+   "sha256": "443f54d4f0caa67db3de0808050e87bd92a0d5232c71f08afee97f2397fb3446"
+  },
+  {
+   "path": "celery/bin/graph.py",
+   "kind": "source",
+   "lines": 204,
+   "chars": 6030,
+   "estTokens": 1788,
+   "sha256": "459e65521cf47ce50e1c25091eb8156d3de296351861200581f597c79b34de98"
+  },
+  {
+   "path": "celery/bin/list.py",
+   "kind": "source",
+   "lines": 39,
+   "chars": 1058,
+   "estTokens": 326,
+   "sha256": "d8e28f8979fab20ba6ff4d911f577f4c1a1772935c36ca284fdf07b7da56b9a6"
+  },
+  {
+   "path": "celery/bin/logtool.py",
+   "kind": "source",
+   "lines": 158,
+   "chars": 4267,
+   "estTokens": 1269,
+   "sha256": "b2a2b82dfb80b47b950fb393b0a6ca7ef0763a47ce0fe2b7eda73d8bf17c348b"
+  },
+  {
+   "path": "celery/bin/migrate.py",
+   "kind": "source",
+   "lines": 64,
+   "chars": 2108,
+   "estTokens": 634,
+   "sha256": "b3e9422e4d9b151d8614307cfa1a9af2f52187fa492dd6e66ff6449e32c117b6"
+  },
+  {
+   "path": "celery/bin/multi.py",
+   "kind": "source",
+   "lines": 481,
+   "chars": 15374,
+   "estTokens": 4536,
+   "sha256": "16884cf7d9ff8b609addc3a1f56f0a868de4e3c325d7c51ba4e5693c4acdc439"
+  },
+  {
+   "path": "celery/bin/purge.py",
+   "kind": "source",
+   "lines": 71,
+   "chars": 2608,
+   "estTokens": 782,
+   "sha256": "2bd0d29683d1d30d99ebc88cc92e3c99adbf7759b9bfc55dc0abfa990648ff9f"
+  },
+  {
+   "path": "celery/bin/result.py",
+   "kind": "source",
+   "lines": 31,
+   "chars": 976,
+   "estTokens": 302,
+   "sha256": "f1464744151ac49adef2ede8c76333c46ff4f07f6c5c69ebcb16c55a7a013d9b"
+  },
+  {
+   "path": "celery/bin/shell.py",
+   "kind": "source",
+   "lines": 174,
+   "chars": 4839,
+   "estTokens": 1438,
+   "sha256": "0f83a2c3d944c85fb11c9ddf279fd77248002c3aec0d3625b32713d69e35e7a1"
+  },
+  {
+   "path": "celery/bin/upgrade.py",
+   "kind": "source",
+   "lines": 91,
+   "chars": 3096,
+   "estTokens": 925,
+   "sha256": "b0717f2d5cb89821c9f67e2de142f2ddee9d8dba44eba9e4eb71a79101ad193c"
+  },
+  {
+   "path": "celery/bin/worker.py",
+   "kind": "source",
+   "lines": 405,
+   "chars": 14981,
+   "estTokens": 4421,
+   "sha256": "b632546d47536fd38936a15eeef84c65c94aab9c6d940380dcde9d3a6c0ac896"
+  },
+  {
+   "path": "celery/bootsteps.py",
+   "kind": "source",
+   "lines": 416,
+   "chars": 12277,
+   "estTokens": 3625,
+   "sha256": "f238f06da026ac9fddb9c32122d882192b2ab90c13f3e9d25650328262851fba"
+  },
+  {
+   "path": "celery/canvas.py",
+   "kind": "source",
+   "lines": 2966,
+   "chars": 122648,
+   "estTokens": 36087,
+   "sha256": "e7f58f565ad46a51761b5c1742728f6181ef66711a45539831c12df68bccecf7"
+  },
+  {
+   "path": "celery/concurrency/__init__.py",
+   "kind": "source",
+   "lines": 49,
+   "chars": 1457,
+   "estTokens": 443,
+   "sha256": "0a2bc82338cb5871097fd11dd101524c23b135a5a9ba71434f30b68f3c37c84d"
+  },
+  {
+   "path": "celery/concurrency/asynpool.py",
+   "kind": "source",
+   "lines": 1540,
+   "chars": 60517,
+   "estTokens": 17814,
+   "sha256": "1a2616f9919669b82f843a8b9ab76a4691d12eab1e339ba355c64d45e2aaef25"
+  },
+  {
+   "path": "celery/concurrency/base.py",
+   "kind": "source",
+   "lines": 187,
+   "chars": 5027,
+   "estTokens": 1493,
+   "sha256": "6f6abbf693f9c53e70fe6742cb4677d959f54000497e40e6a91c82fc962a1ba3"
+  },
+  {
+   "path": "celery/concurrency/eventlet.py",
+   "kind": "source",
+   "lines": 201,
+   "chars": 6206,
+   "estTokens": 1840,
+   "sha256": "8c5de5e0d39b2c4674ba754bc45256ceea79b6462677a1e6b9129bfef72630a6"
+  },
+  {
+   "path": "celery/concurrency/gevent.py",
+   "kind": "source",
+   "lines": 200,
+   "chars": 6324,
+   "estTokens": 1874,
+   "sha256": "34e0026d0a50d4adac393e7e1f078a3a56e03029f572927d563069c475559cc8"
+  },
+  {
+   "path": "celery/concurrency/prefork.py",
+   "kind": "source",
+   "lines": 298,
+   "chars": 11704,
+   "estTokens": 3457,
+   "sha256": "2080fd6ce43b39d4e721378b09460bb4dc84cde322edc6b3cda47fd175e71d87"
+  },
+  {
+   "path": "celery/concurrency/solo.py",
+   "kind": "source",
+   "lines": 34,
+   "chars": 896,
+   "estTokens": 278,
+   "sha256": "469427a87a8ce4666a948a4ce407835366c0616ff563d41342c4916b6670052f"
+  },
+  {
+   "path": "celery/concurrency/thread.py",
+   "kind": "source",
+   "lines": 68,
+   "chars": 1886,
+   "estTokens": 569,
+   "sha256": "763d693cab9abbe0f6231b42b6999d544b2b0f26f7c0861d79897b80dbf639b6"
+  },
+  {
+   "path": "celery/contrib/abortable.py",
+   "kind": "source",
+   "lines": 166,
+   "chars": 5003,
+   "estTokens": 1486,
+   "sha256": "7dfaf8ee8bc6a0850eda030c4ab27058f3fa312ca4dff4b55ee4b4d8ac5132ee"
+  },
+  {
+   "path": "celery/contrib/django/task.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 727,
+   "estTokens": 228,
+   "sha256": "dbe09e1d736ae1544c814a1132c44b9cc149fb28f60b6581f277d234dc39f3ea"
+  },
+  {
+   "path": "celery/contrib/migrate.py",
+   "kind": "source",
+   "lines": 417,
+   "chars": 14361,
+   "estTokens": 4238,
+   "sha256": "12fbcd5a1af2915de54e46473a08687f07a667efec8b1286f7b5d4c906d2f437"
+  },
+  {
+   "path": "celery/contrib/pytest.py",
+   "kind": "source",
+   "lines": 217,
+   "chars": 6754,
+   "estTokens": 2001,
+   "sha256": "ced6ea219d0cb9644b4c0f914fa93904a56fbae936f873e8143f7eab7b87a3eb"
+  },
+  {
+   "path": "celery/contrib/rdb.py",
+   "kind": "source",
+   "lines": 188,
+   "chars": 5005,
+   "estTokens": 1487,
+   "sha256": "04aa2b69f7b72a43a3fadb7e6c42f7f51ef8bb69e3bfeffbad11df45a8ebdd2b"
+  },
+  {
+   "path": "celery/contrib/sphinx.py",
+   "kind": "source",
+   "lines": 140,
+   "chars": 4675,
+   "estTokens": 1389,
+   "sha256": "39cba42232494c1d62c92081aee46a6f97720529faebd3b07ee3c79f5e122b5a"
+  },
+  {
+   "path": "celery/events/__init__.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 477,
+   "estTokens": 155,
+   "sha256": "f5dd9cbe20b0e7322c67702f409931efb1cf4e5c665486a1451ed06b9e274275"
+  },
+  {
+   "path": "celery/events/cursesmon.py",
+   "kind": "source",
+   "lines": 535,
+   "chars": 17985,
+   "estTokens": 5304,
+   "sha256": "e711ab5bba0d5f2bfbe5b0d6433e14a59caf6c1094fb7aa11c87022e23864f1e"
+  },
+  {
+   "path": "celery/events/dispatcher.py",
+   "kind": "source",
+   "lines": 263,
+   "chars": 10258,
+   "estTokens": 3032,
+   "sha256": "676e8bf2ce3a75d10aca8e1c8ec8ffe1e9813b1fae6293edaeb6754869b3ba6d"
+  },
+  {
+   "path": "celery/events/dumper.py",
+   "kind": "source",
+   "lines": 104,
+   "chars": 3137,
+   "estTokens": 937,
+   "sha256": "ada3395e2584077240e751f3b42eedfa8500cd37cb9e2a51e0434146f99a4b3c"
+  },
+  {
+   "path": "celery/events/event.py",
+   "kind": "source",
+   "lines": 64,
+   "chars": 1750,
+   "estTokens": 529,
+   "sha256": "26222a4e6fe27fb3a2c461f0fd13022593375e42159a63976b4a5d100da0ba50"
+  },
+  {
+   "path": "celery/events/receiver.py",
+   "kind": "source",
+   "lines": 152,
+   "chars": 5712,
+   "estTokens": 1694,
+   "sha256": "764dc5bb3989ad802d40fb41ab389e55dc1c5f882f81b6c3041bd9a032f98df0"
+  },
+  {
+   "path": "celery/events/snapshot.py",
+   "kind": "source",
+   "lines": 112,
+   "chars": 3294,
+   "estTokens": 983,
+   "sha256": "38b42ec71d5a7f6f4b2a760a0e84deb273df2bfe5d171df3099ec949d83db7b0"
+  },
+  {
+   "path": "celery/events/state.py",
+   "kind": "source",
+   "lines": 744,
+   "chars": 26594,
+   "estTokens": 7836,
+   "sha256": "3a38c836242f648beadc400e5f940ea7a2cf31f51d5d687a9a85ba0cce91c009"
+  },
+  {
+   "path": "celery/exceptions.py",
+   "kind": "source",
+   "lines": 323,
+   "chars": 9404,
+   "estTokens": 2780,
+   "sha256": "56aaa99e8b5ada1eaec07de6b325f243909157dfd8eb4661255b1dd7f998f2ab"
+  },
+  {
+   "path": "celery/fixups/__init__.py",
+   "kind": "source",
+   "lines": 2,
+   "chars": 14,
+   "estTokens": 19,
+   "sha256": "edcb4d68a1e239ad9f55e3dc74a3d4f49fbf6d0d24d631476a86650875d8d2f5"
+  },
+  {
+   "path": "celery/fixups/django.py",
+   "kind": "source",
+   "lines": 285,
+   "chars": 10553,
+   "estTokens": 3118,
+   "sha256": "f176a7c57aa5f33a018b9633dad3a5bf2370e8f56baf355af597959521ee5abd"
+  },
+  {
+   "path": "celery/loaders/__init__.py",
+   "kind": "source",
+   "lines": 19,
+   "chars": 490,
+   "estTokens": 159,
+   "sha256": "2e74535a4f29cf6afb0548f655426206cb4f8d207008fd205034646dc8465b6e"
+  },
+  {
+   "path": "celery/loaders/app.py",
+   "kind": "source",
+   "lines": 9,
+   "chars": 199,
+   "estTokens": 73,
+   "sha256": "c6a4694432641a64d6db537fef3c7917835af860936cdb3a43ab467c89e76675"
+  },
+  {
+   "path": "celery/loaders/base.py",
+   "kind": "source",
+   "lines": 283,
+   "chars": 9348,
+   "estTokens": 2764,
+   "sha256": "1b7e500c4a670341ccd6c8902e553641bde22718f9ecaff4c2ea2ffa0c8b7c31"
+  },
+  {
+   "path": "celery/loaders/default.py",
+   "kind": "source",
+   "lines": 45,
+   "chars": 1572,
+   "estTokens": 477,
+   "sha256": "6255fe0980840a7fa9904e2a2620a443682e72715223626b92b664421b24e710"
+  },
+  {
+   "path": "celery/local.py",
+   "kind": "source",
+   "lines": 546,
+   "chars": 16109,
+   "estTokens": 4752,
+   "sha256": "1c9b4e1ebffcd735117f45543cdf2e2bd135b5c11f17038371304447f41242c4"
+  },
+  {
+   "path": "celery/platforms.py",
+   "kind": "source",
+   "lines": 910,
+   "chars": 28012,
+   "estTokens": 8253,
+   "sha256": "eef456715b1f4d742f76b5eb57a3e849b93523ec62e5d109a7efb314ad7662e1"
+  },
+  {
+   "path": "celery/result.py",
+   "kind": "source",
+   "lines": 1182,
+   "chars": 39986,
+   "estTokens": 11775,
+   "sha256": "6da425130652e7b59b8ac0f520f1e070ce0ac1cccbd59f210c605816a6b512cd"
+  },
+  {
+   "path": "celery/schedules.py",
+   "kind": "source",
+   "lines": 937,
+   "chars": 35281,
+   "estTokens": 10391,
+   "sha256": "52211dfbc6009933c7946e6c44396e3252267ed6d1a7a24707b55bf413e7fbfc"
+  },
+  {
+   "path": "celery/security/__init__.py",
+   "kind": "source",
+   "lines": 75,
+   "chars": 2399,
+   "estTokens": 720,
+   "sha256": "35c9b3a08c9810bf51fcb35037d8eca35291c54f38d4cbbaac3d2d212a1c52bb"
+  },
+  {
+   "path": "celery/security/certificate.py",
+   "kind": "source",
+   "lines": 116,
+   "chars": 4154,
+   "estTokens": 1236,
+   "sha256": "db8a007ac1f0d0782e37e6b77c70a31944e6d1589b42163fa9f6a2f91dded99a"
+  },
+  {
+   "path": "celery/security/key.py",
+   "kind": "source",
+   "lines": 36,
+   "chars": 1189,
+   "estTokens": 364,
+   "sha256": "35ba1c755fda26340c66cf43259ad2b694e7905670fcaf1220210cc1a96c3ea2"
+  },
+  {
+   "path": "celery/security/serialization.py",
+   "kind": "source",
+   "lines": 91,
+   "chars": 3832,
+   "estTokens": 1142,
+   "sha256": "6462ba305a6985082e7bb465dd70349f5e1ff75a3e26f0172416c9b936803607"
+  },
+  {
+   "path": "celery/security/utils.py",
+   "kind": "source",
+   "lines": 29,
+   "chars": 845,
+   "estTokens": 263,
+   "sha256": "549b96c4b645297417ce505cceec68f78c1759250b9d7c1b3bfe6e97f870b1ed"
+  },
+  {
+   "path": "celery/signals.py",
+   "kind": "source",
+   "lines": 155,
+   "chars": 4408,
+   "estTokens": 1311,
+   "sha256": "b0588df9f7c5854dab3350bcf6da2f09aba93e3e5f869cbf64a105257653b58a"
+  },
+  {
+   "path": "celery/states.py",
+   "kind": "source",
+   "lines": 152,
+   "chars": 3324,
+   "estTokens": 992,
+   "sha256": "0981246e60c998c1dfd91cd316d69f3dcbbc1011b9c00633f26b7835db9873b5"
+  },
+  {
+   "path": "celery/utils/__init__.py",
+   "kind": "source",
+   "lines": 37,
+   "chars": 914,
+   "estTokens": 283,
+   "sha256": "24d6ff3fa7cfac7153960883274daacab29cf27605d5116de6cd250e30221581"
+  },
+  {
+   "path": "celery/utils/abstract.py",
+   "kind": "source",
+   "lines": 147,
+   "chars": 2874,
+   "estTokens": 860,
+   "sha256": "c4dd90afe4c4a75d8ff0060ee968a0c45af9a7c9093d451bd1fe545f716d1e32"
+  },
+  {
+   "path": "celery/utils/annotations.py",
+   "kind": "source",
+   "lines": 50,
+   "chars": 2084,
+   "estTokens": 627,
+   "sha256": "d38cd44728ea8c321e2e9eae8bf23f1dd0b6e7d5b0e9454064b9808948d1def4"
+  },
+  {
+   "path": "celery/utils/collections.py",
+   "kind": "source",
+   "lines": 948,
+   "chars": 29719,
+   "estTokens": 8755,
+   "sha256": "ebb47974dedd33d570880b6d09e52e46e0f597aa22f6c3f20c16a27dac4593e5"
+  },
+  {
+   "path": "celery/utils/debug.py",
+   "kind": "source",
+   "lines": 194,
+   "chars": 4709,
+   "estTokens": 1399,
+   "sha256": "f60e54d0d953be53fd385c23c5fc9782285fcc3f8a93f7dccbb4038e192a6a9c"
+  },
+  {
+   "path": "celery/utils/deprecated.py",
+   "kind": "source",
+   "lines": 114,
+   "chars": 3620,
+   "estTokens": 1079,
+   "sha256": "e1ab0f7b6db64d6261f2670be7739be98ed744e3e0aafdb79c247e1141c9a01a"
+  },
+  {
+   "path": "celery/utils/dispatch/__init__.py",
+   "kind": "source",
+   "lines": 5,
+   "chars": 74,
+   "estTokens": 36,
+   "sha256": "b34fd9a6f1565f0d5c79c12e7b5be3f8ca4e3d050f138d60e6cf98b239d7ea6a"
+  },
+  {
+   "path": "celery/utils/dispatch/signal.py",
+   "kind": "source",
+   "lines": 361,
+   "chars": 14044,
+   "estTokens": 4145,
+   "sha256": "5cfd0661cdbea9f975b6f2f7922b647578f40d99d6de46a66f6fa025143ababc"
+  },
+  {
+   "path": "celery/utils/functional.py",
+   "kind": "source",
+   "lines": 539,
+   "chars": 17870,
+   "estTokens": 5270,
+   "sha256": "7a8e11f00dcd8bf0f0dc39d6b50617967b671421df13d2faf838a090d90d4b35"
+  },
+  {
+   "path": "celery/utils/graph.py",
+   "kind": "source",
+   "lines": 310,
+   "chars": 9041,
+   "estTokens": 2674,
+   "sha256": "a0fdb9617b107cd0fe57017e306a253865f419b45e23355cf5225f20fd6b5087"
+  },
+  {
+   "path": "celery/utils/imports.py",
+   "kind": "source",
+   "lines": 174,
+   "chars": 5592,
+   "estTokens": 1659,
+   "sha256": "a80f477d531978ef634fde3d4b37c5695874efa116adf0b814729d1c30a6a831"
+  },
+  {
+   "path": "celery/utils/iso8601.py",
+   "kind": "source",
+   "lines": 77,
+   "chars": 2916,
+   "estTokens": 872,
+   "sha256": "d13ee4df2883e007e752cf46b04da3324fa60c89f9779d35d464b4925794ad5a"
+  },
+  {
+   "path": "celery/utils/log.py",
+   "kind": "source",
+   "lines": 296,
+   "chars": 8779,
+   "estTokens": 2597,
+   "sha256": "3ab70392dfab4c95a64c776abbcff295634cbed6addc75047e3464eb2c0450e9"
+  },
+  {
+   "path": "celery/utils/nodenames.py",
+   "kind": "source",
+   "lines": 121,
+   "chars": 3421,
+   "estTokens": 1021,
+   "sha256": "23c62cb45f2690864f27ac8f90e845219b2295c091ac548fe1ca1d7f51d22871"
+  },
+  {
+   "path": "celery/utils/objects.py",
+   "kind": "source",
+   "lines": 148,
+   "chars": 4323,
+   "estTokens": 1286,
+   "sha256": "12f20d251778ba29417c140e044001338b8dbcae342b807b6dc1fd2360e2b12c"
+  },
+  {
+   "path": "celery/utils/quorum_queues.py",
+   "kind": "source",
+   "lines": 21,
+   "chars": 705,
+   "estTokens": 222,
+   "sha256": "1d5734d62188f3e83812cb9cea1e6123ffc97a564b5fd6442a62ec996b0c304b"
+  },
+  {
+   "path": "celery/utils/saferepr.py",
+   "kind": "source",
+   "lines": 288,
+   "chars": 9961,
+   "estTokens": 2944,
+   "sha256": "5cba4f02c4fa4eaeda1603df6dbc5444028f3ba93bb2991544468ab76e5346cc"
+  },
+  {
+   "path": "celery/utils/serialization.py",
+   "kind": "source",
+   "lines": 274,
+   "chars": 8209,
+   "estTokens": 2429,
+   "sha256": "e5ed4196f9bc1ad90d9f72e80ce6d137d4c72514555609a9e0e16dd1e8750093"
+  },
+  {
+   "path": "celery/utils/static/__init__.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 299,
+   "estTokens": 102,
+   "sha256": "2b00eaf2103e5ddef6d4795dc09277e04c70ac81329e0128488cde027a9ce420"
+  },
+  {
+   "path": "celery/utils/sysinfo.py",
+   "kind": "source",
+   "lines": 241,
+   "chars": 7798,
+   "estTokens": 2308,
+   "sha256": "4d2f7d5e6cc4a8d90049165e633570cb36b516b00e1dc0592c1c28aa732ca05b"
+  },
+  {
+   "path": "celery/utils/term.py",
+   "kind": "source",
+   "lines": 185,
+   "chars": 5209,
+   "estTokens": 1547,
+   "sha256": "51e8dfa6227125df0bbbec2072cba8feeff4d71866bf0e9df2c4a45cc764f849"
+  },
+  {
+   "path": "celery/utils/text.py",
+   "kind": "source",
+   "lines": 209,
+   "chars": 6377,
+   "estTokens": 1890,
+   "sha256": "795527c6441363663a46d6a7530e374a74c26b063f78d32eb5f22eee1159fba5"
+  },
+  {
+   "path": "celery/utils/threads.py",
+   "kind": "source",
+   "lines": 391,
+   "chars": 11903,
+   "estTokens": 3515,
+   "sha256": "535396d6db70602275d2aa307a6343b492e12d59f5a6a5ae081f3e734aee8076"
+  },
+  {
+   "path": "celery/utils/time.py",
+   "kind": "source",
+   "lines": 558,
+   "chars": 20946,
+   "estTokens": 6175,
+   "sha256": "7b207b74abca926f7b8703dc131cebd749053081d291c2e11dbe7b4711d5b2ee"
+  },
+  {
+   "path": "celery/utils/timer2.py",
+   "kind": "source",
+   "lines": 161,
+   "chars": 5530,
+   "estTokens": 1641,
+   "sha256": "b2dc276cd9c2893323838f9910eebed5717d5e9bb32485c9537216ce42cf72e7"
+  },
+  {
+   "path": "celery/worker/__init__.py",
+   "kind": "source",
+   "lines": 5,
+   "chars": 95,
+   "estTokens": 42,
+   "sha256": "10a52058e32aff50df59bf8e6805afe2b34b77b822f756a275e7cc8c7328c732"
+  },
+  {
+   "path": "celery/worker/autoscale.py",
+   "kind": "source",
+   "lines": 173,
+   "chars": 5295,
+   "estTokens": 1572,
+   "sha256": "b2e753ebb0ff0433219e0114945adfa6f0f9f0ae12118abf67766e12814c4842"
+  },
+  {
+   "path": "celery/worker/components.py",
+   "kind": "source",
+   "lines": 247,
+   "chars": 7942,
+   "estTokens": 2350,
+   "sha256": "fb80c4f6440db0d3a23793cbb47154f6e4c04e517551f1c18ac4388603506f55"
+  },
+  {
+   "path": "celery/worker/consumer/__init__.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 391,
+   "estTokens": 129,
+   "sha256": "c8a68666d07360a00364ccdb4aad78fc0518a53e10018f6745109fef70c386a7"
+  },
+  {
+   "path": "celery/worker/consumer/agent.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 525,
+   "estTokens": 169,
+   "sha256": "6d3852f1955ebb26c0caa35ef2399d37a460689843ab49657b0a2c1ab3bce7e7"
+  },
+  {
+   "path": "celery/worker/consumer/connection.py",
+   "kind": "source",
+   "lines": 63,
+   "chars": 2231,
+   "estTokens": 671,
+   "sha256": "7e852beee9a02ab020beb089cda13875e70a53a80a8d2626d163f0cf3a6941c3"
+  },
+  {
+   "path": "celery/worker/consumer/consumer.py",
+   "kind": "source",
+   "lines": 1069,
+   "chars": 45554,
+   "estTokens": 13413,
+   "sha256": "6a8ba5f5d718215b4259aeed4f1fd0dfdd491c84cbbb961d2a2669f090bd8273"
+  },
+  {
+   "path": "celery/worker/consumer/control.py",
+   "kind": "source",
+   "lines": 34,
+   "chars": 946,
+   "estTokens": 293,
+   "sha256": "d0d889f4ff801ddbf5df899792046053d85f85d27f3fb1ca6fbcfd0385ea6b64"
+  },
+  {
+   "path": "celery/worker/consumer/delayed_delivery.py",
+   "kind": "source",
+   "lines": 280,
+   "chars": 10236,
+   "estTokens": 3025,
+   "sha256": "2a506cc966e79f23fcfb927310d6a0ed7dc99a5fbfa8a611769080f96fe20e79"
+  },
+  {
+   "path": "celery/worker/consumer/events.py",
+   "kind": "source",
+   "lines": 76,
+   "chars": 2447,
+   "estTokens": 734,
+   "sha256": "864d07c20c39a4a60eded59d707fe5b25ccd3bc8c470845cd9ea1f770d8b578a"
+  },
+  {
+   "path": "celery/worker/consumer/gossip.py",
+   "kind": "source",
+   "lines": 207,
+   "chars": 6888,
+   "estTokens": 2040,
+   "sha256": "5dbf952a6b1816d1feb376b24a267d91b25c9b07af14ae006d3de458e339cc83"
+  },
+  {
+   "path": "celery/worker/consumer/heart.py",
+   "kind": "source",
+   "lines": 37,
+   "chars": 930,
+   "estTokens": 288,
+   "sha256": "21e9e492588a93ab009366b535f63287e76834396615619189a25de5ef002e92"
+  },
+  {
+   "path": "celery/worker/consumer/mingle.py",
+   "kind": "source",
+   "lines": 81,
+   "chars": 2775,
+   "estTokens": 831,
+   "sha256": "6dd0567fab504814611063fab871d505907f034a8d06d191e6da81e648293ece"
+  },
+  {
+   "path": "celery/worker/consumer/tasks.py",
+   "kind": "source",
+   "lines": 125,
+   "chars": 4308,
+   "estTokens": 1282,
+   "sha256": "ec1d003f654ad41d75098adb93045273a6a80bd33a3e8e9f22652855f9ce9681"
+  },
+  {
+   "path": "celery/worker/control.py",
+   "kind": "source",
+   "lines": 664,
+   "chars": 21798,
+   "estTokens": 6426,
+   "sha256": "8e8bca7fca6daf4a78281dd8f3f5890c20145b5001bfde0448b656508f885e86"
+  },
+  {
+   "path": "celery/worker/heartbeat.py",
+   "kind": "source",
+   "lines": 62,
+   "chars": 2107,
+   "estTokens": 634,
+   "sha256": "b1357f774441f4ceb3b1722f2d9ed553ab5e51f5f720ad484f29c3a71312dbdf"
+  },
+  {
+   "path": "celery/worker/loops.py",
+   "kind": "source",
+   "lines": 232,
+   "chars": 9127,
+   "estTokens": 2699,
+   "sha256": "e822fc1320ea0bcac85b51d939a74535e4c19f4016a4562ae7981fc7b7a50b3e"
+  },
+  {
+   "path": "celery/worker/pidbox.py",
+   "kind": "source",
+   "lines": 127,
+   "chars": 3773,
+   "estTokens": 1124,
+   "sha256": "93ccce152fd1ea944beefe344b6c071fd51ca4d8e59e456e3415921cedab2966"
+  },
+  {
+   "path": "celery/worker/request.py",
+   "kind": "source",
+   "lines": 1176,
+   "chars": 45683,
+   "estTokens": 13451,
+   "sha256": "4451141a4fc47a48399c57dc7eadc610d3508c00bdf46f6c87c38997f7e487e9"
+  },
+  {
+   "path": "celery/worker/state.py",
+   "kind": "source",
+   "lines": 386,
+   "chars": 12740,
+   "estTokens": 3762,
+   "sha256": "881ed5c68cef7789c5f5c3b1c23b0af4635a45e4b66ae78a547d363fed299f01"
+  },
+  {
+   "path": "celery/worker/strategy.py",
+   "kind": "source",
+   "lines": 225,
+   "chars": 8107,
+   "estTokens": 2399,
+   "sha256": "000cef12d42fd05d63eefd33998a55e33a49408657040b2a230b37cbcd6a3e86"
+  },
+  {
+   "path": "celery/worker/worker.py",
+   "kind": "source",
+   "lines": 531,
+   "chars": 20524,
+   "estTokens": 6051,
+   "sha256": "63ee85cd732c030d851e10692bd5702426f7cf52ba5649fe0010b180c3c7ca1e"
+  },
+  {
+   "path": "docker/scripts/create-linux-user.sh",
+   "kind": "source",
+   "lines": 14,
+   "chars": 233,
+   "estTokens": 83,
+   "sha256": "033c4cbf0c7177d0de0925d34bf0bb4a51024c2ba56039875f1c9097a864769f"
+  },
+  {
+   "path": "docker/scripts/install-couchbase.sh",
+   "kind": "source",
+   "lines": 9,
+   "chars": 427,
+   "estTokens": 140,
+   "sha256": "7e34341c86b22b9f632266a3af2cad223c17793f21f6b15cf1ddf3cace009981"
+  },
+  {
+   "path": "docs/_ext/celerydocs.py",
+   "kind": "source",
+   "lines": 181,
+   "chars": 5164,
+   "estTokens": 1533,
+   "sha256": "2b59281a9b0593702b95802c02b05b0b7bdfd234a7c1b0ce83f081225aaeb105"
+  },
+  {
+   "path": "docs/_templates/sidebardonations.html",
+   "kind": "source",
+   "lines": 10,
+   "chars": 486,
+   "estTokens": 157,
+   "sha256": "15c34e74894d054488c0f95ce0054db48ab7160ae7e42bcd34fdae7e6ae3f594"
+  },
+  {
+   "path": "docs/changelog_formatter.py",
+   "kind": "source",
+   "lines": 131,
+   "chars": 3034,
+   "estTokens": 907,
+   "sha256": "9a964681c0537670903dd9fc05e1707e2d4d06268badd20855e7a391aa7b0bb3"
+  },
+  {
+   "path": "docs/conf.py",
+   "kind": "source",
+   "lines": 105,
+   "chars": 2616,
+   "estTokens": 784,
+   "sha256": "ebd524da6253bdc5d73cd22410bc186161ac9f058e135ae9db9c7514b1160553"
+  },
+  {
+   "path": "docs/configuration.html",
+   "kind": "source",
+   "lines": 7,
+   "chars": 83,
+   "estTokens": 39,
+   "sha256": "864fb78e94814dad9e9548b8d333f7aec12b81703b582f42cf948d5e44ace137"
+  },
+  {
+   "path": "docs/make.bat",
+   "kind": "source",
+   "lines": 279,
+   "chars": 7397,
+   "estTokens": 2190,
+   "sha256": "07d7b2293d3c8d7915b2b11eeeb42ed98d786b3af068f95bff7a24aec06d3778"
+  },
+  {
+   "path": "docs/tutorials/daemonizing.html",
+   "kind": "source",
+   "lines": 7,
+   "chars": 86,
+   "estTokens": 40,
+   "sha256": "4ec50508d9a4a2d6c460da99b1b2f4efe0ec44d8d4f0b80ac0e7e4c9ebcf522e"
+  },
+  {
+   "path": "docs/tutorials/debugging.html",
+   "kind": "source",
+   "lines": 7,
+   "chars": 91,
+   "estTokens": 41,
+   "sha256": "d4a2cc93a4802628998b5d5530aa014931b6252aed45de9090745a615465985d"
+  },
+  {
+   "path": "examples/app/myapp.py",
+   "kind": "source",
+   "lines": 46,
+   "chars": 822,
+   "estTokens": 256,
+   "sha256": "f25a548e5dde142052011009ad4d9f7608331aa6bab9257bb72b85a1e0d9deb7"
+  },
+  {
+   "path": "examples/celery_http_gateway/manage.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 385,
+   "estTokens": 128,
+   "sha256": "0ae6ea0192e567c6bd66b05877096d2a362660723056110debd4ae99649ad992"
+  },
+  {
+   "path": "examples/celery_http_gateway/settings.py",
+   "kind": "source",
+   "lines": 100,
+   "chars": 3001,
+   "estTokens": 897,
+   "sha256": "5225a4c3fefb52d8b2402092abc1811c198a655f22d8af4ffe1cbb29b8c7e0ae"
+  },
+  {
+   "path": "examples/celery_http_gateway/tasks.py",
+   "kind": "source",
+   "lines": 7,
+   "chars": 88,
+   "estTokens": 40,
+   "sha256": "6b69807139f68926f0531434a54e5ee7228f7ea2b8f07af9e6fd7860b6e649f1"
+  },
+  {
+   "path": "examples/celery_http_gateway/urls.py",
+   "kind": "source",
+   "lines": 18,
+   "chars": 678,
+   "estTokens": 214,
+   "sha256": "add2bd28fb2192a022b707815b498a677d01a5da83f38a3565d3e0b73bd905a1"
+  },
+  {
+   "path": "examples/django/demoapp/migrations/0001_initial.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 486,
+   "estTokens": 157,
+   "sha256": "4f33b4dd3c228dce3bd1bc60dd6f5ba717e4dd96dd07fce8c6647264d475151c"
+  },
+  {
+   "path": "examples/django/demoapp/models.py",
+   "kind": "source",
+   "lines": 6,
+   "chars": 103,
+   "estTokens": 45,
+   "sha256": "001ca9aca268b4daa292abe020ef304c45b8ed279ffdc96377c1108c7cb3a8fc"
+  },
+  {
+   "path": "examples/django/demoapp/tasks.py",
+   "kind": "source",
+   "lines": 53,
+   "chars": 1024,
+   "estTokens": 316,
+   "sha256": "d719f1354be6df49beea97fc2a2e924e5648949eab0b1b170243aec3f3f5730e"
+  },
+  {
+   "path": "examples/django/demoapp/views.py",
+   "kind": "source",
+   "lines": 2,
+   "chars": 26,
+   "estTokens": 22,
+   "sha256": "178d895e09ea16a2b47da8d77aeb72249c703accd1c682cc3642217dce19eca2"
+  },
+  {
+   "path": "examples/django/manage.py",
+   "kind": "source",
+   "lines": 12,
+   "chars": 248,
+   "estTokens": 87,
+   "sha256": "d74a6db2964c05f7ea1d2afda83a95fb31df053d2207a009fd5d32bd513634f6"
+  },
+  {
+   "path": "examples/django/proj/__init__.py",
+   "kind": "source",
+   "lines": 6,
+   "chars": 174,
+   "estTokens": 66,
+   "sha256": "b18be6f53de6ad58e9f7362bbc5430b2e2e1a13b8afb9abb6f07e91b754f1d08"
+  },
+  {
+   "path": "examples/django/proj/celery.py",
+   "kind": "source",
+   "lines": 23,
+   "chars": 659,
+   "estTokens": 208,
+   "sha256": "4ea2c390384224cf5f49b4103700128d99474e8354ee65e6577b2243a6a3baec"
+  },
+  {
+   "path": "examples/django/proj/settings.py",
+   "kind": "source",
+   "lines": 139,
+   "chars": 3639,
+   "estTokens": 1085,
+   "sha256": "0d8a2aaf0463afe9746977875fce732ad1b825b3713b29de917135fe2edbe15d"
+  },
+  {
+   "path": "examples/django/proj/urls.py",
+   "kind": "source",
+   "lines": 19,
+   "chars": 593,
+   "estTokens": 189,
+   "sha256": "b5f09d659375c7a3644bc50f714182ef9cfefd72224c602ef1a0b28675e5a7d8"
+  },
+  {
+   "path": "examples/django/proj/wsgi.py",
+   "kind": "source",
+   "lines": 31,
+   "chars": 1132,
+   "estTokens": 347,
+   "sha256": "1df9719295e35859d6c889dc572f71bbc0ae88287651ffe607b59e25791249d6"
+  },
+  {
+   "path": "examples/eventlet/bulk_task_producer.py",
+   "kind": "source",
+   "lines": 91,
+   "chars": 2829,
+   "estTokens": 847,
+   "sha256": "d8563a8b9e51449120534cc2f887d5335e2f5eecd73c7336b21b086b2fb313d7"
+  },
+  {
+   "path": "examples/eventlet/celeryconfig.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 312,
+   "estTokens": 106,
+   "sha256": "cdbd2342a58dfa7d31e60b7d1b7b4f6ae47097ed75c9a26ba289992c91d54add"
+  },
+  {
+   "path": "examples/eventlet/tasks.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 320,
+   "estTokens": 109,
+   "sha256": "3745314bb5acf38efe7ec09a971575e82328051e530b80d20142f6192610fd2d"
+  },
+  {
+   "path": "examples/eventlet/webcrawler.py",
+   "kind": "source",
+   "lines": 69,
+   "chars": 2009,
+   "estTokens": 605,
+   "sha256": "79ecd87f6057c5fad77305c0a190f602b91cade0e548988f53b3a17273073a6b"
+  },
+  {
+   "path": "examples/gevent/celeryconfig.py",
+   "kind": "source",
+   "lines": 14,
+   "chars": 255,
+   "estTokens": 89,
+   "sha256": "404d359b035733ce6aa1a50c6a82d0a2d007bfe78a0d2f3435dff8065ab35b8e"
+  },
+  {
+   "path": "examples/gevent/tasks.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 325,
+   "estTokens": 110,
+   "sha256": "cc5d6a53643a8b868715f515f73f8f8f3e5ffb6d64e368313dcc93d37e2bd559"
+  },
+  {
+   "path": "examples/next-steps/proj/celery.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 294,
+   "estTokens": 101,
+   "sha256": "d8c128fa7716a45ae2c0713dbfcd70a32e53393d70583b475c0b281fc7fdc5c0"
+  },
+  {
+   "path": "examples/next-steps/proj/tasks.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 167,
+   "estTokens": 64,
+   "sha256": "6d32a0469b42f5ec39353e449da77dffd19bf7894920beb6904e3dfa9184ce33"
+  },
+  {
+   "path": "examples/next-steps/setup.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 1224,
+   "estTokens": 374,
+   "sha256": "be590c903b45171d5d3d693ea5fa55d34d6e46afd43a8daa6b0699295d1191e5"
+  },
+  {
+   "path": "examples/periodic-tasks/myapp.py",
+   "kind": "source",
+   "lines": 61,
+   "chars": 1518,
+   "estTokens": 461,
+   "sha256": "9525127b9b784af2867127a04c36a1b19b93f5267f5c62a24f9c8401858dc52a"
+  },
+  {
+   "path": "examples/pydantic/tasks.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 478,
+   "estTokens": 155,
+   "sha256": "d97c2fc54631959bca4096ca2b49da7dab3296a14e7201edcc96030e2454c6e8"
+  },
+  {
+   "path": "examples/quorum-queues/declare_queue.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 389,
+   "estTokens": 129,
+   "sha256": "36f0222f45a922fcc0bf02e40b2f4898d5057c4242fd8546f3f2068c056554dd"
+  },
+  {
+   "path": "examples/quorum-queues/myapp.py",
+   "kind": "source",
+   "lines": 150,
+   "chars": 4266,
+   "estTokens": 1269,
+   "sha256": "7cf885d704aba4bf44e15a339cb470eedbbc83ba8c81d49c6a2fba63df97403d"
+  },
+  {
+   "path": "examples/quorum-queues/setup_cluster.sh",
+   "kind": "source",
+   "lines": 118,
+   "chars": 3717,
+   "estTokens": 1108,
+   "sha256": "378f3791518625e494743be92b95703bbb7ca07b9f6921bb3ee5d26c673b608f"
+  },
+  {
+   "path": "examples/quorum-queues/test_cluster.sh",
+   "kind": "source",
+   "lines": 42,
+   "chars": 1047,
+   "estTokens": 322,
+   "sha256": "b3d8107c19af7bfbdeac7ae12f667f6cd099bca09d2fdfb5576f5f04ac745ccc"
+  },
+  {
+   "path": "examples/resultgraph/tasks.py",
+   "kind": "source",
+   "lines": 104,
+   "chars": 2860,
+   "estTokens": 856,
+   "sha256": "d0d953d98a3495ff3c7de06fb98dda1aebde7ecca84772866afb878031fa52ea"
+  },
+  {
+   "path": "examples/security/mysecureapp.py",
+   "kind": "source",
+   "lines": 54,
+   "chars": 1058,
+   "estTokens": 326,
+   "sha256": "6f323c0b04d99485342ffdf32e7cc6c864583a402221f1da6c4626ecffba1e59"
+  },
+  {
+   "path": "examples/stamping/config.py",
+   "kind": "source",
+   "lines": 8,
+   "chars": 103,
+   "estTokens": 45,
+   "sha256": "fdd69e9f3d483b18fb7de456cd4e2fbf74b1fdf792d794bbd54031f6c9504563"
+  },
+  {
+   "path": "examples/stamping/examples.py",
+   "kind": "source",
+   "lines": 47,
+   "chars": 1358,
+   "estTokens": 414,
+   "sha256": "2e9442391e030830af24d64dc2aae3c2e0f263974674994387ecd4bb47ce60d8"
+  },
+  {
+   "path": "examples/stamping/myapp.py",
+   "kind": "source",
+   "lines": 52,
+   "chars": 1806,
+   "estTokens": 546,
+   "sha256": "b91f48ed17d2a0b91c4280f405c8ac2752867529d993a7ad33108477be1e7b1d"
+  },
+  {
+   "path": "examples/stamping/revoke_example.py",
+   "kind": "source",
+   "lines": 76,
+   "chars": 2548,
+   "estTokens": 764,
+   "sha256": "bbb7ad53d61b92c127deb9b759582901af0fe01ac730e2e71abbc698e2e9a4c8"
+  },
+  {
+   "path": "examples/stamping/tasks.py",
+   "kind": "source",
+   "lines": 105,
+   "chars": 3311,
+   "estTokens": 988,
+   "sha256": "829b92f724480955f087de43296a5618fdc1682db4a0627b60b7accfbac4672e"
+  },
+  {
+   "path": "examples/stamping/visitors.py",
+   "kind": "source",
+   "lines": 68,
+   "chars": 2410,
+   "estTokens": 723,
+   "sha256": "bea2f27212cd425ef94ad59a967c0f629ba2dc04ce0c035af4b63895c16e6792"
+  },
+  {
+   "path": "examples/tutorial/tasks.py",
+   "kind": "source",
+   "lines": 13,
+   "chars": 158,
+   "estTokens": 61,
+   "sha256": "189702a2aec48169f5470d4fc38cd3dcb7f5898096adbe757eaa467ee4f96e13"
+  },
+  {
+   "path": "extra/WindowsCMD-AzureWebJob/Celery/run.cmd",
+   "kind": "source",
+   "lines": 32,
+   "chars": 1049,
+   "estTokens": 323,
+   "sha256": "0b4c8742e48f73d561d07a61aa82b7df2a2f48c3856604c1c103e8ce3a9e5f3c"
+  },
+  {
+   "path": "extra/WindowsCMD-AzureWebJob/CeleryBeat/run.cmd",
+   "kind": "source",
+   "lines": 40,
+   "chars": 1337,
+   "estTokens": 408,
+   "sha256": "ad10fdd8d9018a427d923ecddc789e78d4829ab1cd75f7c4ea159efa0d2fbb9e"
+  },
+  {
+   "path": "extra/bash-completion/celery.bash",
+   "kind": "source",
+   "lines": 22,
+   "chars": 636,
+   "estTokens": 202,
+   "sha256": "73424500bb2c06f023a17231ca92b0963ea7795c0d6d7ab822379a87fa97def9"
+  },
+  {
+   "path": "extra/release/attribution.py",
+   "kind": "source",
+   "lines": 35,
+   "chars": 841,
+   "estTokens": 262,
+   "sha256": "3f8c0afa146e0f6797059ed9bef82f0a413ef79c55f3b8fc3e6dd3b0bdfbc243"
+  },
+  {
+   "path": "extra/release/gen-cert.sh",
+   "kind": "source",
+   "lines": 23,
+   "chars": 496,
+   "estTokens": 160,
+   "sha256": "e51f24c835e6f7fca0089c4e5f0ee2c80199dd0e3f22045adabc32068e0af310"
+  },
+  {
+   "path": "extra/release/sphinx2rst_config.py",
+   "kind": "source",
+   "lines": 11,
+   "chars": 409,
+   "estTokens": 135,
+   "sha256": "c4c379f7abbe26ffb4033ea760a091defd3f676793f6f1a8fbb438d7df4fd70d"
+  },
+  {
+   "path": "extra/supervisord/celery.sh",
+   "kind": "source",
+   "lines": 3,
+   "chars": 134,
+   "estTokens": 54,
+   "sha256": "3f1aced544341785fced1e017fd8c15aaedf0b587841e83c06e96d0b92da46a3"
+  },
+  {
+   "path": "extra/zsh-completion/celery.zsh",
+   "kind": "source",
+   "lines": 134,
+   "chars": 6244,
+   "estTokens": 1851,
+   "sha256": "cc2b93f0eb259c8021278890dcca8a04b2f28a3c44f068983d5ed5b6c6c43dfa"
+  },
+  {
+   "path": "helm-chart/templates/_helpers.tpl",
+   "kind": "source",
+   "lines": 63,
+   "chars": 1722,
+   "estTokens": 521,
+   "sha256": "22dd79ac641a99c7ea7acbaac68a3bc65dd45802649985c4a4ba03d4157b07c3"
+  },
+  {
+   "path": "setup.py",
+   "kind": "source",
+   "lines": 184,
+   "chars": 4605,
+   "estTokens": 1369,
+   "sha256": "4df02892d4f8156adace464f9607de3935fa7b71bf79ba7da888ee2d19100bc9"
+  },
+  {
+   "path": "t/benchmarks/bench_worker.py",
+   "kind": "source",
+   "lines": 111,
+   "chars": 2816,
+   "estTokens": 843,
+   "sha256": "5102d25f410a2e2b08476dc3374327fd5016009db61a5d3a2872896bb5f65dde"
+  },
+  {
+   "path": "t/canvas_helpers.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 373,
+   "estTokens": 124,
+   "sha256": "253191e34905df9ffd82a2d54c4214ff6c49fd7b63b9e3ab427c266b770255e4"
+  },
+  {
+   "path": "t/integration/django_settings.py",
+   "kind": "source",
+   "lines": 20,
+   "chars": 378,
+   "estTokens": 126,
+   "sha256": "4a37f77b67adb2ec73e32f99a76e6b858133aa535a35daec89c8305547a8fd0a"
+  },
+  {
+   "path": "t/integration/serialization_config.py",
+   "kind": "source",
+   "lines": 6,
+   "chars": 150,
+   "estTokens": 59,
+   "sha256": "3c8e4af4e4b3da058198d1854bdb23e52485ee22505c8c1da37fc30a2550223f"
+  },
+  {
+   "path": "t/integration/tasks.py",
+   "kind": "source",
+   "lines": 700,
+   "chars": 19333,
+   "estTokens": 5701,
+   "sha256": "50cbb8376d9e0159b2c4ab3b4234d0bc658c916bebd880fd1ab609cfc4e77c29"
+  },
+  {
+   "path": "t/integration/worker_config.py",
+   "kind": "source",
+   "lines": 13,
+   "chars": 293,
+   "estTokens": 101,
+   "sha256": "b11160bf854e92e1f21d9cf69e745d7e96153cda124c8ed3cd8052c6a43d8bfe"
+  },
+  {
+   "path": "t/skip.py",
+   "kind": "source",
+   "lines": 7,
+   "chars": 226,
+   "estTokens": 81,
+   "sha256": "c70d4df1b7f46608493c4827b0159bb2bd2a932a0848b959330264d06adc0804"
+  },
+  {
+   "path": "t/smoke/operations/task_termination.py",
+   "kind": "source",
+   "lines": 49,
+   "chars": 1855,
+   "estTokens": 560,
+   "sha256": "50b895918c6b1f81147e32abe7f75af9b9ded2197be0d79d075d2c6d11b2df7c"
+  },
+  {
+   "path": "t/smoke/operations/worker_kill.py",
+   "kind": "source",
+   "lines": 48,
+   "chars": 1346,
+   "estTokens": 410,
+   "sha256": "12fe8ffd18ab636ce7973c2aa633db0989bdc537f0f76455c7277dc6c09c6c63"
+  },
+  {
+   "path": "t/smoke/operations/worker_restart.py",
+   "kind": "source",
+   "lines": 43,
+   "chars": 1369,
+   "estTokens": 417,
+   "sha256": "dc76cb90fc96e8895a786bf6b4b329882d60cda0978aed94de84f7ca69886e94"
+  },
+  {
+   "path": "t/smoke/signals.py",
+   "kind": "source",
+   "lines": 35,
+   "chars": 902,
+   "estTokens": 280,
+   "sha256": "7c171d06720d36de107bcc4e519af0200cd681224339b1caf658d180eac9f06d"
+  },
+  {
+   "path": "t/smoke/tasks.py",
+   "kind": "source",
+   "lines": 164,
+   "chars": 4392,
+   "estTokens": 1306,
+   "sha256": "4b102e59b01ed246f5e9302855c42a8823208561c4015531d555d11d4e9d30a8"
+  },
+  {
+   "path": "t/smoke/workers/alias.py",
+   "kind": "source",
+   "lines": 29,
+   "chars": 641,
+   "estTokens": 203,
+   "sha256": "797577a33fe42717e240c38d8d71d8bbc97f10686b9aba34e07bb42848c5b863"
+  },
+  {
+   "path": "t/smoke/workers/alt.py",
+   "kind": "source",
+   "lines": 59,
+   "chars": 1671,
+   "estTokens": 506,
+   "sha256": "acd4c96685fc88991d73659079017a898ba0029e9d680bc5809d25200dd0db68"
+  },
+  {
+   "path": "t/smoke/workers/dev.py",
+   "kind": "source",
+   "lines": 94,
+   "chars": 2703,
+   "estTokens": 809,
+   "sha256": "d823962f75370e5440f02cec43fec52398c311ab2b0703298a883d0ca5415197"
+  },
+  {
+   "path": "t/smoke/workers/latest.py",
+   "kind": "source",
+   "lines": 63,
+   "chars": 1761,
+   "estTokens": 532,
+   "sha256": "6edbfdc435bf53d4a781f4f2fe588445bad30e67d523191343a3a94137808e66"
+  },
+  {
+   "path": "t/smoke/workers/other.py",
+   "kind": "source",
+   "lines": 63,
+   "chars": 1813,
+   "estTokens": 548,
+   "sha256": "374cc9a12dfb1937505098099b208c01ccbc9adc93f945ec40712f191e0244cf"
+  },
+  {
+   "path": "t/unit/bin/celery.py",
+   "kind": "source",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 20,
+   "sha256": "61db20d6b43e6a5c017db1a0f0eaa19e3f45d4075d9328a243211d06acc4a16c"
+  },
+  {
+   "path": "t/unit/bin/proj/__init__.py",
+   "kind": "source",
+   "lines": 4,
+   "chars": 64,
+   "estTokens": 33,
+   "sha256": "eaa3607e4ec33811e84d6c8a5254535ab6915a3871aa6d56b9906518bc7c379f"
+  },
+  {
+   "path": "t/unit/bin/proj/app.py",
+   "kind": "source",
+   "lines": 5,
+   "chars": 116,
+   "estTokens": 49,
+   "sha256": "5af7e64e15bb9422e2d7b2a0d76f3ea4c2ec93e7ff14b35b88a091ca72546aed"
+  },
+  {
+   "path": "t/unit/bin/proj/app2.py",
+   "kind": "source",
+   "lines": 2,
+   "chars": 22,
+   "estTokens": 21,
+   "sha256": "9fb485e0a01b8d077af8e26fd220187d7297c6737b474225170e0759177a9e31"
+  },
+  {
+   "path": "t/unit/bin/proj/app_with_custom_cmds.py",
+   "kind": "source",
+   "lines": 25,
+   "chars": 567,
+   "estTokens": 181,
+   "sha256": "1ff77e9f425ed7475c3392046826e4aa0fad9d633ba26932316c1c013156dc3c"
+  },
+  {
+   "path": "t/unit/bin/proj/daemon.py",
+   "kind": "source",
+   "lines": 5,
+   "chars": 118,
+   "estTokens": 49,
+   "sha256": "fc2f526bfb6bb86774fbb0ef060e059c9a571c9fd206bb8349f0f0ea42a40431"
+  },
+  {
+   "path": "t/unit/bin/proj/daemon_config.py",
+   "kind": "source",
+   "lines": 23,
+   "chars": 564,
+   "estTokens": 180,
+   "sha256": "2e3fd6de10f1aa1936356defa74f39277b56552fe325ac37ec20a28d219b7ea9"
+  },
+  {
+   "path": "t/unit/bin/proj/pyramid_celery_app.py",
+   "kind": "source",
+   "lines": 54,
+   "chars": 1519,
+   "estTokens": 461,
+   "sha256": "71d05eb2f02d7cb462aafe4b877c7a7c9bfc619539097f899f580bc223c3cb96"
+  },
+  {
+   "path": "t/unit/bin/proj/scheduler.py",
+   "kind": "source",
+   "lines": 7,
+   "chars": 109,
+   "estTokens": 47,
+   "sha256": "df9025acf784df9f144538dbfc01c72e6cbd26eee82029a037c2a1d17c6c41f3"
+  },
+  {
+   "path": "t/unit/contrib/proj/conf.py",
+   "kind": "source",
+   "lines": 8,
+   "chars": 183,
+   "estTokens": 68,
+   "sha256": "a943a216339233448f0c381ab84ec5e2d63224d3d7c5d1ca8069b951463fcb2f"
+  },
+  {
+   "path": "t/unit/contrib/proj/foo.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 249,
+   "estTokens": 88,
+   "sha256": "f5cd5785a8a93381135eaf66961572c6cbdc17550baa6bb4c6bc0c21cc05e1c4"
+  },
+  {
+   "path": "t/unit/contrib/proj/xyzzy.py",
+   "kind": "source",
+   "lines": 9,
+   "chars": 113,
+   "estTokens": 48,
+   "sha256": "8dbc275cd6c75c71eac1705e9e4df82852bf648354c94c45b388716fec8326bc"
+  },
+  {
+   "path": "t/unit/security/__init__.py",
+   "kind": "source",
+   "lines": 138,
+   "chars": 7344,
+   "estTokens": 2174,
+   "sha256": "255448a3c492a683a2bddd25428f13db4e871e86d7c8e727f3aaced2cb5f00bb"
+  },
+  {
+   "path": "t/unit/security/case.py",
+   "kind": "source",
+   "lines": 8,
+   "chars": 109,
+   "estTokens": 47,
+   "sha256": "8bcc03c0876a4d35228ca0794e32e9766011220e28fb4d078fe82f94dbd6299e"
+  },
+  {
+   "path": "t/unit/tasks/unit_tasks.py",
+   "kind": "source",
+   "lines": 7,
+   "chars": 78,
+   "estTokens": 37,
+   "sha256": "f398b6bdebdb9ec22594b739d836744f3f9a4a300a1bff87d7ec99f2240dc57e"
+  },
+  {
+   "path": "celery/contrib/testing/app.py",
+   "kind": "test",
+   "lines": 118,
+   "chars": 3367,
+   "estTokens": 1005,
+   "sha256": "02eaf47532cc854c37e9835d2c8e2afc273c99af43f3ade5223dd6a55a3c2ac8"
+  },
+  {
+   "path": "celery/contrib/testing/manager.py",
+   "kind": "test",
+   "lines": 244,
+   "chars": 8695,
+   "estTokens": 2572,
+   "sha256": "5241a2731a824557606ef77e3f59b014da0d437f1575f4be93093ee18b5b65bd"
+  },
+  {
+   "path": "celery/contrib/testing/mocks.py",
+   "kind": "test",
+   "lines": 138,
+   "chars": 4182,
+   "estTokens": 1244,
+   "sha256": "99c59db31a53bda5a41be4011a71132dc75ebe5f9bcdaab7792392b06a36cbac"
+  },
+  {
+   "path": "celery/contrib/testing/tasks.py",
+   "kind": "test",
+   "lines": 10,
+   "chars": 208,
+   "estTokens": 76,
+   "sha256": "a4933769a6f0eee75ca69cf840d794835fba9e59db925ad3fa13f925798bfa03"
+  },
+  {
+   "path": "celery/contrib/testing/worker.py",
+   "kind": "test",
+   "lines": 226,
+   "chars": 7385,
+   "estTokens": 2187,
+   "sha256": "7ad4ea97200e68094e57a803f9477b39f1270659ac63c3bfeda7bc8f26622681"
+  },
+  {
+   "path": "t/integration/conftest.py",
+   "kind": "test",
+   "lines": 151,
+   "chars": 4376,
+   "estTokens": 1302,
+   "sha256": "6898069a4604a9298e7da234bc8900e0a93b92927a054d2acf3749a363d324d8"
+  },
+  {
+   "path": "t/integration/test_backend.py",
+   "kind": "test",
+   "lines": 41,
+   "chars": 1120,
+   "estTokens": 344,
+   "sha256": "839111eb9128e02dc7c6411f605fbcde189b870e15139eaed39bb6bf58ed0e54"
+  },
+  {
+   "path": "t/integration/test_backend_leak_in_fixture_teardown.py",
+   "kind": "test",
+   "lines": 62,
+   "chars": 1972,
+   "estTokens": 594,
+   "sha256": "57590586fe5642d8c3a22f7d54a314c39993a2677b424434cfee05dc485c140e"
+  },
+  {
+   "path": "t/integration/test_beat.py",
+   "kind": "test",
+   "lines": 429,
+   "chars": 17387,
+   "estTokens": 5128,
+   "sha256": "eca455a5626260b18c3e36b91eb6563d7fd43520fd61f6914f312df591a37588"
+  },
+  {
+   "path": "t/integration/test_cache_backend.py",
+   "kind": "test",
+   "lines": 164,
+   "chars": 6334,
+   "estTokens": 1877,
+   "sha256": "ffbd110a6294c7363c296b5bcab6ea022d8a14759a10fb6dbdc6bd372b386637"
+  },
+  {
+   "path": "t/integration/test_canvas.py",
+   "kind": "test",
+   "lines": 4777,
+   "chars": 187636,
+   "estTokens": 55202,
+   "sha256": "6934739e1910fcfd314cdc10315b42a2a39af0b206e7e01941a655d29519f403"
+  },
+  {
+   "path": "t/integration/test_connection_recovery.py",
+   "kind": "test",
+   "lines": 248,
+   "chars": 9178,
+   "estTokens": 2714,
+   "sha256": "fac5effe4273ce7c7f723eeba75306c2b19e71973919d80461ca759d7354f022"
+  },
+  {
+   "path": "t/integration/test_database_backend.py",
+   "kind": "test",
+   "lines": 120,
+   "chars": 4615,
+   "estTokens": 1372,
+   "sha256": "212147ddeba9a5991c381381b0cffad6dedf18d1ca83cece82a0dabbfad357f3"
+  },
+  {
+   "path": "t/integration/test_events_state_memory_leak.py",
+   "kind": "test",
+   "lines": 64,
+   "chars": 2565,
+   "estTokens": 769,
+   "sha256": "2f609bfaa226542c46285fedff6ead2fc980b4d12f5a1733a9a2908cf79ab689"
+  },
+  {
+   "path": "t/integration/test_group_chains.py",
+   "kind": "test",
+   "lines": 111,
+   "chars": 4669,
+   "estTokens": 1388,
+   "sha256": "5736fdfa225f288dfbd3e0ce4c2304a7783b463e637c1b3c3f70780c6f7baded"
+  },
+  {
+   "path": "t/integration/test_inspect.py",
+   "kind": "test",
+   "lines": 298,
+   "chars": 10452,
+   "estTokens": 3089,
+   "sha256": "3ae7da1c666c715d8df4f6e2b9af702964abf2c12872d55bdbd5c094c99bbf14"
+  },
+  {
+   "path": "t/integration/test_loader.py",
+   "kind": "test",
+   "lines": 39,
+   "chars": 1352,
+   "estTokens": 412,
+   "sha256": "69c1a0738cec57c8b3c307999746d231d2522ce22f3469e4c57354e18891e763"
+  },
+  {
+   "path": "t/integration/test_logfile_format.py",
+   "kind": "test",
+   "lines": 50,
+   "chars": 1740,
+   "estTokens": 526,
+   "sha256": "6411388dea93ac1f88605de75506e8e32ae87eaca5d265794620eb64c65d5d9f"
+  },
+  {
+   "path": "t/integration/test_mem_leak_in_exception_handling.py",
+   "kind": "test",
+   "lines": 262,
+   "chars": 8807,
+   "estTokens": 2605,
+   "sha256": "d00fcf2a9fbb8533f416114bbfcf23677120f2cb9be7e85ecf2727b7bea8a903"
+  },
+  {
+   "path": "t/integration/test_redis_backend.py",
+   "kind": "test",
+   "lines": 416,
+   "chars": 14069,
+   "estTokens": 4152,
+   "sha256": "be1e99de5c9044c715cc2841dbe6b5ca8028f4913470c35513618dcc92211622"
+  },
+  {
+   "path": "t/integration/test_request_backend_down.py",
+   "kind": "test",
+   "lines": 81,
+   "chars": 2673,
+   "estTokens": 801,
+   "sha256": "10c8fc94580f9b433e8b04e0fe5d16493f18421d1860b400e13acb496c317cc5"
+  },
+  {
+   "path": "t/integration/test_security.py",
+   "kind": "test",
+   "lines": 119,
+   "chars": 3833,
+   "estTokens": 1142,
+   "sha256": "d7a05bb3b76cb829960c43fe11debaa5d824476059d639c8ba0ab8900071991c"
+  },
+  {
+   "path": "t/integration/test_serialization.py",
+   "kind": "test",
+   "lines": 55,
+   "chars": 1646,
+   "estTokens": 499,
+   "sha256": "e8e969e4733562aa98e0725b66f97331838a9e6b3d4e18e2b0eb278ac3c9259d"
+  },
+  {
+   "path": "t/integration/test_tasks.py",
+   "kind": "test",
+   "lines": 1140,
+   "chars": 44359,
+   "estTokens": 13061,
+   "sha256": "f80d5f747c4b97d5cf1843590cb14ff328790949c7afba7e95ec846fca1204f6"
+  },
+  {
+   "path": "t/integration/test_upgrade.py",
+   "kind": "test",
+   "lines": 43,
+   "chars": 1438,
+   "estTokens": 437,
+   "sha256": "71ba910ba05828ee3b9927205f724f01ff38af32c2115f593e2a40effdeb63ef"
+  },
+  {
+   "path": "t/integration/test_worker.py",
+   "kind": "test",
+   "lines": 267,
+   "chars": 9203,
+   "estTokens": 2721,
+   "sha256": "e28a13e1b9527c1d38ad251fd04a052d6f6f7a24cbe5760303394a057d6ba97f"
+  },
+  {
+   "path": "t/smoke/conftest.py",
+   "kind": "test",
+   "lines": 196,
+   "chars": 6736,
+   "estTokens": 1996,
+   "sha256": "5241fb5903f2caea14737119c3b2f68690251211e581042d2914071b1d4ce516"
+  },
+  {
+   "path": "t/smoke/tests/failover/test_broker_failover.py",
+   "kind": "test",
+   "lines": 61,
+   "chars": 2451,
+   "estTokens": 735,
+   "sha256": "433e01443d23bc4e05a8e16693bd4ed7daa5abaf8466e91e2d793cec8536019f"
+  },
+  {
+   "path": "t/smoke/tests/failover/test_worker_failover.py",
+   "kind": "test",
+   "lines": 56,
+   "chars": 1774,
+   "estTokens": 536,
+   "sha256": "8de21629e22da1c8222eed54537aec980a61ab8b64e4e446f122e80b8b0185e7"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/conftest.py",
+   "kind": "test",
+   "lines": 120,
+   "chars": 3441,
+   "estTokens": 1027,
+   "sha256": "00007e589341857c3b7e45f266308b79a643f6867b3c981a86ec36edd95db3f3"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_backend_outage.py",
+   "kind": "test",
+   "lines": 35,
+   "chars": 1104,
+   "estTokens": 339,
+   "sha256": "75e3a342ae543f77fa72951c8d65608f9fd11c1fbc356dfc0065cd0218cc652d"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_chord_unlock_routing.py",
+   "kind": "test",
+   "lines": 66,
+   "chars": 2197,
+   "estTokens": 661,
+   "sha256": "6f6e81324ae24cedc4e620f471c5f9df77aa9d7c4ae61f4c03d864593eb79462"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_cycle_detection.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 1112,
+   "estTokens": 342,
+   "sha256": "fa7f6d679aafc33fc0c9a65ba647fb057803e3cf3d3c601d0a21114390fc5647"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_default_queue_type.py",
+   "kind": "test",
+   "lines": 54,
+   "chars": 1927,
+   "estTokens": 581,
+   "sha256": "150102c6869d99ce6d9b45ee031ad152e97c0f4f5071961e4b4833a3e88cd01e"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_native_delayed_delivery.py",
+   "kind": "test",
+   "lines": 284,
+   "chars": 10128,
+   "estTokens": 2993,
+   "sha256": "08e7b39b3b22938da9ff5ba76f640917518894803eac08e6615c917be21edf33"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_native_delayed_delivery_binding.py",
+   "kind": "test",
+   "lines": 78,
+   "chars": 2798,
+   "estTokens": 837,
+   "sha256": "9100f53d264381b7e4146f79b6d563237276a84c5a01849c236d6f58bd1e11bb"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_qos.py",
+   "kind": "test",
+   "lines": 204,
+   "chars": 9641,
+   "estTokens": 2850,
+   "sha256": "8391fc0621905757571baf71f86e4e1254afff2d02c6339cc1f9ae5d8005affe"
+  },
+  {
+   "path": "t/smoke/tests/quorum_queues/test_quorum_queues.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 1669,
+   "estTokens": 505,
+   "sha256": "5a7ef5945a9f3b8230745950cd66d0601d439390cea6284ec47bc15032ab169e"
+  },
+  {
+   "path": "t/smoke/tests/stamping/conftest.py",
+   "kind": "test",
+   "lines": 48,
+   "chars": 1399,
+   "estTokens": 426,
+   "sha256": "1cb057d8db31de0a45cc6a9d9733f6c6779bd1cc3f5ec67412f5ac5b7596c785"
+  },
+  {
+   "path": "t/smoke/tests/stamping/signals.py",
+   "kind": "test",
+   "lines": 13,
+   "chars": 411,
+   "estTokens": 135,
+   "sha256": "6d38f8ab14077a8e45d5a92028b1f57e1204b6983f764bb86404d035eb4e02a7"
+  },
+  {
+   "path": "t/smoke/tests/stamping/tasks.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 708,
+   "estTokens": 223,
+   "sha256": "251992b90100d95e4023f151a65eb56cd56db9642352499ea0ac2b07ff84bfed"
+  },
+  {
+   "path": "t/smoke/tests/stamping/test_hybrid_cluster.py",
+   "kind": "test",
+   "lines": 161,
+   "chars": 5915,
+   "estTokens": 1754,
+   "sha256": "60abb0e8ea2dc119840c6d5964ced12dc26d48db0c6834d79852f2097112919c"
+  },
+  {
+   "path": "t/smoke/tests/stamping/test_revoke.py",
+   "kind": "test",
+   "lines": 76,
+   "chars": 2209,
+   "estTokens": 664,
+   "sha256": "e8db8096899e03291c3661de2c47bb2c2ff22176a7154a590cea952f1f45cae7"
+  },
+  {
+   "path": "t/smoke/tests/stamping/test_visitor.py",
+   "kind": "test",
+   "lines": 41,
+   "chars": 1457,
+   "estTokens": 443,
+   "sha256": "d314b555007b020c52223aa0ce79a276467b0aa512424ce40f1e60459acbee5d"
+  },
+  {
+   "path": "t/smoke/tests/stamping/workers/legacy.py",
+   "kind": "test",
+   "lines": 58,
+   "chars": 1491,
+   "estTokens": 453,
+   "sha256": "bacc3527192709a92bf3539d58ab82e74889a002ab0c4052a0ac1b0ac22b9ad2"
+  },
+  {
+   "path": "t/smoke/tests/test_autoscale.py",
+   "kind": "test",
+   "lines": 43,
+   "chars": 1636,
+   "estTokens": 496,
+   "sha256": "83cb4ed33c0e114c35832d1f7b38a3797e6bdceeeced6cfd0f031deefe0577ae"
+  },
+  {
+   "path": "t/smoke/tests/test_backend_outage.py",
+   "kind": "test",
+   "lines": 97,
+   "chars": 3510,
+   "estTokens": 1047,
+   "sha256": "00698b0a27ae6287e007c4314665034f829d9e07de3b3f1f97aa11334a9ad004"
+  },
+  {
+   "path": "t/smoke/tests/test_beat_remote_control.py",
+   "kind": "test",
+   "lines": 80,
+   "chars": 2832,
+   "estTokens": 847,
+   "sha256": "d0a31f88544e24690355b63fd0e7dde09b936dcec8d25d3962ea2ac8e4c46f04"
+  },
+  {
+   "path": "t/smoke/tests/test_beat_shutdown.py",
+   "kind": "test",
+   "lines": 121,
+   "chars": 5774,
+   "estTokens": 1713,
+   "sha256": "1e09b266c568ceba0212c59167ed2557cfeb07079b4b611cd82ef1aa4ee2a696"
+  },
+  {
+   "path": "t/smoke/tests/test_callback_publish_retry.py",
+   "kind": "test",
+   "lines": 208,
+   "chars": 8715,
+   "estTokens": 2578,
+   "sha256": "06f94ef2a814d236d1fffb024ef998da55597ac31ea2c29b9b9ae4a3321d4f43"
+  },
+  {
+   "path": "t/smoke/tests/test_canvas.py",
+   "kind": "test",
+   "lines": 279,
+   "chars": 10857,
+   "estTokens": 3208,
+   "sha256": "5c7cbe96fc30aaac55ccd8c16b6130f0bcee65b77014b5e079f1d2ff5c101563"
+  },
+  {
+   "path": "t/smoke/tests/test_chord_headers_exchange.py",
+   "kind": "test",
+   "lines": 114,
+   "chars": 3377,
+   "estTokens": 1008,
+   "sha256": "c8435e11a7c59e4a2b5e7ad24a666b84532e38d2eca5adc581443b2a597c894c"
+  },
+  {
+   "path": "t/smoke/tests/test_chord_unlock_retry.py",
+   "kind": "test",
+   "lines": 212,
+   "chars": 7986,
+   "estTokens": 2363,
+   "sha256": "7b3f38d1b0ac53e1499161c6ed44bbdf369cd3a3bf49e6bfa4ed933b8521ec01"
+  },
+  {
+   "path": "t/smoke/tests/test_concurrency_auto.py",
+   "kind": "test",
+   "lines": 262,
+   "chars": 9953,
+   "estTokens": 2942,
+   "sha256": "fe71376dec4981be03aa0f4e09dc6ca15e267e40ab8b1bb80a65ab88b8f63661"
+  },
+  {
+   "path": "t/smoke/tests/test_consumer.py",
+   "kind": "test",
+   "lines": 165,
+   "chars": 7359,
+   "estTokens": 2179,
+   "sha256": "d31c075412cbbd8f6202f631934ec3b5290f079586a72d56ab37ead09cdc53fa"
+  },
+  {
+   "path": "t/smoke/tests/test_control.py",
+   "kind": "test",
+   "lines": 175,
+   "chars": 6748,
+   "estTokens": 1999,
+   "sha256": "d5001117a3ee382d3ae2c1b0f5dd67f32d72cd381e72bba85a4441ed94533e02"
+  },
+  {
+   "path": "t/smoke/tests/test_dedup_chain_dispatch.py",
+   "kind": "test",
+   "lines": 60,
+   "chars": 2338,
+   "estTokens": 702,
+   "sha256": "b4acac22a0c5ac315698f56326f9a001ece2420be7fdd61ecdd7f606e49fc4bb"
+  },
+  {
+   "path": "t/smoke/tests/test_disabled_backend.py",
+   "kind": "test",
+   "lines": 86,
+   "chars": 2864,
+   "estTokens": 857,
+   "sha256": "711ff2c7f473989fbcc4ffc8bc6b03379b29dfe1cab261ef6ab09f9576a4e495"
+  },
+  {
+   "path": "t/smoke/tests/test_gossip.py",
+   "kind": "test",
+   "lines": 79,
+   "chars": 2900,
+   "estTokens": 867,
+   "sha256": "d42fe87a8dcd9e849d574e3b55d1aee41bcdbd167cd8204a16d4bb93593b3431"
+  },
+  {
+   "path": "t/smoke/tests/test_memcached_backend.py",
+   "kind": "test",
+   "lines": 76,
+   "chars": 3142,
+   "estTokens": 939,
+   "sha256": "e295da5bc9c0389cacc82150396a856736f53af49664149da352824da353930e"
+  },
+  {
+   "path": "t/smoke/tests/test_pool_fds_after_broker_restart.py",
+   "kind": "test",
+   "lines": 46,
+   "chars": 1590,
+   "estTokens": 482,
+   "sha256": "b154d2fe0ba4fd3aa3f320f9b758fddf9bfa4d8b274f44eab9cf7c9835bc6ebb"
+  },
+  {
+   "path": "t/smoke/tests/test_query_task.py",
+   "kind": "test",
+   "lines": 67,
+   "chars": 2622,
+   "estTokens": 786,
+   "sha256": "a6f323561380a74d120c41d3cfc872e21ea9a38f25c69254c1271145f87dd1fd"
+  },
+  {
+   "path": "t/smoke/tests/test_rate_limit.py",
+   "kind": "test",
+   "lines": 60,
+   "chars": 2108,
+   "estTokens": 634,
+   "sha256": "e20a05892717c2c055d6b40a759a40f1a2b92f0f0a984bfd572b2436bcc848ee"
+  },
+  {
+   "path": "t/smoke/tests/test_redis_backend_gevent.py",
+   "kind": "test",
+   "lines": 97,
+   "chars": 3051,
+   "estTokens": 912,
+   "sha256": "264bf467099e2b651356bba346d746da33206fb2fc1d05f8cda740ba25797c82"
+  },
+  {
+   "path": "t/smoke/tests/test_redis_backend_reentrant.py",
+   "kind": "test",
+   "lines": 180,
+   "chars": 5538,
+   "estTokens": 1643,
+   "sha256": "7ced5965cdc21bc513cd394edf50bf0414aef8df49ff83d0210da736048c4a86"
+  },
+  {
+   "path": "t/smoke/tests/test_result_consumer_drain.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 1282,
+   "estTokens": 392,
+   "sha256": "b94a85622a544deaa4dc013a52c53d514a2bc87b81c1c89ed7de90ae519f45f6"
+  },
+  {
+   "path": "t/smoke/tests/test_revoke.py",
+   "kind": "test",
+   "lines": 89,
+   "chars": 3316,
+   "estTokens": 990,
+   "sha256": "b9363ea7e14a3d5e7436de30419905403fd143601627f12ed5639764dafe5481"
+  },
+  {
+   "path": "t/smoke/tests/test_revoke_queued.py",
+   "kind": "test",
+   "lines": 69,
+   "chars": 2968,
+   "estTokens": 887,
+   "sha256": "c62b0cb35b46be5bb21b7c7c9055b3f736ae9b3594cbc4237fdc9316e330bf06"
+  },
+  {
+   "path": "t/smoke/tests/test_revoked_sync.py",
+   "kind": "test",
+   "lines": 117,
+   "chars": 4756,
+   "estTokens": 1413,
+   "sha256": "6292f8cdb5c8469102785827c52590084fb1241884ba7dba752cf78dacc7a315"
+  },
+  {
+   "path": "t/smoke/tests/test_rpc_backend.py",
+   "kind": "test",
+   "lines": 136,
+   "chars": 4761,
+   "estTokens": 1415,
+   "sha256": "e55eb8d90b7f71fc410be27ec072b273707e6746af8d5493e0b938299aa1ee61"
+  },
+  {
+   "path": "t/smoke/tests/test_signals.py",
+   "kind": "test",
+   "lines": 87,
+   "chars": 2987,
+   "estTokens": 893,
+   "sha256": "646d52b2fb80a7e455877bed8394ca18629e1790a48587d6068922dd08914fa2"
+  },
+  {
+   "path": "t/smoke/tests/test_task_queue_default_exchange.py",
+   "kind": "test",
+   "lines": 43,
+   "chars": 1473,
+   "estTokens": 448,
+   "sha256": "a23e154b24611c1c6a40af429196b7109a6f262b962cac50425fbb4ae67a509f"
+  },
+  {
+   "path": "t/smoke/tests/test_task_queue_max_priority.py",
+   "kind": "test",
+   "lines": 53,
+   "chars": 1782,
+   "estTokens": 539,
+   "sha256": "3b390e0578f2a685963aa979ae4c4b449714b4ec80e6db4306dbe98cc7a39c05"
+  },
+  {
+   "path": "t/smoke/tests/test_task_queue_routing_key.py",
+   "kind": "test",
+   "lines": 49,
+   "chars": 1687,
+   "estTokens": 511,
+   "sha256": "7d8e0dc04d9d610fc0582f7403ef30243a8324c919b042ac767714f72a77a9ef"
+  },
+  {
+   "path": "t/smoke/tests/test_tasks.py",
+   "kind": "test",
+   "lines": 286,
+   "chars": 11763,
+   "estTokens": 3474,
+   "sha256": "8dbccd87e484f02b1042d9ee1b9b7f57062b2e25a61d941d24f3f76c6d889735"
+  },
+  {
+   "path": "t/smoke/tests/test_thread_safe.py",
+   "kind": "test",
+   "lines": 136,
+   "chars": 4390,
+   "estTokens": 1306,
+   "sha256": "d245a4636463f333d81810c36a7c46805ee2e22577d994ccc88b9cc1281b6688"
+  },
+  {
+   "path": "t/smoke/tests/test_worker.py",
+   "kind": "test",
+   "lines": 737,
+   "chars": 33757,
+   "estTokens": 9943,
+   "sha256": "64255dacaf396e4323ef4f583c8f5809470893ecc7128b48808030ec45f46edf"
+  },
+  {
+   "path": "t/smoke/tests/test_worker_heartbeats.py",
+   "kind": "test",
+   "lines": 80,
+   "chars": 2662,
+   "estTokens": 797,
+   "sha256": "13dd37ddbb65db4b51bac795f59bdda7120072a8ceca8585a11731a7dbb3ca0b"
+  },
+  {
+   "path": "t/smoke/tests/test_worker_shutdown_acks.py",
+   "kind": "test",
+   "lines": 141,
+   "chars": 5782,
+   "estTokens": 1715,
+   "sha256": "565fd026e04ad60a2c6499d64a14996cbbe18979e00c9546b88558a8c8c4b46f"
+  },
+  {
+   "path": "t/unit/app/test_amqp.py",
+   "kind": "test",
+   "lines": 965,
+   "chars": 37268,
+   "estTokens": 10976,
+   "sha256": "9c43d32a7d5ac3a25949e645b4bf160dfba0e14a234fac5e6ca5ed0923198c9a"
+  },
+  {
+   "path": "t/unit/app/test_amqp_callback_publish.py",
+   "kind": "test",
+   "lines": 266,
+   "chars": 9961,
+   "estTokens": 2944,
+   "sha256": "267d9c9d027ad3ddff6d88f7c334f775947f3bbda7823836b33ffef564e9f265"
+  },
+  {
+   "path": "t/unit/app/test_annotations.py",
+   "kind": "test",
+   "lines": 53,
+   "chars": 1338,
+   "estTokens": 408,
+   "sha256": "5ff5785f5323671df9082f1c8c1c07122a14382a8ddd69ba50e4be5c5e2703dd"
+  },
+  {
+   "path": "t/unit/app/test_app.py",
+   "kind": "test",
+   "lines": 3209,
+   "chars": 120271,
+   "estTokens": 35388,
+   "sha256": "7de2d8b3bd7984cdaefccdf17698539f5dae99bb7932242ca3962ad29642ae82"
+  },
+  {
+   "path": "t/unit/app/test_backends.py",
+   "kind": "test",
+   "lines": 137,
+   "chars": 4510,
+   "estTokens": 1341,
+   "sha256": "7a6e56ef79be0e37b75f5977bca6afa64162d5855e5fa0e58f9ad98b3f246d80"
+  },
+  {
+   "path": "t/unit/app/test_beat.py",
+   "kind": "test",
+   "lines": 2164,
+   "chars": 86432,
+   "estTokens": 25436,
+   "sha256": "56f5593c160151636affe28ff8427994e6ad36c505869201824f38d63b2cb306"
+  },
+  {
+   "path": "t/unit/app/test_builtins.py",
+   "kind": "test",
+   "lines": 185,
+   "chars": 5528,
+   "estTokens": 1640,
+   "sha256": "22ef9a0063f203798482262abbdeff15def815858184a0379f90c32a9b056c34"
+  },
+  {
+   "path": "t/unit/app/test_celery.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 356,
+   "estTokens": 119,
+   "sha256": "95f6cd25a10de8e0a184a1ca54cd093ec63652a7afa4c74eb9ef94c7ecb4280d"
+  },
+  {
+   "path": "t/unit/app/test_control.py",
+   "kind": "test",
+   "lines": 583,
+   "chars": 19670,
+   "estTokens": 5800,
+   "sha256": "253e8fea66bc230707f7fbdca04854adafd53e26491a50583ef474712b7d0c49"
+  },
+  {
+   "path": "t/unit/app/test_defaults.py",
+   "kind": "test",
+   "lines": 52,
+   "chars": 1835,
+   "estTokens": 554,
+   "sha256": "592fbc29d2ea10171fd3805e56f186e9a1f9b929a2b0f314e4c9e467c9690d7c"
+  },
+  {
+   "path": "t/unit/app/test_exceptions.py",
+   "kind": "test",
+   "lines": 34,
+   "chars": 829,
+   "estTokens": 258,
+   "sha256": "7632b0eb46c978286bf72c869676f5903ce19bc774457c0b1b8c29b337dd6f83"
+  },
+  {
+   "path": "t/unit/app/test_loaders.py",
+   "kind": "test",
+   "lines": 317,
+   "chars": 12026,
+   "estTokens": 3552,
+   "sha256": "b5214ad97ea900a5d22cc1f9bafb237cf9450cc5e7e141c715c03dbf4f78f6db"
+  },
+  {
+   "path": "t/unit/app/test_log.py",
+   "kind": "test",
+   "lines": 446,
+   "chars": 15257,
+   "estTokens": 4502,
+   "sha256": "01a97a164c9525204e1aae2ba28cc25480b5feede1ff64652b8a927c854acaf2"
+  },
+  {
+   "path": "t/unit/app/test_preload_cli.py",
+   "kind": "test",
+   "lines": 458,
+   "chars": 13844,
+   "estTokens": 4086,
+   "sha256": "dab7568399405c6da1936ec0320f2b3491cf76599c10379e9b853c5a9c3d3027"
+  },
+  {
+   "path": "t/unit/app/test_registry.py",
+   "kind": "test",
+   "lines": 78,
+   "chars": 2349,
+   "estTokens": 705,
+   "sha256": "578e906d37d6dbc63923f10a2bb272a3ec5a666e4ec007dec3c7b0967318ec96"
+  },
+  {
+   "path": "t/unit/app/test_routes.py",
+   "kind": "test",
+   "lines": 301,
+   "chars": 11258,
+   "estTokens": 3326,
+   "sha256": "9fb9dc3d690d751a32ccff7edf8a66376647f94df9fad119915e0abfdb5313af"
+  },
+  {
+   "path": "t/unit/app/test_schedules.py",
+   "kind": "test",
+   "lines": 1617,
+   "chars": 66213,
+   "estTokens": 19489,
+   "sha256": "e087a307759d5fa648ff963f484951fbb0f069d1a0b1413c3d988f7915cddf4d"
+  },
+  {
+   "path": "t/unit/app/test_trace.py",
+   "kind": "test",
+   "lines": 135,
+   "chars": 5083,
+   "estTokens": 1509,
+   "sha256": "0569755ca2a816aa8e1c703358c345635bbc6cff58153336660a835d31f37164"
+  },
+  {
+   "path": "t/unit/app/test_utils.py",
+   "kind": "test",
+   "lines": 556,
+   "chars": 22677,
+   "estTokens": 6684,
+   "sha256": "baa29f5e04e6b077bbf5e8c6e4ebd19a4753c3bebb2686848aa6cc9695d2da01"
+  },
+  {
+   "path": "t/unit/apps/test_beat.py",
+   "kind": "test",
+   "lines": 60,
+   "chars": 2269,
+   "estTokens": 682,
+   "sha256": "0bed617ea9cca24d9d1bc1b88f1bd5652d4e56806b0d29403df2eafb6cfe8614"
+  },
+  {
+   "path": "t/unit/apps/test_multi.py",
+   "kind": "test",
+   "lines": 602,
+   "chars": 22957,
+   "estTokens": 6767,
+   "sha256": "e4b36a7cf0d7bdbe2ce611317dfdc1b12088706ed6348ddfee782af1557fcf82"
+  },
+  {
+   "path": "t/unit/apps/test_worker.py",
+   "kind": "test",
+   "lines": 339,
+   "chars": 13861,
+   "estTokens": 4091,
+   "sha256": "70dd4da1676a79a0ef3236093682d4abb06c113c802102c90c93b6d809de1773"
+  },
+  {
+   "path": "t/unit/backends/test_arangodb.py",
+   "kind": "test",
+   "lines": 243,
+   "chars": 8890,
+   "estTokens": 2629,
+   "sha256": "a2dbb7c6e813b489b39c584e826e6cecbbc8e521de7e1324a12b9a7246848d32"
+  },
+  {
+   "path": "t/unit/backends/test_asynchronous.py",
+   "kind": "test",
+   "lines": 862,
+   "chars": 29719,
+   "estTokens": 8755,
+   "sha256": "cdc34393f7893d0d009a96bc32dc117b130ef78d359da9d52e44bfec89b3b905"
+  },
+  {
+   "path": "t/unit/backends/test_azureblockblob.py",
+   "kind": "test",
+   "lines": 388,
+   "chars": 14952,
+   "estTokens": 4412,
+   "sha256": "1d38faa58f47e7ef9c6180bad68beea219c0c094e4546c7ff2210ecc80de3636"
+  },
+  {
+   "path": "t/unit/backends/test_base.py",
+   "kind": "test",
+   "lines": 3235,
+   "chars": 130815,
+   "estTokens": 38489,
+   "sha256": "b456792b43986dc94f9ba658464402846eb91e4d40226063500e0c708622f4b3"
+  },
+  {
+   "path": "t/unit/backends/test_cache.py",
+   "kind": "test",
+   "lines": 670,
+   "chars": 29397,
+   "estTokens": 8661,
+   "sha256": "faa2d3da96d0711120c5677ae920f553a05bb64b1326d327b7184156a7937e0e"
+  },
+  {
+   "path": "t/unit/backends/test_cassandra.py",
+   "kind": "test",
+   "lines": 741,
+   "chars": 28765,
+   "estTokens": 8475,
+   "sha256": "3d83f9ad93cde52af437be54ef61e5854407ac6552c7133515dfbc339818fd86"
+  },
+  {
+   "path": "t/unit/backends/test_chord_parts.py",
+   "kind": "test",
+   "lines": 601,
+   "chars": 23627,
+   "estTokens": 6964,
+   "sha256": "e7a7efa5b48910a8184d6df24cb12d03086689f08fecd6b2167bf30f1edb76fc"
+  },
+  {
+   "path": "t/unit/backends/test_consul.py",
+   "kind": "test",
+   "lines": 44,
+   "chars": 1448,
+   "estTokens": 440,
+   "sha256": "8ffec739aa3ec7e48b31e54b93c70e5b72d268a03755bcdfb70b42c4c6ee5db9"
+  },
+  {
+   "path": "t/unit/backends/test_cosmosdbsql.py",
+   "kind": "test",
+   "lines": 219,
+   "chars": 8080,
+   "estTokens": 2391,
+   "sha256": "2c6373ee9b5119e914ae3b0f61557ddf9acee37250712cc0719857342ecd107b"
+  },
+  {
+   "path": "t/unit/backends/test_couchbase.py",
+   "kind": "test",
+   "lines": 289,
+   "chars": 11655,
+   "estTokens": 3442,
+   "sha256": "155671e711336d3254ab0b0f799c480f70c51402f8a257e90671a4203ede1094"
+  },
+  {
+   "path": "t/unit/backends/test_couchdb.py",
+   "kind": "test",
+   "lines": 260,
+   "chars": 9438,
+   "estTokens": 2790,
+   "sha256": "95b700781786e6f2a4ae3417f33dd9bd943642c0010819ace3819dcfad6ad945"
+  },
+  {
+   "path": "t/unit/backends/test_database.py",
+   "kind": "test",
+   "lines": 1991,
+   "chars": 78518,
+   "estTokens": 23108,
+   "sha256": "7a96fd05964a5b8423d664610062d0b62d8335876a995ab86d2d1b584436e749"
+  },
+  {
+   "path": "t/unit/backends/test_dynamodb.py",
+   "kind": "test",
+   "lines": 788,
+   "chars": 28902,
+   "estTokens": 8515,
+   "sha256": "26748de13bc5d4b5db9ec500db9e726410f8a2a69bb0e991d0ef23691414daff"
+  },
+  {
+   "path": "t/unit/backends/test_elasticsearch.py",
+   "kind": "test",
+   "lines": 995,
+   "chars": 38294,
+   "estTokens": 11277,
+   "sha256": "0347d4189804e5007fe82a43f09e82a7b8fa359c03c58f24ea934b86f461543b"
+  },
+  {
+   "path": "t/unit/backends/test_filesystem.py",
+   "kind": "test",
+   "lines": 215,
+   "chars": 8190,
+   "estTokens": 2423,
+   "sha256": "ce6e248eb31966fd6d7d00f843edee5b2f46a7f7c346b6a0203c3c5c890a20d6"
+  },
+  {
+   "path": "t/unit/backends/test_gcs.py",
+   "kind": "test",
+   "lines": 663,
+   "chars": 25848,
+   "estTokens": 7617,
+   "sha256": "ad837de4485dd80c2092d4d04f0e27eb6f5efc2a30bd0ca6a2e0d14eb99f7204"
+  },
+  {
+   "path": "t/unit/backends/test_mongodb.py",
+   "kind": "test",
+   "lines": 1123,
+   "chars": 45528,
+   "estTokens": 13405,
+   "sha256": "536099b2c28475a38302db67a3dfc816d69e0fe107ed9adb19fbd7a645e1a84b"
+  },
+  {
+   "path": "t/unit/backends/test_redis.py",
+   "kind": "test",
+   "lines": 3862,
+   "chars": 159651,
+   "estTokens": 46971,
+   "sha256": "fa0928a9bfb05b8ce761a49373ab1d1c887314fb711b2fa36bf06bb523f821b2"
+  },
+  {
+   "path": "t/unit/backends/test_rpc.py",
+   "kind": "test",
+   "lines": 496,
+   "chars": 20109,
+   "estTokens": 5929,
+   "sha256": "bbadbd00eebb6d8b18a48570f696125213c70d02a25f9eeab267a48cf9ecb874"
+  },
+  {
+   "path": "t/unit/backends/test_s3.py",
+   "kind": "test",
+   "lines": 187,
+   "chars": 6731,
+   "estTokens": 1994,
+   "sha256": "20de246bef606e150db67c225d44504ab1e45522c8d2a03aadfc51985bf37444"
+  },
+  {
+   "path": "t/unit/bin/test_beat.py",
+   "kind": "test",
+   "lines": 35,
+   "chars": 1116,
+   "estTokens": 343,
+   "sha256": "52a114d99057a76521ba0ae70a55353ef6a6e7c486d71f6d5fbf66c4b454b570"
+  },
+  {
+   "path": "t/unit/bin/test_control.py",
+   "kind": "test",
+   "lines": 345,
+   "chars": 13090,
+   "estTokens": 3864,
+   "sha256": "00f32f5cd09033a3fe70b7162f864786f9351c9a50ed1f09ebcc2a3cfc9491a5"
+  },
+  {
+   "path": "t/unit/bin/test_daemonization.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 722,
+   "estTokens": 227,
+   "sha256": "487b2d006264559492607f320bca9d92644fbb808e038fcb6135dfcd89657528"
+  },
+  {
+   "path": "t/unit/bin/test_upgrade.py",
+   "kind": "test",
+   "lines": 75,
+   "chars": 2212,
+   "estTokens": 665,
+   "sha256": "58f35628b4c87f53b5fcb17c42ca329212f3e94e35626448a3772dcde4eabb2c"
+  },
+  {
+   "path": "t/unit/bin/test_worker.py",
+   "kind": "test",
+   "lines": 206,
+   "chars": 8120,
+   "estTokens": 2403,
+   "sha256": "e365057e461feed57ecdfdddd558e8680d6e2311598b1267d0bc294f6c6a7a1a"
+  },
+  {
+   "path": "t/unit/concurrency/test_asynpool.py",
+   "kind": "test",
+   "lines": 186,
+   "chars": 7413,
+   "estTokens": 2195,
+   "sha256": "93b4c4ab1cff7cabd91cd0855e881941f2f4f431d7c3a6d2c9632ac985afbd9c"
+  },
+  {
+   "path": "t/unit/concurrency/test_concurrency.py",
+   "kind": "test",
+   "lines": 227,
+   "chars": 6960,
+   "estTokens": 2062,
+   "sha256": "756ee880639ebb3516b9ce589a9bd211e9cf2f3c6c1e4b3db1a9cf6fc8272689"
+  },
+  {
+   "path": "t/unit/concurrency/test_eventlet.py",
+   "kind": "test",
+   "lines": 276,
+   "chars": 8254,
+   "estTokens": 2442,
+   "sha256": "55b806c9d574ca154c549c081a79b4483046c317177856ea9b1a93657e182d53"
+  },
+  {
+   "path": "t/unit/concurrency/test_gevent.py",
+   "kind": "test",
+   "lines": 444,
+   "chars": 13395,
+   "estTokens": 3954,
+   "sha256": "dd40c001ad72eee34978b43317eb27f61bb37c4bc1417010b7f9ec77abc30a67"
+  },
+  {
+   "path": "t/unit/concurrency/test_pool.py",
+   "kind": "test",
+   "lines": 73,
+   "chars": 1837,
+   "estTokens": 555,
+   "sha256": "707cdec1a52da70f98086cbf044de15b5c5a2192287346fe87cdfbe2540e7d0b"
+  },
+  {
+   "path": "t/unit/concurrency/test_prefork.py",
+   "kind": "test",
+   "lines": 1813,
+   "chars": 67292,
+   "estTokens": 19806,
+   "sha256": "7a98f0f9576ecd6facef6ba41df98ccbeba1c640dd3186094cee81a7c40fa846"
+  },
+  {
+   "path": "t/unit/concurrency/test_solo.py",
+   "kind": "test",
+   "lines": 50,
+   "chars": 1666,
+   "estTokens": 504,
+   "sha256": "1258ca2eac3fa15334f33391fb42ad413160f70b50cd3c68a75bf23dbbad61ac"
+  },
+  {
+   "path": "t/unit/concurrency/test_thread.py",
+   "kind": "test",
+   "lines": 87,
+   "chars": 2782,
+   "estTokens": 833,
+   "sha256": "205f53cf793373f2be4133fbc7d8a4c81ee82926e49d381d189ae126a2e6162e"
+  },
+  {
+   "path": "t/unit/conftest.py",
+   "kind": "test",
+   "lines": 809,
+   "chars": 23966,
+   "estTokens": 7063,
+   "sha256": "310d00679ef920dd6e0c82fe8f9dcf202a2c495979f2040b24297d2b41084d98"
+  },
+  {
+   "path": "t/unit/contrib/django/test_task.py",
+   "kind": "test",
+   "lines": 33,
+   "chars": 866,
+   "estTokens": 269,
+   "sha256": "7cf485412595fc43a6fcceaec5b272a827118fc27a837c894bf9cfb6fe27e979"
+  },
+  {
+   "path": "t/unit/contrib/test_abortable.py",
+   "kind": "test",
+   "lines": 45,
+   "chars": 1394,
+   "estTokens": 424,
+   "sha256": "ce30dcace32c7146526079c4cd2314de9417f2cfd6d4a414d4e1e5b3c4b70917"
+  },
+  {
+   "path": "t/unit/contrib/test_manager.py",
+   "kind": "test",
+   "lines": 64,
+   "chars": 2322,
+   "estTokens": 697,
+   "sha256": "aaf1bacec1756baceac0973657cf9b9be3d3c128ef0380e11074dbb7f6f86b53"
+  },
+  {
+   "path": "t/unit/contrib/test_migrate.py",
+   "kind": "test",
+   "lines": 305,
+   "chars": 10615,
+   "estTokens": 3137,
+   "sha256": "64d32107a0ee31dce2a5248d39f144003c9e46431e7f48fef18fffc73697b956"
+  },
+  {
+   "path": "t/unit/contrib/test_pytest.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 785,
+   "estTokens": 245,
+   "sha256": "707152a29c8bbca47cc9c24b117b5e02fe64feb7212d4af1f9d16e3f61b2de67"
+  },
+  {
+   "path": "t/unit/contrib/test_rdb.py",
+   "kind": "test",
+   "lines": 109,
+   "chars": 3146,
+   "estTokens": 940,
+   "sha256": "ac338a1af6dab201ea3c745a1ffde0989905a6b375c7aa65076d52477d790e94"
+  },
+  {
+   "path": "t/unit/contrib/test_sphinx.py",
+   "kind": "test",
+   "lines": 34,
+   "chars": 870,
+   "estTokens": 270,
+   "sha256": "5037af84581e09c6591610b7508fe8f69eedaa108dc9eab0d5186c532c779fcd"
+  },
+  {
+   "path": "t/unit/contrib/test_worker.py",
+   "kind": "test",
+   "lines": 138,
+   "chars": 5360,
+   "estTokens": 1591,
+   "sha256": "d526ee00e50fa4606324bd1e7b5559993b147b883ae7319971753cd1fb4ceab0"
+  },
+  {
+   "path": "t/unit/events/test_cursesmon.py",
+   "kind": "test",
+   "lines": 63,
+   "chars": 2304,
+   "estTokens": 692,
+   "sha256": "1f70f7d6eecdcef11b1fcd57d5758a1dc646bf2175debe7d4f0999c898e21618"
+  },
+  {
+   "path": "t/unit/events/test_dumper.py",
+   "kind": "test",
+   "lines": 71,
+   "chars": 2042,
+   "estTokens": 615,
+   "sha256": "f4865bc88604977bcc13f18fd9fd28a9c1495a828c6b9e7199aa12f8bca71132"
+  },
+  {
+   "path": "t/unit/events/test_events.py",
+   "kind": "test",
+   "lines": 748,
+   "chars": 26684,
+   "estTokens": 7863,
+   "sha256": "87267d4b7a15b492f07351c067920110f56b9503d82ef63178f294f95acfff23"
+  },
+  {
+   "path": "t/unit/events/test_snapshot.py",
+   "kind": "test",
+   "lines": 122,
+   "chars": 3359,
+   "estTokens": 1002,
+   "sha256": "8a3f24e715c68ac94977e52c4f115637be2c8d7ce92680e57e423695eecb7c76"
+  },
+  {
+   "path": "t/unit/events/test_state.py",
+   "kind": "test",
+   "lines": 878,
+   "chars": 30344,
+   "estTokens": 8939,
+   "sha256": "fcfcd4fee7c0c4b47a70da44141738f699e14652e62434ffbba0bd14ca95179e"
+  },
+  {
+   "path": "t/unit/fixups/test_django.py",
+   "kind": "test",
+   "lines": 672,
+   "chars": 27059,
+   "estTokens": 7973,
+   "sha256": "32caa7c1bb50e42cbc7b244161f955eac6aaa8f721f5105c400a2edb235d7302"
+  },
+  {
+   "path": "t/unit/security/test_certificate.py",
+   "kind": "test",
+   "lines": 142,
+   "chars": 4691,
+   "estTokens": 1394,
+   "sha256": "5d10ee0b1b862e2cad4fb3ec6ec46d006062804efa8aafbb825413868a85b7a1"
+  },
+  {
+   "path": "t/unit/security/test_key.py",
+   "kind": "test",
+   "lines": 46,
+   "chars": 1570,
+   "estTokens": 476,
+   "sha256": "d3e3d4a2d251fde407c4081d94f6eee531638c61c74c4f1616bcc4d7a5118e8a"
+  },
+  {
+   "path": "t/unit/security/test_security.py",
+   "kind": "test",
+   "lines": 194,
+   "chars": 6862,
+   "estTokens": 2033,
+   "sha256": "d31559a0f1a45128314fde97c63dcb3602b096c49a5698796806d7496b169d12"
+  },
+  {
+   "path": "t/unit/security/test_serialization.py",
+   "kind": "test",
+   "lines": 82,
+   "chars": 2772,
+   "estTokens": 830,
+   "sha256": "2c3bb6f706a7e2a2289462dc0421d2a6409463dfdcbebd0a862746ac18dfc1e1"
+  },
+  {
+   "path": "t/unit/tasks/test_canvas.py",
+   "kind": "test",
+   "lines": 4196,
+   "chars": 173429,
+   "estTokens": 51023,
+   "sha256": "0424ef236877b2c332b83d5038d572d377ce37d0ece13d7557f94d89343bb7a4"
+  },
+  {
+   "path": "t/unit/tasks/test_chord.py",
+   "kind": "test",
+   "lines": 915,
+   "chars": 32088,
+   "estTokens": 9452,
+   "sha256": "92d395f94f507c2e27feb8b4fcb6b6fdc8bacb75db7c88ae325f0acf1d596da4"
+  },
+  {
+   "path": "t/unit/tasks/test_context.py",
+   "kind": "test",
+   "lines": 196,
+   "chars": 7234,
+   "estTokens": 2142,
+   "sha256": "292ab24244dc769362e308b674ad1c2e970d440c12cbcedf98178ce1c59e6dfc"
+  },
+  {
+   "path": "t/unit/tasks/test_result.py",
+   "kind": "test",
+   "lines": 1345,
+   "chars": 48224,
+   "estTokens": 14198,
+   "sha256": "3c3c14f0243a1afc21a9cf38c04b1c3a179b65933de5f65df24c1645fdb9f9b9"
+  },
+  {
+   "path": "t/unit/tasks/test_stamping.py",
+   "kind": "test",
+   "lines": 1383,
+   "chars": 58004,
+   "estTokens": 17074,
+   "sha256": "85dd648da8c9d0973c4cc117fda91cb4dec25913c735e96a7f82db796c52bac2"
+  },
+  {
+   "path": "t/unit/tasks/test_states.py",
+   "kind": "test",
+   "lines": 40,
+   "chars": 1085,
+   "estTokens": 334,
+   "sha256": "1709d6ac3b6ddbf564c8d91d6d4530cdbfd192ac0562967925032178cc3f0f9d"
+  },
+  {
+   "path": "t/unit/tasks/test_tasks.py",
+   "kind": "test",
+   "lines": 2220,
+   "chars": 83833,
+   "estTokens": 24671,
+   "sha256": "29bf9b938079e0f5337ee3a5ba8d379005f95532c4956051d76f2536bd419fae"
+  },
+  {
+   "path": "t/unit/tasks/test_trace.py",
+   "kind": "test",
+   "lines": 1619,
+   "chars": 59889,
+   "estTokens": 17629,
+   "sha256": "10fcdc7fe063c8ca0771cfce623eea34d29623cc57f3be8b086025ed82e9aca6"
+  },
+  {
+   "path": "t/unit/tasks/test_trace_started_store.py",
+   "kind": "test",
+   "lines": 385,
+   "chars": 14218,
+   "estTokens": 4196,
+   "sha256": "371a9a83e67e0ce305a22e6184faa4a8c176bdbc42cd30ebf3ce263f1ba1fe00"
+  },
+  {
+   "path": "t/unit/test_canvas.py",
+   "kind": "test",
+   "lines": 148,
+   "chars": 5683,
+   "estTokens": 1686,
+   "sha256": "06e498890d80db26481e4c5d270a2511a7a8a7eaa3c1587e37ae14b1d87f1924"
+  },
+  {
+   "path": "t/unit/test_generics.py",
+   "kind": "test",
+   "lines": 73,
+   "chars": 3371,
+   "estTokens": 1006,
+   "sha256": "679b5935180fe610c101eb4a8c4ef05267b6dc4c255fdc551f2d9dd282670c09"
+  },
+  {
+   "path": "t/unit/test_loops.py",
+   "kind": "test",
+   "lines": 58,
+   "chars": 1581,
+   "estTokens": 479,
+   "sha256": "c531f59ef1e1f6681dbd09d9ac87dc9dfd96225daee29b889304b06efdc153db"
+  },
+  {
+   "path": "t/unit/utils/test_annotations.py",
+   "kind": "test",
+   "lines": 97,
+   "chars": 4101,
+   "estTokens": 1221,
+   "sha256": "011eca1956ba592319e75d75b7164ed4c5115b563541d20f0070bcfd2cf989c4"
+  },
+  {
+   "path": "t/unit/utils/test_collections.py",
+   "kind": "test",
+   "lines": 798,
+   "chars": 24944,
+   "estTokens": 7351,
+   "sha256": "aace11d744a5af73c6a0ab15c0c1f060e070bae8dd087d36b2ac6ef56571b39b"
+  },
+  {
+   "path": "t/unit/utils/test_debug.py",
+   "kind": "test",
+   "lines": 87,
+   "chars": 2353,
+   "estTokens": 707,
+   "sha256": "b6532a7b7f139cf22b4260766085b95a8a5f5ac887f269e4d5541fa4b49fc286"
+  },
+  {
+   "path": "t/unit/utils/test_deprecated.py",
+   "kind": "test",
+   "lines": 69,
+   "chars": 1739,
+   "estTokens": 526,
+   "sha256": "c3b5307e22a76134f87a8d29810e12387fc096b9ff6f08423d5436cfa5eb69b0"
+  },
+  {
+   "path": "t/unit/utils/test_dispatcher.py",
+   "kind": "test",
+   "lines": 280,
+   "chars": 8758,
+   "estTokens": 2590,
+   "sha256": "1319a4a867c61d92c63f73db02805b6399dbd3924565ae57c0bf45e444d3d23b"
+  },
+  {
+   "path": "t/unit/utils/test_functional.py",
+   "kind": "test",
+   "lines": 713,
+   "chars": 21933,
+   "estTokens": 6465,
+   "sha256": "03cd990367acb38bf78806286b626f7994ec6bf6d685ec4950520fa87991bf42"
+  },
+  {
+   "path": "t/unit/utils/test_graph.py",
+   "kind": "test",
+   "lines": 71,
+   "chars": 1935,
+   "estTokens": 584,
+   "sha256": "c07dfb883be67d8e465c1d8e12d3eb73051538f5bc9542429a88109ac1e7295d"
+  },
+  {
+   "path": "t/unit/utils/test_imports.py",
+   "kind": "test",
+   "lines": 166,
+   "chars": 6019,
+   "estTokens": 1785,
+   "sha256": "9cd9c7b1723097b4e2ddceb27ff4c8756b21833a0055e6fd51ed88f93d25be39"
+  },
+  {
+   "path": "t/unit/utils/test_iso8601.py",
+   "kind": "test",
+   "lines": 77,
+   "chars": 2883,
+   "estTokens": 862,
+   "sha256": "8b5207f2a19417bb388c93e11cc7d572fc7251d7d307b63afae3e1fd4447cfc3"
+  },
+  {
+   "path": "t/unit/utils/test_local.py",
+   "kind": "test",
+   "lines": 356,
+   "chars": 8515,
+   "estTokens": 2519,
+   "sha256": "1ad73b0ca0a6af34c53192d29e8485e07f0ea9ae51552880c78be84e82855c99"
+  },
+  {
+   "path": "t/unit/utils/test_nodenames.py",
+   "kind": "test",
+   "lines": 43,
+   "chars": 1360,
+   "estTokens": 414,
+   "sha256": "00a211faaefb1ee9b4dc92d9ec8e0c8a70fc2c19af75335e746e254616899bee"
+  },
+  {
+   "path": "t/unit/utils/test_objects.py",
+   "kind": "test",
+   "lines": 109,
+   "chars": 3015,
+   "estTokens": 901,
+   "sha256": "7bbcdc863c92eb36bd266836f81032a228634ad9e728095ceb5320b4ab918d08"
+  },
+  {
+   "path": "t/unit/utils/test_pickle.py",
+   "kind": "test",
+   "lines": 48,
+   "chars": 1386,
+   "estTokens": 422,
+   "sha256": "5b23ce47f16ee5dd9569de82eb51ab2488b50e8efbe9fa38296bf87efc3c514d"
+  },
+  {
+   "path": "t/unit/utils/test_platforms.py",
+   "kind": "test",
+   "lines": 1216,
+   "chars": 39391,
+   "estTokens": 11600,
+   "sha256": "146b878a7603d540e0fe4361e5bc18f568cb3f77559528a8304e26d227539c6e"
+  },
+  {
+   "path": "t/unit/utils/test_saferepr.py",
+   "kind": "test",
+   "lines": 266,
+   "chars": 7891,
+   "estTokens": 2335,
+   "sha256": "bd7434b6221a65cc43b2e8dfed3d7bf181ba62a58770f6ffe4f3a8fb8aaa9fc8"
+  },
+  {
+   "path": "t/unit/utils/test_serialization.py",
+   "kind": "test",
+   "lines": 117,
+   "chars": 3256,
+   "estTokens": 972,
+   "sha256": "b408b9b8be592db871c102610ce442f0514b6edb0999889cd83506c09333f4aa"
+  },
+  {
+   "path": "t/unit/utils/test_sysinfo.py",
+   "kind": "test",
+   "lines": 298,
+   "chars": 10966,
+   "estTokens": 3240,
+   "sha256": "7b949086d3c665cf74641617ed46ae0709d7ef6d2bf9a279bf32b0bc5d2f180c"
+  },
+  {
+   "path": "t/unit/utils/test_term.py",
+   "kind": "test",
+   "lines": 88,
+   "chars": 2842,
+   "estTokens": 850,
+   "sha256": "b0a5d0ce7e415bb23a2dc41bd9f55d4e7c338e7a33980f9b76fa240856f2174d"
+  },
+  {
+   "path": "t/unit/utils/test_text.py",
+   "kind": "test",
+   "lines": 124,
+   "chars": 3400,
+   "estTokens": 1014,
+   "sha256": "b38784a2cd4e888ce67b017ccd8164eb748eed2bdc473109648d7280c1061136"
+  },
+  {
+   "path": "t/unit/utils/test_threads.py",
+   "kind": "test",
+   "lines": 246,
+   "chars": 7780,
+   "estTokens": 2303,
+   "sha256": "ea822cbac8769d19d46ca562cc9e6a4d54013eab46e023be3f902330692e4689"
+  },
+  {
+   "path": "t/unit/utils/test_time.py",
+   "kind": "test",
+   "lines": 740,
+   "chars": 28019,
+   "estTokens": 8255,
+   "sha256": "5e47dd4184ca2f58aff87407ec7ac40e3db73bd27b1ace8476b90bff25d2e3e3"
+  },
+  {
+   "path": "t/unit/utils/test_timer2.py",
+   "kind": "test",
+   "lines": 127,
+   "chars": 3822,
+   "estTokens": 1139,
+   "sha256": "e42161cf5a95ad947414ee5f1d9fb8c1c2079fe14523979fd27340c5a899c938"
+  },
+  {
+   "path": "t/unit/utils/test_utils.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 624,
+   "estTokens": 198,
+   "sha256": "caca84d033f0025980a5a90de754ae71a46007be015fb6ceaaff082727605466"
+  },
+  {
+   "path": "t/unit/worker/test_autoscale.py",
+   "kind": "test",
+   "lines": 368,
+   "chars": 12966,
+   "estTokens": 3828,
+   "sha256": "fd5ec066179e714e12a4d11990e7d67dc35f5288e774ac582800708586d05ef2"
+  },
+  {
+   "path": "t/unit/worker/test_bootsteps.py",
+   "kind": "test",
+   "lines": 369,
+   "chars": 9597,
+   "estTokens": 2837,
+   "sha256": "1735c90ce4837ac886bad2c07c95b43cb5a231c37572abd7c87fa217d5907b83"
+  },
+  {
+   "path": "t/unit/worker/test_components.py",
+   "kind": "test",
+   "lines": 142,
+   "chars": 4148,
+   "estTokens": 1234,
+   "sha256": "3217d2cf830ead4a342e2d494c9236eec1666859759dffc4c44a1fd904596a3e"
+  },
+  {
+   "path": "t/unit/worker/test_consumer.py",
+   "kind": "test",
+   "lines": 2771,
+   "chars": 107747,
+   "estTokens": 31705,
+   "sha256": "6377cd3f7d0f1525bfddc8974829b983eb72092fa4ff51bd7b64fbcc18c987a2"
+  },
+  {
+   "path": "t/unit/worker/test_control.py",
+   "kind": "test",
+   "lines": 1255,
+   "chars": 46612,
+   "estTokens": 13724,
+   "sha256": "9e15fc472f1a053d8fc8a4fb47a0d2a10cd0b340bcae2135d486ac72bb79ea0a"
+  },
+  {
+   "path": "t/unit/worker/test_eta_query_task.py",
+   "kind": "test",
+   "lines": 180,
+   "chars": 6853,
+   "estTokens": 2030,
+   "sha256": "1042b0c37cde144bf9fbd76e43e721b6bcfd5b6feedabcd188e207c4b4fbe769"
+  },
+  {
+   "path": "t/unit/worker/test_heartbeat.py",
+   "kind": "test",
+   "lines": 94,
+   "chars": 2384,
+   "estTokens": 716,
+   "sha256": "057286c4492666d62c64129232a4954c08ce5ee7de2cf630c8a8ed73fed4ea76"
+  },
+  {
+   "path": "t/unit/worker/test_loops.py",
+   "kind": "test",
+   "lines": 928,
+   "chars": 34175,
+   "estTokens": 10066,
+   "sha256": "80700fbfa9cc8a1a29e0995e08bcdf6b9b1b4b470c249f1f40adbeb576191181"
+  },
+  {
+   "path": "t/unit/worker/test_native_delayed_delivery.py",
+   "kind": "test",
+   "lines": 494,
+   "chars": 21053,
+   "estTokens": 6207,
+   "sha256": "a1a7239c1a591fafbd787a08af9be9c1914de25f49db9f16dc21708c90521276"
+  },
+  {
+   "path": "t/unit/worker/test_request.py",
+   "kind": "test",
+   "lines": 3096,
+   "chars": 117445,
+   "estTokens": 34557,
+   "sha256": "0fae750ac673ee5fa9f316ffb9f367e9880eb480dc6b53d905d3306fc6609a01"
+  },
+  {
+   "path": "t/unit/worker/test_revoke.py",
+   "kind": "test",
+   "lines": 11,
+   "chars": 238,
+   "estTokens": 84,
+   "sha256": "19d573b1055a5f589196602085aa4812ef8f95664a77730b691b43b751bab809"
+  },
+  {
+   "path": "t/unit/worker/test_state.py",
+   "kind": "test",
+   "lines": 372,
+   "chars": 12550,
+   "estTokens": 3706,
+   "sha256": "268c0b1dedb794d15e6838c4225b88dbe74d94fa14dc0f707c286fe3fa0a37a2"
+  },
+  {
+   "path": "t/unit/worker/test_strategy.py",
+   "kind": "test",
+   "lines": 515,
+   "chars": 19337,
+   "estTokens": 5702,
+   "sha256": "76f211a44bd794a6c06d45be5b139f0fb9de894fdb24d71d0211a69c55415d9f"
+  },
+  {
+   "path": "t/unit/worker/test_worker.py",
+   "kind": "test",
+   "lines": 1798,
+   "chars": 66427,
+   "estTokens": 19552,
+   "sha256": "603026f6d90cd0c99c8d3ddeb51fa908e6a19888d03df669b4f9705b77a0fc48"
+  },
+  {
+   "path": ".editorconfig",
+   "kind": "other",
+   "lines": 16,
+   "chars": 227,
+   "estTokens": 81,
+   "sha256": "26e4ad678ad6579d148c27b76a27b32dbb4145c0b5fbd279e71db4e2305f05b5"
+  },
+  {
+   "path": "CONTRIBUTORS.txt",
+   "kind": "other",
+   "lines": 319,
+   "chars": 8757,
+   "estTokens": 2590,
+   "sha256": "a123f5c4a547af89af001f5efe782671bffb9a67ea4a8801653026d7387f28a8"
+  },
+  {
+   "path": "LICENSE",
+   "kind": "other",
+   "lines": 56,
+   "chars": 2717,
+   "estTokens": 814,
+   "sha256": "c358cdf77f28bbab50d4a754e123118339c15230349e82bf66489cece3ac093a"
+  },
+  {
+   "path": "TODO",
+   "kind": "other",
+   "lines": 3,
+   "chars": 84,
+   "estTokens": 39,
+   "sha256": "cdd3f7867a1fa8d2232ba274b5ab11113d83a17530800103b033a0c42d839982"
+  },
+  {
+   "path": "celery/utils/dispatch/LICENSE.python",
+   "kind": "other",
+   "lines": 256,
+   "chars": 12767,
+   "estTokens": 3769,
+   "sha256": "8129570d0752f342973e176c87123b7b7199b6f8a907a4b6704d4473b3dd2d3b"
+  },
+  {
+   "path": "celery/utils/dispatch/license.txt",
+   "kind": "other",
+   "lines": 36,
+   "chars": 1720,
+   "estTokens": 520,
+   "sha256": "9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4"
+  },
+  {
+   "path": "docker/entrypoint",
+   "kind": "other",
+   "lines": 7,
+   "chars": 81,
+   "estTokens": 38,
+   "sha256": "c034fdf94785089de0209abdc10e119e4b43dc092f39bf88108a55bede44695b"
+  },
+  {
+   "path": "docs/AUTHORS.txt",
+   "kind": "other",
+   "lines": 153,
+   "chars": 5281,
+   "estTokens": 1568,
+   "sha256": "54429feaaaf80f993ee399f861dab03bcd03d4f0e2e941a42ad4dfb0098f9ef0"
+  },
+  {
+   "path": "extra/WindowsCMD-AzureWebJob/Celery/settings.job",
+   "kind": "other",
+   "lines": 1,
+   "chars": 22,
+   "estTokens": 21,
+   "sha256": "d9fa7904520516be3436f527c8d666a7ae4577009de2254521a579c603efa2e7"
+  },
+  {
+   "path": "extra/WindowsCMD-AzureWebJob/CeleryBeat/settings.job",
+   "kind": "other",
+   "lines": 1,
+   "chars": 22,
+   "estTokens": 21,
+   "sha256": "d9fa7904520516be3436f527c8d666a7ae4577009de2254521a579c603efa2e7"
+  },
+  {
+   "path": "extra/generic-init.d/celerybeat",
+   "kind": "other",
+   "lines": 330,
+   "chars": 9067,
+   "estTokens": 2681,
+   "sha256": "adbc637508740c9c13c00e90161ae568a0d21ec029f739dcdd68b6104dc94939"
+  },
+  {
+   "path": "extra/generic-init.d/celeryd",
+   "kind": "other",
+   "lines": 412,
+   "chars": 10813,
+   "estTokens": 3195,
+   "sha256": "580ca7b038ec520eff8b015ea0cae5daf118001fa7e878333eecedf4b6e3efc9"
+  },
+  {
+   "path": "extra/macOS/org.celeryq.beat.plist",
+   "kind": "other",
+   "lines": 30,
+   "chars": 751,
+   "estTokens": 235,
+   "sha256": "892c88b10bc874f2c7980d2478a3d4a9ba20d2e61adab76b52ea0eaffef91b8d"
+  },
+  {
+   "path": "extra/macOS/org.celeryq.worker.plist",
+   "kind": "other",
+   "lines": 30,
+   "chars": 757,
+   "estTokens": 237,
+   "sha256": "d6be12f750bdd823dbb4e6f0b36211e21a966f14aa4bf584f593f89c6d98b30a"
+  },
+  {
+   "path": "extra/systemd/celery.service",
+   "kind": "other",
+   "lines": 23,
+   "chars": 740,
+   "estTokens": 232,
+   "sha256": "f34e387ac953ebca22b93a8bc5fab03f27471ccd6ba6c5b315732a26a3945f85"
+  },
+  {
+   "path": "extra/systemd/celery.tmpfiles",
+   "kind": "other",
+   "lines": 3,
+   "chars": 74,
+   "estTokens": 36,
+   "sha256": "8caf659f76d034da15c1d911ef496a543c19407faacdfb9b967f9f14f2d27551"
+  },
+  {
+   "path": "extra/systemd/celerybeat.service",
+   "kind": "other",
+   "lines": 18,
+   "chars": 396,
+   "estTokens": 131,
+   "sha256": "2c3c601a9b0c34eb89f6fe3ddbd67cf253bbad88d7c7845ec92e404aef840817"
+  },
+  {
+   "path": "helm-chart/.helmignore",
+   "kind": "other",
+   "lines": 24,
+   "chars": 349,
+   "estTokens": 117,
+   "sha256": "bb987e6a8ef45a99255d1d632812482d5f0f3255ea841520b4d90342df5fe2b3"
+  },
+  {
+   "path": "t/smoke/workers/docker/dev",
+   "kind": "other",
+   "lines": 59,
+   "chars": 1418,
+   "estTokens": 432,
+   "sha256": "288776d41b16ead10d206b15417b0eb4d88a25028785c4a6df34f854df9550f8"
+  },
+  {
+   "path": "t/smoke/workers/docker/pypi",
+   "kind": "other",
+   "lines": 52,
+   "chars": 1144,
+   "estTokens": 351,
+   "sha256": "fbf1da7a7e0e2b5f0e8ac9307b560684b009432579f1eb9abd70445f6c6d613a"
+  }
+ ],
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:celery:e1e49e1ea6a8012f25963fb7",
+  "prompt_tokens": 1845735,
+  "completion_tokens": 108550,
+  "reasoning_tokens": 92725,
+  "cached_tokens": 1845632,
+  "total_tokens": 1954285,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 1191021,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4",
+  "prompt_sha256": "95d128d810cd346ae5967d5918ed0ba0ef33db3ead81fd3c4d3e24b2fb8cf534",
+  "system_sha256": "4610a719c1a0078e288aac32ce8cec4f6d077a95fc6d1cd0d7e4a81d7c31cc7c"
+ }
+}

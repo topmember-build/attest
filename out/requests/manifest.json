@@ -1,0 +1,876 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "requests",
+ "slug": "requests",
+ "generated_at": "2026-12-17T10:00:29.543Z",
+ "model": "subq-savant-1.4",
+ "effort": "low",
+ "source_url": "https://github.com/psf/requests",
+ "corpus": {
+  "hash": "1ccf4ad8eeb3efed66c7f0145a4953f268f7154485549ce47364ae79dfc465a9",
+  "files_total": 92,
+  "files_included": 92,
+  "lines_included": 18536,
+  "est_input_tokens": 177002,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "config": {
+    "files": 12,
+    "chars": 14096,
+    "tokens": 4321,
+    "lines": 503
+   },
+   "other": {
+    "files": 7,
+    "chars": 20355,
+    "tokens": 6088,
+    "lines": 434
+   },
+   "doc": {
+    "files": 17,
+    "chars": 162978,
+    "tokens": 40991,
+    "lines": 4936
+   },
+   "source": {
+    "files": 25,
+    "chars": 241927,
+    "tokens": 71514,
+    "lines": 7207
+   },
+   "test": {
+    "files": 31,
+    "chars": 182375,
+    "tokens": 54088,
+    "lines": 5456
+   }
+  },
+  "requested_paths": null
+ },
+ "excluded": [
+  {
+   "path": "docs/_static/requests-sidebar.png",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/kr.png",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/psf.png",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/requests-logo-compressed.png",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/requests-logo.ai",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/requests-logo.png",
+   "reason": "binary"
+  },
+  {
+   "path": "ext/requests-logo.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "src/requests/py.typed",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/certs/expired/ca/ca-private.key",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/expired/ca/ca.crt",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/expired/server/server.key",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/expired/server/server.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/mtls/client/client.key",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/mtls/client/client.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/valid/server/server.key",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/certs/valid/server/server.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/testserver/__init__.py",
+   "reason": "empty"
+  }
+ ],
+ "included": [
+  {
+   "path": "README.md",
+   "kind": "doc",
+   "lines": 77,
+   "chars": 2894,
+   "estTokens": 738,
+   "sha256": "2a9268c9be5f4dc9abe9105740be7c5234babc3dd2b25eb11ca376c538a0c67b"
+  },
+  {
+   "path": "docs/index.rst",
+   "kind": "doc",
+   "lines": 145,
+   "chars": 3633,
+   "estTokens": 923,
+   "sha256": "b9a698849d129bec56fcb19d6078f3c60c626bda6b4a4e105966ec3ceb1d1115"
+  },
+  {
+   "path": "docs/.nojekyll",
+   "kind": "doc",
+   "lines": 2,
+   "chars": 1,
+   "estTokens": 15,
+   "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+   "path": "docs/api.rst",
+   "kind": "doc",
+   "lines": 262,
+   "chars": 7333,
+   "estTokens": 1848,
+   "sha256": "203258594d351b17b4696b1d06ad33805a0e06ee2dd582939987ac157213fe52"
+  },
+  {
+   "path": "docs/community/faq.rst",
+   "kind": "doc",
+   "lines": 91,
+   "chars": 3745,
+   "estTokens": 951,
+   "sha256": "a11b2c35a85df9aee6f1d6a99979fe8be5d7b9f78107375eaf8daa7c5038a36f"
+  },
+  {
+   "path": "docs/community/out-there.rst",
+   "kind": "doc",
+   "lines": 11,
+   "chars": 621,
+   "estTokens": 170,
+   "sha256": "f70360f6d3f64c9b406c6956a639d596495ac37f18694a15c395d52c16cd40e7"
+  },
+  {
+   "path": "docs/community/recommended.rst",
+   "kind": "doc",
+   "lines": 63,
+   "chars": 2174,
+   "estTokens": 558,
+   "sha256": "99c8004abf493d6ad2018352dbdf923a790dfbe1a45dd90b214f1e29b08034d1"
+  },
+  {
+   "path": "docs/community/release-process.rst",
+   "kind": "doc",
+   "lines": 54,
+   "chars": 2066,
+   "estTokens": 531,
+   "sha256": "a7a8e987bf671a79e4b44e8722b7446fd429922e7d0bde50dd2fba578b966485"
+  },
+  {
+   "path": "docs/community/support.rst",
+   "kind": "doc",
+   "lines": 32,
+   "chars": 846,
+   "estTokens": 226,
+   "sha256": "7f1a8ee725fce4ef5bc51568d51b54ba1611e518975463bb11d2cd2c20309fd0"
+  },
+  {
+   "path": "docs/community/updates.rst",
+   "kind": "doc",
+   "lines": 19,
+   "chars": 322,
+   "estTokens": 95,
+   "sha256": "202f5d2f2ac8b76c77f00fb0085886510350623873bb2626ef6cb192c84d385b"
+  },
+  {
+   "path": "docs/community/vulnerabilities.rst",
+   "kind": "doc",
+   "lines": 6,
+   "chars": 213,
+   "estTokens": 68,
+   "sha256": "7257b2cd5bc43cab2e9ea2e909037cb507c5d3353184c89f5a5c1c902fbdd076"
+  },
+  {
+   "path": "docs/dev/contributing.rst",
+   "kind": "doc",
+   "lines": 166,
+   "chars": 6584,
+   "estTokens": 1660,
+   "sha256": "37e7765220386a5f81feadf77ac676954188aa4f3371d04b7534ee8d3326ed2b"
+  },
+  {
+   "path": "docs/user/advanced.rst",
+   "kind": "doc",
+   "lines": 1138,
+   "chars": 41900,
+   "estTokens": 10489,
+   "sha256": "f2b6c6cd31ad7e1ed1dce2f6266d29c8fab246103d4c0e929a23c351d2cfe79c"
+  },
+  {
+   "path": "docs/user/authentication.rst",
+   "kind": "doc",
+   "lines": 156,
+   "chars": 5854,
+   "estTokens": 1478,
+   "sha256": "5878d62d3929b057f8a6008f21641ae9fae0515b5ed6174da7ac763e36ccdae6"
+  },
+  {
+   "path": "docs/user/install.rst",
+   "kind": "doc",
+   "lines": 37,
+   "chars": 1038,
+   "estTokens": 274,
+   "sha256": "8b70734839932fa0a53da6e1d97e9c8077fe15f6e06747f24acf154feea039db"
+  },
+  {
+   "path": "docs/user/quickstart.rst",
+   "kind": "doc",
+   "lines": 574,
+   "chars": 19211,
+   "estTokens": 4817,
+   "sha256": "5914de6a636d91ca2ca3a0df55ef8e57359e3fe364fb7176fdee60d231fe2e9f"
+  },
+  {
+   "path": "HISTORY.md",
+   "kind": "doc",
+   "lines": 2103,
+   "chars": 64543,
+   "estTokens": 16150,
+   "sha256": "f779ef32bdb04e23869a197f63812b0ca1f40ca1c4621f38cbcce06dbb6085b8"
+  },
+  {
+   "path": ".coveragerc",
+   "kind": "config",
+   "lines": 3,
+   "chars": 33,
+   "estTokens": 24,
+   "sha256": "8ac66b93028230c815ef67e0b38e74c65cc965a87ca3a49c16a8b8d7f641186d"
+  },
+  {
+   "path": ".gitignore",
+   "kind": "config",
+   "lines": 38,
+   "chars": 321,
+   "estTokens": 109,
+   "sha256": "0d87c78c285d5f3a9f83c7b9a09c42aa566c771a7e35d0da1ed0dabcd5831b6c"
+  },
+  {
+   "path": ".pre-commit-config.yaml",
+   "kind": "config",
+   "lines": 22,
+   "chars": 484,
+   "estTokens": 157,
+   "sha256": "faac4f81c69a666fb78d19636c7b474a8fc5205898bd43153ff944d1d2bb9bc9"
+  },
+  {
+   "path": ".readthedocs.yaml",
+   "kind": "config",
+   "lines": 30,
+   "chars": 738,
+   "estTokens": 232,
+   "sha256": "9a6fe18b0b5e1162bda0b7628214c94aa82ab725e4eac91af4b7c536622d296d"
+  },
+  {
+   "path": "MANIFEST.in",
+   "kind": "config",
+   "lines": 4,
+   "chars": 126,
+   "estTokens": 52,
+   "sha256": "e44e033d6fb54718d34926991771eef6e0eadcddd36ce9e2ad06a1533cbbc517"
+  },
+  {
+   "path": "Makefile",
+   "kind": "config",
+   "lines": 28,
+   "chars": 834,
+   "estTokens": 260,
+   "sha256": "c31f5628de71af324c7db9b61579e8a287caae87f76586d70994a7dc86964ec7"
+  },
+  {
+   "path": "docs/Makefile",
+   "kind": "config",
+   "lines": 217,
+   "chars": 7669,
+   "estTokens": 2270,
+   "sha256": "b7a917ab8a0f196950a8df8037672e5bed1b1b9f0618c82405f46fb5c1a1a591"
+  },
+  {
+   "path": "docs/_themes/.gitignore",
+   "kind": "config",
+   "lines": 4,
+   "chars": 22,
+   "estTokens": 21,
+   "sha256": "f27660c4ec6efa86aac4d61036c5f495e9438805a6f63be44f17db003979a06f"
+  },
+  {
+   "path": "docs/requirements.txt",
+   "kind": "config",
+   "lines": 4,
+   "chars": 87,
+   "estTokens": 40,
+   "sha256": "5a7725baff849507d224e35c1b0c7324e4594ce79fc042df276c97eab96a5ffc"
+  },
+  {
+   "path": "pyproject.toml",
+   "kind": "config",
+   "lines": 126,
+   "chars": 3404,
+   "estTokens": 1016,
+   "sha256": "345f26b9f691435e39d0eb6f7f4150a390f43175b22f8d61ac95e7f2827f0a77"
+  },
+  {
+   "path": "requirements-dev.txt",
+   "kind": "config",
+   "lines": 8,
+   "chars": 93,
+   "estTokens": 42,
+   "sha256": "aed8622c9a3d9361a9cdbe71a4643831387aff5f622ebdd68de598a8b258c841"
+  },
+  {
+   "path": "tox.ini",
+   "kind": "config",
+   "lines": 19,
+   "chars": 285,
+   "estTokens": 98,
+   "sha256": "65aeb46c94fc5723a9764bb029fdb448539658fe47d3a39550a829b2383804fd"
+  },
+  {
+   "path": "docs/_static/custom.css",
+   "kind": "source",
+   "lines": 13,
+   "chars": 287,
+   "estTokens": 99,
+   "sha256": "f07ee16edd645ce4ccf941c84febf1328dd0a5a638d232ec7f7901580fcce8f8"
+  },
+  {
+   "path": "docs/_templates/sidebar.html",
+   "kind": "source",
+   "lines": 34,
+   "chars": 1361,
+   "estTokens": 415,
+   "sha256": "1863aecd1bc986fe30ddb944aca522f99e669ef36e257e48a244e0b544c51a0c"
+  },
+  {
+   "path": "docs/_themes/flask_theme_support.py",
+   "kind": "source",
+   "lines": 87,
+   "chars": 4875,
+   "estTokens": 1448,
+   "sha256": "bba3677c6eeb99f678e808e90142a025b798b7658bac1ab4632591df8441d209"
+  },
+  {
+   "path": "docs/conf.py",
+   "kind": "source",
+   "lines": 386,
+   "chars": 12148,
+   "estTokens": 3587,
+   "sha256": "6ae03d28d23dcc0dbbaf18334a7208a07eb87268bc1ebb6f81ad6931f9f217af"
+  },
+  {
+   "path": "docs/make.bat",
+   "kind": "source",
+   "lines": 264,
+   "chars": 6995,
+   "estTokens": 2072,
+   "sha256": "223330d2e960c40f4f7a7288a9e2078db6b0c48861faefc23be6935c0a0aa1b4"
+  },
+  {
+   "path": "setup.py",
+   "kind": "source",
+   "lines": 10,
+   "chars": 179,
+   "estTokens": 67,
+   "sha256": "1728c11af4134997015ab07547544852e2f7e103c79a5b0486a8486799f50e0a"
+  },
+  {
+   "path": "src/requests/__init__.py",
+   "kind": "source",
+   "lines": 220,
+   "chars": 5637,
+   "estTokens": 1672,
+   "sha256": "80534322a1a3167d8775829ee220a6acf4fe455f3f778c4b8e94bcf7fadfa0b5"
+  },
+  {
+   "path": "src/requests/__version__.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 435,
+   "estTokens": 142,
+   "sha256": "abba90670b0370a3dc40d97c2dea46a35d4bec941ff10d7c3cf3098ef04a17f9"
+  },
+  {
+   "path": "src/requests/_internal_utils.py",
+   "kind": "source",
+   "lines": 52,
+   "chars": 1542,
+   "estTokens": 468,
+   "sha256": "4c7d8d132c9898fc7d715e473f3ac74785ddc4ab96d2c9240f87835dc6d981ff"
+  },
+  {
+   "path": "src/requests/_types.py",
+   "kind": "source",
+   "lines": 189,
+   "chars": 6041,
+   "estTokens": 1791,
+   "sha256": "84dec9789a8e839807242448a9aa86acd12c440211921e32f43afcbc422a629c"
+  },
+  {
+   "path": "src/requests/adapters.py",
+   "kind": "source",
+   "lines": 749,
+   "chars": 27992,
+   "estTokens": 8247,
+   "sha256": "cc9b1b02694fee0353481fbad84fe3ddbedec4441dba54df7914c63f2aa85937"
+  },
+  {
+   "path": "src/requests/api.py",
+   "kind": "source",
+   "lines": 181,
+   "chars": 7152,
+   "estTokens": 2118,
+   "sha256": "4d15480ac046f089209798e8650476ef4a28ebe6f81b400758f8ef42ec6b5509"
+  },
+  {
+   "path": "src/requests/auth.py",
+   "kind": "source",
+   "lines": 355,
+   "chars": 12107,
+   "estTokens": 3575,
+   "sha256": "fdc8bb34a8a5a088b169ca13277d107b0bc94ee63ed5e89dd4f5569d9b2bb04c"
+  },
+  {
+   "path": "src/requests/certs.py",
+   "kind": "source",
+   "lines": 19,
+   "chars": 428,
+   "estTokens": 140,
+   "sha256": "fd9c6b83359cef90ff6c4eeeab8dcc2388da382ebca7d00a499b3c0b434a87e4"
+  },
+  {
+   "path": "src/requests/compat.py",
+   "kind": "source",
+   "lines": 116,
+   "chars": 2494,
+   "estTokens": 748,
+   "sha256": "4a51c5ab07b015c298d6ea69d71502979cd3ed6b935d88e4433ce5341dacf584"
+  },
+  {
+   "path": "src/requests/cookies.py",
+   "kind": "source",
+   "lines": 626,
+   "chars": 21504,
+   "estTokens": 6339,
+   "sha256": "05d12b965c76f229803e17aef1c9969d712e4f4d0f6a06c05e0a47212fd5b417"
+  },
+  {
+   "path": "src/requests/exceptions.py",
+   "kind": "source",
+   "lines": 163,
+   "chars": 4564,
+   "estTokens": 1357,
+   "sha256": "c5e18f3352454968e337bb3056f0867df2f37c0a0d2c1a77dc05e7e0b3c0411b"
+  },
+  {
+   "path": "src/requests/help.py",
+   "kind": "source",
+   "lines": 133,
+   "chars": 4068,
+   "estTokens": 1211,
+   "sha256": "e5845e93980b2e25be418fb7fe0b8e6e999fef8f84afc5a43f4546efdc24691f"
+  },
+  {
+   "path": "src/requests/hooks.py",
+   "kind": "source",
+   "lines": 49,
+   "chars": 1138,
+   "estTokens": 349,
+   "sha256": "ebd8a02475d31a0e473a8f553e9501ff43645b9563885ad52844e7a63f0d76ab"
+  },
+  {
+   "path": "src/requests/models.py",
+   "kind": "source",
+   "lines": 1185,
+   "chars": 41462,
+   "estTokens": 12209,
+   "sha256": "a3351c3c12a86bf5ed211533875350bc4791e9327a685f8c19ba54343e471e26"
+  },
+  {
+   "path": "src/requests/packages.py",
+   "kind": "source",
+   "lines": 24,
+   "chars": 904,
+   "estTokens": 280,
+   "sha256": "fe0d2067af355320252874631fa91a9db6a8c71d9e01beaacdc5e2383c932287"
+  },
+  {
+   "path": "src/requests/sessions.py",
+   "kind": "source",
+   "lines": 921,
+   "chars": 34072,
+   "estTokens": 10036,
+   "sha256": "3d2089736ced93b2b405624a943f866d22652b17df06a85eb010f86272fc3e7d"
+  },
+  {
+   "path": "src/requests/status_codes.py",
+   "kind": "source",
+   "lines": 129,
+   "chars": 4347,
+   "estTokens": 1293,
+   "sha256": "1950f47c89cf18019787e07d8ce48f66d6b38e622f7d94d70a90247fee6c040e"
+  },
+  {
+   "path": "src/requests/structures.py",
+   "kind": "source",
+   "lines": 131,
+   "chars": 4134,
+   "estTokens": 1230,
+   "sha256": "ba9460c39078f25e6f1d2a24ac941ac6f8d2ee97197fa8c8d0c262d8a1e67a02"
+  },
+  {
+   "path": "src/requests/utils.py",
+   "kind": "source",
+   "lines": 1156,
+   "chars": 36061,
+   "estTokens": 10621,
+   "sha256": "b879cb3f671cf1c28e8ff9b2b02151bcdb8974b4820a514cfdd1f5a038443cd2"
+  },
+  {
+   "path": "tests/__init__.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 469,
+   "estTokens": 152,
+   "sha256": "ac7f253daae0905f9b3dec647cae736bb3c090185aa373b30b3e851599e5342c"
+  },
+  {
+   "path": "tests/certs/README.md",
+   "kind": "test",
+   "lines": 11,
+   "chars": 343,
+   "estTokens": 115,
+   "sha256": "a902fe53d4cc6224b59532e47d94fc42726b2227462e801538aa50a7888d38f3"
+  },
+  {
+   "path": "tests/certs/expired/Makefile",
+   "kind": "test",
+   "lines": 14,
+   "chars": 138,
+   "estTokens": 55,
+   "sha256": "a33636d6474f1e94a1de61c4e1fbd2efb5c55aa86061ab3ce2d2ad9fb5aeb457"
+  },
+  {
+   "path": "tests/certs/expired/README.md",
+   "kind": "test",
+   "lines": 12,
+   "chars": 228,
+   "estTokens": 82,
+   "sha256": "80690554d2353ab1c348bee8df833bdf7b3cd1cb8d728b4380221f34b5881eeb"
+  },
+  {
+   "path": "tests/certs/expired/ca/Makefile",
+   "kind": "test",
+   "lines": 14,
+   "chars": 297,
+   "estTokens": 102,
+   "sha256": "09ab0ff83129203660d5ad489618764524f6af7fa4d9586ca5bdb0f68d1ca822"
+  },
+  {
+   "path": "tests/certs/expired/ca/ca.cnf",
+   "kind": "test",
+   "lines": 18,
+   "chars": 463,
+   "estTokens": 151,
+   "sha256": "238414b5b06448a4d2f37fcf2e0e771e49e84a172a1c6dc3efec5866d24da3fe"
+  },
+  {
+   "path": "tests/certs/expired/ca/ca.srl",
+   "kind": "test",
+   "lines": 2,
+   "chars": 41,
+   "estTokens": 27,
+   "sha256": "c80a955513b5fed04be2ee78804153be8cf070c4145b83c9dbb6331c2e6c2013"
+  },
+  {
+   "path": "tests/certs/expired/server/Makefile",
+   "kind": "test",
+   "lines": 17,
+   "chars": 382,
+   "estTokens": 127,
+   "sha256": "1c8cf9d72554a803d3b267d9df9c5e54db2e05d2fbd6b16d745f140bfcf74a24"
+  },
+  {
+   "path": "tests/certs/expired/server/cert.cnf",
+   "kind": "test",
+   "lines": 25,
+   "chars": 457,
+   "estTokens": 149,
+   "sha256": "3b70317a294d4ac19e055ccb7316c4b3d9cca685d7bdc40be98cdfa9994ff081"
+  },
+  {
+   "path": "tests/certs/expired/server/server.csr",
+   "kind": "test",
+   "lines": 20,
+   "chars": 1159,
+   "estTokens": 355,
+   "sha256": "5d4683e2db14cf6f47d57ea6e45647a29b5693f3f723a891b2ef188c333de694"
+  },
+  {
+   "path": "tests/certs/mtls/Makefile",
+   "kind": "test",
+   "lines": 8,
+   "chars": 74,
+   "estTokens": 36,
+   "sha256": "aa1f5be6bde49113304ba145736bc3a3d23d45dfaa81e0d977fd52378f30b314"
+  },
+  {
+   "path": "tests/certs/mtls/README.md",
+   "kind": "test",
+   "lines": 5,
+   "chars": 180,
+   "estTokens": 67,
+   "sha256": "57dd4ec5bd44f1d2e1bc2de7e6cb292eb62f2236d34fd889a46d81a19dbde9f7"
+  },
+  {
+   "path": "tests/certs/mtls/client/Makefile",
+   "kind": "test",
+   "lines": 17,
+   "chars": 381,
+   "estTokens": 127,
+   "sha256": "ec153d8d19a0987a41977094bc8b01cbca1a8b5adc589f1bd8d9bec562bdb9d8"
+  },
+  {
+   "path": "tests/certs/mtls/client/cert.cnf",
+   "kind": "test",
+   "lines": 27,
+   "chars": 696,
+   "estTokens": 219,
+   "sha256": "b7cbb0ae5934dd229cba5cbf60869a33d352bf9c2799705f99f74e0685148acf"
+  },
+  {
+   "path": "tests/certs/mtls/client/client.csr",
+   "kind": "test",
+   "lines": 25,
+   "chars": 1500,
+   "estTokens": 456,
+   "sha256": "5fc31e8e331f1fdbf7f80c4840b4e70fa81f6dc46ecab811bb03134d21ab4004"
+  },
+  {
+   "path": "tests/certs/valid/server/Makefile",
+   "kind": "test",
+   "lines": 17,
+   "chars": 421,
+   "estTokens": 138,
+   "sha256": "68541e2b167a72cf00a57c0978750b11ff830dc85bdda99eebe50f7791768a03"
+  },
+  {
+   "path": "tests/certs/valid/server/cert.cnf",
+   "kind": "test",
+   "lines": 32,
+   "chars": 722,
+   "estTokens": 227,
+   "sha256": "605014e20661c4d3e5ff5869e5453018e09329a3b7a987d26c8b785db3ee7479"
+  },
+  {
+   "path": "tests/certs/valid/server/server.csr",
+   "kind": "test",
+   "lines": 20,
+   "chars": 1175,
+   "estTokens": 360,
+   "sha256": "e880392e855c00d84c06daa45000a624950fc2da0dde1ae92f2a9f91370a578e"
+  },
+  {
+   "path": "tests/compat.py",
+   "kind": "test",
+   "lines": 24,
+   "chars": 480,
+   "estTokens": 156,
+   "sha256": "d58ff5e3167de0140a667cc51427f809c552e485875c95b9dad43ce13ba15083"
+  },
+  {
+   "path": "tests/conftest.py",
+   "kind": "test",
+   "lines": 68,
+   "chars": 1934,
+   "estTokens": 583,
+   "sha256": "6d65ffb582519f80a66c5d1ef571e3c33395a199f9e67fcb500c6ad2d7800e0a"
+  },
+  {
+   "path": "tests/test_adapters.py",
+   "kind": "test",
+   "lines": 9,
+   "chars": 314,
+   "estTokens": 107,
+   "sha256": "102494aa704f8505fb22fa476452f6aa3aae756da82fe2d5b2a2a3f366b38bf4"
+  },
+  {
+   "path": "tests/test_help.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 839,
+   "estTokens": 261,
+   "sha256": "1c2ac8ca9f4986429717791df766122b23e1fe90aa621318380ccf1f8e83d0f6"
+  },
+  {
+   "path": "tests/test_hooks.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 424,
+   "estTokens": 139,
+   "sha256": "a9e5163f538543a660be3b06650cd0b803ff0c503f5948f66b6fc50ede38109c"
+  },
+  {
+   "path": "tests/test_lowlevel.py",
+   "kind": "test",
+   "lines": 429,
+   "chars": 15342,
+   "estTokens": 4527,
+   "sha256": "db5fac7340c49c49551e3e41679a8ee6e385c56054f84073932354a8da87df65"
+  },
+  {
+   "path": "tests/test_packages.py",
+   "kind": "test",
+   "lines": 14,
+   "chars": 229,
+   "estTokens": 82,
+   "sha256": "90875423db059d65b39416d7b6d01b18938851b8071279877400beb506e08676"
+  },
+  {
+   "path": "tests/test_requests.py",
+   "kind": "test",
+   "lines": 3095,
+   "chars": 108436,
+   "estTokens": 31907,
+   "sha256": "5eacf6341d236e225ce6a37a592f3b410f20e69ec17641f0e2c99b03a79b904d"
+  },
+  {
+   "path": "tests/test_structures.py",
+   "kind": "test",
+   "lines": 92,
+   "chars": 2757,
+   "estTokens": 825,
+   "sha256": "f984b7fc68fb2bd6ec82463b0cf5b6bd2ac773293cac6629fc3361f9f66947e9"
+  },
+  {
+   "path": "tests/test_testserver.py",
+   "kind": "test",
+   "lines": 166,
+   "chars": 5547,
+   "estTokens": 1646,
+   "sha256": "90ac39d6cb9c0fbaa94c5aa59646bf6097829ae73e50ac284a41135188f95d33"
+  },
+  {
+   "path": "tests/test_utils.py",
+   "kind": "test",
+   "lines": 1014,
+   "chars": 31434,
+   "estTokens": 9260,
+   "sha256": "00d027432443a1aa9539c00a09550de9439cdd696d2e6acf2dc997de3a416946"
+  },
+  {
+   "path": "tests/testserver/server.py",
+   "kind": "test",
+   "lines": 177,
+   "chars": 5147,
+   "estTokens": 1528,
+   "sha256": "15a9092cc5edb005af6732097555515c4b82093d9394f6463c966259f83068c3"
+  },
+  {
+   "path": "tests/utils.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 366,
+   "estTokens": 122,
+   "sha256": "cfaec86690eba62573c8c730a121332837809333fb2b1006a20e2e8f4d34d4de"
+  },
+  {
+   "path": ".git-blame-ignore-revs",
+   "kind": "other",
+   "lines": 6,
+   "chars": 234,
+   "estTokens": 83,
+   "sha256": "cb1e75b75e5842448557aa313bb77bb5ab2e4dc80a2a5cd5a2804a1afbf97aea"
+  },
+  {
+   "path": "AUTHORS.rst",
+   "kind": "other",
+   "lines": 196,
+   "chars": 7981,
+   "estTokens": 2362,
+   "sha256": "b9a504ea36f91199a575992750052ce646c36ca11167394ced7774544516fedf"
+  },
+  {
+   "path": "LICENSE",
+   "kind": "other",
+   "lines": 176,
+   "chars": 10142,
+   "estTokens": 2997,
+   "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+  },
+  {
+   "path": "NOTICE",
+   "kind": "other",
+   "lines": 3,
+   "chars": 38,
+   "estTokens": 26,
+   "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+  },
+  {
+   "path": "docs/_themes/LICENSE",
+   "kind": "other",
+   "lines": 46,
+   "chars": 1861,
+   "estTokens": 562,
+   "sha256": "6afc9d58f919ab52f4806a895a37aefe4d263f8e52278e6a1e87c5d7ec82299c"
+  },
+  {
+   "path": "docs/dev/authors.rst",
+   "kind": "other",
+   "lines": 5,
+   "chars": 48,
+   "estTokens": 29,
+   "sha256": "711bde324e69bf390c914fcb1e5d4aa17174deb2093b8c7865a7103391716d07"
+  },
+  {
+   "path": "ext/LICENSE",
+   "kind": "other",
+   "lines": 2,
+   "chars": 51,
+   "estTokens": 29,
+   "sha256": "3172d399cbd8f10609e73fec73d0e0b33eecd3c572a68b0722229d8c7059f725"
+  }
+ ],
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:requests:1ccf4ad8eeb3efed66c7f014",
+  "prompt_tokens": 164138,
+  "completion_tokens": 41572,
+  "reasoning_tokens": 19288,
+  "cached_tokens": 0,
+  "total_tokens": 205710,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 566772,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4",
+  "prompt_sha256": "93e4de02550a734d30c77b17a779b9ed1d6911cda4a6df59d93bce946d926d40",
+  "system_sha256": "4610a719c1a0078e288aac32ce8cec4f6d077a95fc6d1cd0d7e4a81d7c31cc7c"
+ }
+}

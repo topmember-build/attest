@@ -26,7 +26,7 @@ Attest uses Savant for the thing retrieval cannot do: seeing an entire repositor
 | Auth | `Authorization: Bearer $SUBQ_API_KEY` |
 | Context | 4,000,000 tokens shared between input and output |
 | Requests per repository | **1** |
-| Reasoning | always on; `reasoning_effort` is `high` or `max` |
+| Reasoning | always on; `reasoning_effort` is `low`, `high` or `max` (recorded per scan; published scans used `high`, except `requests` at `low`) |
 | Output | strict JSON via `response_format: { type: "json_schema", json_schema: { strict: true } }` |
 | Prompt caching | a deterministic `prompt_cache_key` per corpus hash (`attest:<slug>:<hash>`) makes retries on the same snapshot cheap |
 
@@ -96,8 +96,11 @@ node src/cli.mjs scan /path/to/repo --name myrepo --effort high --max-tokens 200
 # 2. Retrieval ablation against the ledger
 node src/cli.mjs baseline out/myrepo --repo /path/to/repo
 
-# 3. Print the score and the top contradicted claims
-node src/cli.mjs report out/myrepo
+# 3. Print the score and the top contradicted claims (exit 1 if below a threshold, for CI)
+node src/cli.mjs report out/myrepo --fail-under 90
+
+# 4. Optional: a shields-style SVG badge for your README
+node src/cli.mjs badge out/myrepo --out truth-score.svg
 ```
 
 Useful flags:
@@ -106,6 +109,8 @@ Useful flags:
 scan      --out <dir> --name <name> --slug <slug> --model <id> --effort low|high|max
           --max-tokens <n> --budget <est tokens> --dry-run --json --repo-url <url>
 baseline  --repo <path> --sample <n> --k <n> --concurrency <n> --effort <level> --batch <n> --seed <n>
+report    --json --fail-under <pct>
+badge     --out <file>
 ```
 
 A dry run needs no API key:
@@ -169,6 +174,7 @@ web/             static site
 - **Budget.** Input is capped near 3.2M estimated tokens to leave room for output under the 4M shared window.
 - **Deterministic checks are narrow.** Only relative markdown links are checked mechanically.
 - **Reasoning effort is recorded per scan and is not a controlled variable across repositories.**
+- **Run scans one at a time.** The CLI retries network errors and stream resets with backoff. In practice, concurrent multi-minute streams on the preview API were reset mid-response while a single stream completed reliably, so the published scans were run sequentially. Reasoning is on by default and counts against `max_tokens`: set `--max-tokens 120000` or higher for a full ledger.
 
 ## License
 

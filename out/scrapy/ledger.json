@@ -1,0 +1,2134 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "scrapy",
+ "slug": "scrapy",
+ "generated_at": "2026-12-17T08:09:36.930Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "corpus": {
+  "hash": "ba03c9eeddf95a5e42b5ec7b5d58ad5ab763b2bc945cfc9400c3873be695d6ce",
+  "files_total": 665,
+  "files_included": 665,
+  "lines_included": 158422,
+  "est_input_tokens": 1592895,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "other": {
+    "files": 11,
+    "chars": 32567,
+    "tokens": 9739,
+    "lines": 1142
+   },
+   "config": {
+    "files": 8,
+    "chars": 29493,
+    "tokens": 8791,
+    "lines": 1061
+   },
+   "doc": {
+    "files": 67,
+    "chars": 1334432,
+    "tokens": 334571,
+    "lines": 37408
+   },
+   "test": {
+    "files": 353,
+    "chars": 2710433,
+    "tokens": 802297,
+    "lines": 77455
+   },
+   "source": {
+    "files": 226,
+    "chars": 1476359,
+    "tokens": 437497,
+    "lines": 41356
+   }
+  },
+  "requested_paths": null
+ },
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:scrapy:ba03c9eeddf95a5e42b5ec7b",
+  "prompt_tokens": 1451034,
+  "completion_tokens": 58825,
+  "reasoning_tokens": 49625,
+  "cached_tokens": 0,
+  "total_tokens": 1509859,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 946186,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4"
+ },
+ "grounding": {
+  "input": 64,
+  "kept": 62,
+  "duplicates": 0,
+  "invalidDocPath": 0,
+  "missingDocQuote": 2,
+  "downgradedNoEvidence": 0,
+  "evidenceItems": 79,
+  "evidenceDropped": 0,
+  "looseMatches": 0
+ },
+ "deterministic": {
+  "brokenLinks": 0,
+  "ms": 2
+ },
+ "score": {
+  "truth_score": 0.9833,
+  "weighted_truth_score": 0.9833,
+  "coverage": 0.9677,
+  "counts": {
+   "total": 62,
+   "supported": 59,
+   "contradicted": 1,
+   "unverifiable": 2,
+   "decided": 60,
+   "contradicted_critical": 0
+  },
+  "by_severity": {
+   "critical": {
+    "supported": 0,
+    "contradicted": 0
+   },
+   "major": {
+    "supported": 0,
+    "contradicted": 0
+   },
+   "minor": {
+    "supported": 59,
+    "contradicted": 1
+   }
+  },
+  "by_class": {
+   "meta": {
+    "supported": 3,
+    "contradicted": 0,
+    "unverifiable": 2
+   },
+   "behavior": {
+    "supported": 16,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "config": {
+    "supported": 24,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "cli": {
+    "supported": 3,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "api": {
+    "supported": 13,
+    "contradicted": 1,
+    "unverifiable": 0
+   }
+  },
+  "by_source": {
+   "model": 62
+  },
+  "ungrounded": 0
+ },
+ "claims": [
+  {
+   "id": "c0001",
+   "doc_path": "README.rst",
+   "doc_line_start": 35,
+   "doc_line_end": 35,
+   "claim_quote": "It is cross-platform, and requires Python 3.11+.",
+   "claim": "Scrapy requires Python 3.11+",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "requires-python = \">=3.11\"",
+     "line_start": 58,
+     "line_end": 58,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The packaging metadata declares 3.11 as the minimum required Python version.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0002",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 85,
+   "doc_line_end": 86,
+   "claim_quote": "Yes. Support for HTTP proxies is provided through the HTTP Proxy downloader\nmiddleware.",
+   "claim": "HTTP proxy support is provided by the HTTP proxy downloader middleware",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "\"scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware\": 750,",
+     "line_start": 377,
+     "line_end": 377,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/httpproxy.py",
+     "kind": "source",
+     "quote": "class HttpProxyMiddleware:",
+     "line_start": 18,
+     "line_end": 18,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "HttpProxyMiddleware exists and is enabled by default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0003",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 202,
+   "doc_line_end": 205,
+   "claim_quote": "Those messages are thrown by\n:class:`~scrapy.downloadermiddlewares.offsite.OffsiteMiddleware`, which is a\ndownloader middleware (enabled by default) whose purpose is to filter out\nrequests to domains outside the ones covered by the spider.",
+   "claim": "Offsite filter messages come from a default-enabled downloader middleware that filters requests outside the spider's domains",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "\"scrapy.downloadermiddlewares.offsite.OffsiteMiddleware\": 50,",
+     "line_start": 364,
+     "line_end": 364,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "kind": "source",
+     "quote": "raise IgnoreRequest(f\"Filtered offsite request to {domain!r}\")",
+     "line_start": 98,
+     "line_end": 98,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "OffsiteMiddleware is registered in the default middleware settings and raises IgnoreRequest for offsite requests.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0004",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 314,
+   "doc_line_end": 314,
+   "claim_quote": "Raise the :exc:`~scrapy.exceptions.CloseSpider` exception from a callback.",
+   "claim": "Raising CloseSpider from a callback stops the spider",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/exceptions.py",
+     "kind": "source",
+     "quote": "class CloseSpider(Exception):",
+     "line_start": 58,
+     "line_end": 58,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "kind": "source",
+     "quote": "if isinstance(exc, CloseSpider):",
+     "line_start": 405,
+     "line_end": 405,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "CloseSpider is defined and handled by the scraper to close the spider.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0005",
+   "doc_path": "docs/intro/examples.rst",
+   "doc_line_start": 9,
+   "doc_line_end": 11,
+   "claim_quote": "It contains two spiders for\nhttps://quotes.toscrape.com, one using CSS selectors and another one using\nXPath expressions.",
+   "claim": "The quotesbot example project has two spiders",
+   "class": "meta",
+   "verdict": "unverifiable",
+   "original_verdict": "unverifiable",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [],
+   "rejected_evidence": [],
+   "rationale": "quotesbot is an external repository, not part of this repository, so its contents cannot be checked here.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0006",
+   "doc_path": "docs/topics/addons.rst",
+   "doc_line_start": 78,
+   "doc_line_end": 79,
+   "claim_quote": "If the ``update_settings`` method raises\n:exc:`scrapy.exceptions.NotConfigured`, the add-on will be skipped.",
+   "claim": "A NotConfigured raised by an add-on's update_settings skips that add-on",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/_addons.py",
+     "kind": "source",
+     "quote": "except NotConfigured as e:",
+     "line_start": 42,
+     "line_end": 42,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "AddonManager.load_settings catches NotConfigured and simply does not keep the add-on.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0007",
+   "doc_path": "docs/topics/api.rst",
+   "doc_line_start": 146,
+   "doc_line_end": 153,
+   "claim_quote": "SETTINGS_PRIORITIES = {\n            \"default\": 0,\n            \"command\": 10,\n            \"addon\": 15,\n            \"project\": 20,\n            \"spider\": 30,\n            \"cmdline\": 40,\n        }",
+   "claim": "SETTINGS_PRIORITIES maps priority names to these values",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/__init__.py",
+     "kind": "source",
+     "quote": "SETTINGS_PRIORITIES: dict[str, int] = {\n    \"default\": 0,\n    \"command\": 10,\n    \"addon\": 15,\n    \"project\": 20,\n    \"spider\": 30,\n    \"cmdline\": 40,\n}",
+     "line_start": 32,
+     "line_end": 39,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The documented dictionary matches the one defined in the settings module exactly.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0008",
+   "doc_path": "docs/topics/asyncio.rst",
+   "doc_line_start": 170,
+   "doc_line_end": 170,
+   "claim_quote": ":setting:`TELNETCONSOLE_ENABLED` is set to ``False``.",
+   "claim": "Without a reactor, the telnet console is disabled by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/crawler.py",
+     "kind": "source",
+     "quote": "self.settings.set(\"TELNETCONSOLE_ENABLED\", False, priority=\"default\")",
+     "line_start": 301,
+     "line_end": 301,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Crawler._apply_reactorless_default_settings sets the setting to False with default priority.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0009",
+   "doc_path": "docs/topics/asyncio.rst",
+   "doc_line_start": 171,
+   "doc_line_end": 172,
+   "claim_quote": "The ``\"http\"`` and ``\"https\"`` keys in :setting:`DOWNLOAD_HANDLERS_BASE` are\n  set to ``\"scrapy.core.downloader.handlers._aiohttp.AiohttpDownloadHandler\"``.",
+   "claim": "Without a reactor, the HTTP and HTTPS handlers default to AiohttpDownloadHandler",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/crawler.py",
+     "kind": "source",
+     "quote": "\"scrapy.core.downloader.handlers._aiohttp.AiohttpDownloadHandler\"",
+     "line_start": 304,
+     "line_end": 304,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The reactorless defaults assign the aiohttp handler to the http and https schemes.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0010",
+   "doc_path": "docs/topics/autothrottle.rst",
+   "doc_line_start": 67,
+   "doc_line_end": 68,
+   "claim_quote": "download delay can't become less than :setting:`DOWNLOAD_DELAY` or greater\n   than :setting:`AUTOTHROTTLE_MAX_DELAY`",
+   "claim": "The autothrottle delay stays between DOWNLOAD_DELAY and AUTOTHROTTLE_MAX_DELAY",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/extensions/throttle.py",
+     "kind": "source",
+     "quote": "new_delay = min(max(self.mindelay, new_delay), self.maxdelay)",
+     "line_start": 116,
+     "line_end": 116,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The delay adjustment clamps the new delay between the minimum and maximum delays.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0011",
+   "doc_path": "docs/topics/autothrottle.rst",
+   "doc_line_start": 161,
+   "doc_line_end": 164,
+   "claim_quote": "Default: ``1.0``\n\nAverage number of requests Scrapy should be sending in parallel to remote\nwebsites.",
+   "claim": "AUTOTHROTTLE_TARGET_CONCURRENCY defaults to 1.0",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "AUTOTHROTTLE_TARGET_CONCURRENCY = 1.0",
+     "line_start": 262,
+     "line_end": 262,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines exactly that default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0012",
+   "doc_path": "docs/topics/commands.rst",
+   "doc_line_start": 338,
+   "doc_line_end": 339,
+   "claim_quote": "``--overwrite-output FILE`` or ``-O FILE``: dump scraped items into FILE,\n  overwriting any existing file.",
+   "claim": "-O overwrites the output file while -o may append to it",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/commands/__init__.py",
+     "kind": "source",
+     "quote": "help=\"dump scraped items into FILE, overwriting any existing file,\"",
+     "line_start": 274,
+     "line_end": 274,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "kind": "source",
+     "quote": "result[feed_uri][\"mode\"] = \"overwrite\"",
+     "line_start": 217,
+     "line_end": 217,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "-O forces overwrite mode, while -o leaves the mode to FEED_MODE, whose file storage default is append.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0013",
+   "doc_path": "docs/topics/components.rst",
+   "doc_line_start": 7,
+   "doc_line_end": 8,
+   "claim_quote": "A Scrapy component is any class whose objects are built using\n:func:`~scrapy.utils.misc.build_from_crawler`.",
+   "claim": "A Scrapy component is a class built with build_from_crawler",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/utils/misc.py",
+     "kind": "source",
+     "quote": "def build_from_crawler(",
+     "line_start": 162,
+     "line_end": 162,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The helper exists as documented; many managers build their components through it.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0014",
+   "doc_path": "docs/topics/contracts.rst",
+   "doc_line_start": 17,
+   "doc_line_end": 17,
+   "claim_quote": "Each contract is prefixed with an ``@`` and included in the docstring.",
+   "claim": "Contracts are @-prefixed lines of the callback docstring",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "kind": "source",
+     "quote": "m = re.match(r\"@(\\w+)\\s*(.*)\", line)",
+     "line_start": 204,
+     "line_end": 204,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Contract extraction only looks at lines starting with @.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0015",
+   "doc_path": "docs/topics/cookies.rst",
+   "doc_line_start": 104,
+   "doc_line_end": 106,
+   "claim_quote": "Default: ``True``\n\nWhether to enable :class:`~scrapy.downloadermiddlewares.cookies.CookiesMiddleware`.",
+   "claim": "COOKIES_ENABLED defaults to True",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "COOKIES_ENABLED = True",
+     "line_start": 296,
+     "line_end": 296,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module sets it to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0016",
+   "doc_path": "docs/topics/coroutines.rst",
+   "doc_line_start": 278,
+   "doc_line_end": 279,
+   "claim_quote": "Awaiting a request sends it and returns its response. Only downloader\nmiddlewares apply.",
+   "claim": "Awaiting a request sends it through downloader middlewares only",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "kind": "source",
+     "quote": "return crawler.engine.download_async(self).__await__()",
+     "line_start": 468,
+     "line_end": 468,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "kind": "source",
+     "quote": "result = yield self.downloader.fetch(request)",
+     "line_start": 755,
+     "line_end": 755,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Awaiting delegates to download_async, which goes through the downloader middleware chain and not through spider middlewares.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0017",
+   "doc_path": "docs/topics/coroutines.rst",
+   "doc_line_start": 286,
+   "doc_line_end": 287,
+   "claim_quote": "You may only await a request while its *callback* and *errback* are unset;\nawaiting sets its *callback* to :func:`~scrapy.http.request.NO_CALLBACK`.",
+   "claim": "A request can only be awaited when its callback and errback are unset, and awaiting sets callback to NO_CALLBACK",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "kind": "source",
+     "quote": "if self.callback not in (None, NO_CALLBACK) or self.errback is not None:",
+     "line_start": 457,
+     "line_end": 457,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "kind": "source",
+     "quote": "self.callback = NO_CALLBACK",
+     "line_start": 467,
+     "line_end": 467,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Request.__await__ raises ValueError for a set callback or errback and then assigns NO_CALLBACK.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0018",
+   "doc_path": "docs/topics/deploy.rst",
+   "doc_line_start": 24,
+   "doc_line_end": 25,
+   "claim_quote": "`Scrapyd`_ is an open source application to run Scrapy spiders. It provides\na server with HTTP API, capable of running and monitoring Scrapy spiders.",
+   "claim": "Scrapyd is an external application for running Scrapy spiders",
+   "class": "meta",
+   "verdict": "unverifiable",
+   "original_verdict": "unverifiable",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [],
+   "rejected_evidence": [],
+   "rationale": "Scrapyd is a separate project, not implemented or tested in this repository.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0019",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 113,
+   "doc_line_end": 114,
+   "claim_quote": "A download handler can be marked as \"lazy\" by setting its ``lazy`` class\nattribute to ``True``.",
+   "claim": "A download handler is made lazy through its lazy class attribute",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "kind": "source",
+     "quote": "if getattr(dhcls, \"lazy\", True):",
+     "line_start": 143,
+     "line_end": 143,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Handler loading checks the lazy attribute to skip instantiating it up front.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0020",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 325,
+   "doc_line_end": 326,
+   "claim_quote": "This handler supports ``https://host/path`` URLs and uses the HTTP/2 protocol\nfor them.",
+   "claim": "The HTTP/2 handler serves https URLs",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/http2.py",
+     "kind": "source",
+     "quote": "f\"{type(self).__name__} doesn't support plain HTTP.\"",
+     "line_start": 59,
+     "line_end": 59,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The handler rejects plain http requests with an UnsupportedURLSchemeError.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0021",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 539,
+   "doc_line_end": 540,
+   "claim_quote": "Only passive mode is supported: the handler cannot be used if\n    :setting:`FTP_PASSIVE_MODE` is ``False``",
+   "claim": "The aioftp handler cannot be used with FTP_PASSIVE_MODE disabled",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "kind": "source",
+     "quote": "if not crawler.settings.getbool(\"FTP_PASSIVE_MODE\"):",
+     "line_start": 105,
+     "line_end": 105,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The handler raises NotConfigured in that case.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0022",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 405,
+   "doc_line_end": 407,
+   "claim_quote": "CsvItemExporter(file, include_headers_line=True, join_multivalued=',', errors=None, **kwargs)\n\n   Exports items in CSV format to the given file-like object.",
+   "claim": "CsvItemExporter has these constructor parameters",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "include_headers_line: bool = True,",
+     "line_start": 312,
+     "line_end": 312,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "join_multivalued: str = \",\",",
+     "line_start": 313,
+     "line_end": 313,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "errors: str | None = None,",
+     "line_start": 314,
+     "line_end": 314,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "All three parameters appear with those defaults in the exporter's __init__.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0023",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 444,
+   "doc_line_end": 446,
+   "claim_quote": "PickleItemExporter(file, protocol=4, **kwargs)\n\n   Exports items in pickle format to the given file-like object.",
+   "claim": "PickleItemExporter takes a protocol argument defaulting to 4",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "def __init__(self, file: BytesIO, protocol: int = 4, **kwargs: Any):",
+     "line_start": 402,
+     "line_end": 402,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The constructor signature matches.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0024",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 490,
+   "doc_line_end": 491,
+   "claim_quote": "Exports items in JSON format to the specified file-like object, writing all\n   objects as a list of objects.",
+   "claim": "JsonItemExporter writes all objects as a list of objects",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "self.file.write(b\"[\")",
+     "line_start": 228,
+     "line_end": 228,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "kind": "source",
+     "quote": "self.file.write(b\"]\")",
+     "line_start": 233,
+     "line_end": 233,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The exporter opens the output with a bracket and closes it at the end, so the items form a JSON list.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0025",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 315,
+   "doc_line_end": 316,
+   "claim_quote": "URI scheme: ``stdout``\n-   Example URI: ``stdout:``",
+   "claim": "The standard output storage uses the stdout URI scheme",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "\"stdout\": \"scrapy.extensions.feedexport.StdoutFeedStorage\",",
+     "line_start": 438,
+     "line_end": 438,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default feed storage mapping registers StdoutFeedStorage for the stdout scheme.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0026",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 715,
+   "doc_line_end": 717,
+   "claim_quote": "Default: ``True``\n\nWhether to export empty feeds (i.e. feeds with no items).",
+   "claim": "FEED_STORE_EMPTY defaults to True",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "FEED_STORE_EMPTY = True",
+     "line_start": 429,
+     "line_end": 429,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module sets it to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0027",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 846,
+   "doc_line_end": 846,
+   "claim_quote": "``%(batch_id)d`` - gets replaced by the 1-based sequence number of the batch.",
+   "claim": "%(batch_id)d is the 1-based number of the batch",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "kind": "source",
+     "quote": "params[\"batch_id\"] = slot.batch_id + 1 if slot is not None else 1",
+     "line_start": 1113,
+     "line_end": 1113,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The parameter starts at 1 and increments with the slot batch number.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0028",
+   "doc_path": "docs/topics/item-pipeline.rst",
+   "doc_line_start": 64,
+   "doc_line_end": 66,
+   "claim_quote": ":meth:`open_spider` and :meth:`close_spider` run concurrently on all enabled\nitem pipelines; only :meth:`process_item` follows the :setting:`ITEM_PIPELINES`\norder.",
+   "claim": "open_spider and close_spider run concurrently while process_item follows pipeline order",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "kind": "source",
+     "quote": "await asyncio.gather(*awaitables)",
+     "line_start": 129,
+     "line_end": 129,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "kind": "source",
+     "quote": "return await self._process_chain(\n            \"process_item\", item, add_spider=True, warn_deferred=True\n        )",
+     "line_start": 78,
+     "line_end": 80,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Open and close gather all pipelines at once, while items go through the ordered chain.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0029",
+   "doc_path": "docs/topics/items.rst",
+   "doc_line_start": 236,
+   "doc_line_end": 237,
+   "claim_quote": "The :class:`Field` class is just an alias to the built-in :class:`dict` class and\n    doesn't provide any extra functionality or attributes.",
+   "claim": "Field is just an alias of dict without extra functionality",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/item.py",
+     "kind": "source",
+     "quote": "class Field(dict[str, Any]):",
+     "line_start": 21,
+     "line_end": 21,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Field is a dict subclass whose only addition is its docstring.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0030",
+   "doc_path": "docs/topics/logging.rst",
+   "doc_line_start": 167,
+   "doc_line_end": 169,
+   "claim_quote": "If :setting:`LOG_FILE` is set, messages sent through the root logger will be\nredirected to a file named :setting:`LOG_FILE` with encoding\n:setting:`LOG_ENCODING`.",
+   "claim": "LOG_FILE output goes to a file with LOG_ENCODING encoding",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/utils/log.py",
+     "kind": "source",
+     "quote": "handler = logging.FileHandler(filename, mode=mode, encoding=encoding)",
+     "line_start": 254,
+     "line_end": 254,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The file handler is created with the configured file name, mode and encoding.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0031",
+   "doc_path": "docs/topics/logging.rst",
+   "doc_line_start": 173,
+   "doc_line_end": 173,
+   "claim_quote": ":setting:`LOG_ENABLED` is ``False``, there won't be any visible log output.",
+   "claim": "With LOG_ENABLED False there is no visible log output",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/utils/log.py",
+     "kind": "source",
+     "quote": "handler = logging.NullHandler()",
+     "line_start": 258,
+     "line_end": 258,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "When logging is disabled the root handler is a NullHandler.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0032",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 124,
+   "doc_line_end": 124,
+   "claim_quote": "By default, files are stored using an `SHA-1 hash`_ of their URLs for the file names.",
+   "claim": "Files are named with an SHA-1 hash of their URL by default",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/pipelines/files.py",
+     "kind": "source",
+     "quote": "media_guid = hashlib.sha1(request.url.encode()).hexdigest()  # noqa: S324",
+     "line_start": 946,
+     "line_end": 946,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "file_path builds the name from the SHA-1 of the request URL.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0033",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 553,
+   "doc_line_end": 553,
+   "claim_quote": "The default value for both settings is 90 days.",
+   "claim": "FILES_EXPIRES and IMAGES_EXPIRES default to 90 days",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/pipelines/files.py",
+     "kind": "source",
+     "quote": "EXPIRES: int = 90",
+     "line_start": 632,
+     "line_end": 632,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/pipelines/images.py",
+     "kind": "source",
+     "quote": "EXPIRES: int = 90",
+     "line_start": 49,
+     "line_end": 49,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Both pipeline classes define a 90-day default.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0034",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 692,
+   "doc_line_end": 693,
+   "claim_quote": "By default media pipelines ignore redirects, i.e. an HTTP redirection\nto a media file URL request will mean the media download is considered failed.",
+   "claim": "Media pipelines ignore redirects by default",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/pipelines/media.py",
+     "kind": "source",
+     "quote": "self.allow_redirects: bool = settings.getbool(\n            resolve(\"MEDIA_ALLOW_REDIRECTS\"), False\n        )",
+     "line_start": 118,
+     "line_end": 120,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "MEDIA_ALLOW_REDIRECTS defaults to False, and media requests get dont_redirect in that case.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0035",
+   "doc_path": "docs/topics/practices.rst",
+   "doc_line_start": 156,
+   "doc_line_end": 157,
+   "claim_quote": "With ``TWISTED_REACTOR_ENABLED=False`` you can use several instances of\n:class:`~scrapy.crawler.AsyncCrawlerProcess` in the same process:",
+   "claim": "Several AsyncCrawlerProcess instances can run in the same process without a reactor",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/AsyncCrawlerProcess/reactorless_two_processes.py",
+     "kind": "test",
+     "quote": "process1 = AsyncCrawlerProcess(settings={\"TWISTED_REACTOR_ENABLED\": False})\nprocess2 = AsyncCrawlerProcess(settings={\"TWISTED_REACTOR_ENABLED\": False})",
+     "line_start": 13,
+     "line_end": 14,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The test suite runs two such processes sequentially, each with its own event loop.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0036",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 697,
+   "doc_line_end": 699,
+   "claim_quote": "Scrapy sets the ``request`` attribute of that\n:exc:`~twisted.python.failure.Failure` object to the :class:`~scrapy.Request`\nobject being processed.",
+   "claim": "The Failure passed to an errback carries the request being processed",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/_scraper.py",
+     "kind": "source",
+     "quote": "cast(\"FailureWithRequest\", result).request = request",
+     "line_start": 352,
+     "line_end": 352,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "call_spider_async attaches the request to the failure before calling the errback.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0037",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 1217,
+   "doc_line_end": 1218,
+   "claim_quote": "Using the :class:`JsonRequest` will set the ``Content-Type`` header to ``application/json``\n   and ``Accept`` header to ``application/json, text/javascript, */*; q=0.01``",
+   "claim": "JsonRequest sets the Content-Type and Accept headers",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/http/request/json_request.py",
+     "kind": "source",
+     "quote": "self.headers.setdefault(\"Content-Type\", \"application/json\")",
+     "line_start": 37,
+     "line_end": 37,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/http/request/json_request.py",
+     "kind": "source",
+     "quote": "\"Accept\", \"application/json, text/javascript, */*; q=0.01\"",
+     "line_start": 39,
+     "line_end": 39,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Both headers are set as defaults in the JsonRequest constructor.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0038",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 1393,
+   "doc_line_end": 1395,
+   "claim_quote": "This attribute is currently only populated by the HTTP download\n        handlers, i.e. for ``http(s)`` responses. For other handlers,\n        :attr:`protocol` is always ``None``.",
+   "claim": "Response.protocol is only populated by HTTP handlers",
+   "class": "api",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "kind": "source",
+     "quote": "\"protocol\": \"FTP\",",
+     "line_start": 256,
+     "line_end": 256,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_downloader_handler_aioftp.py",
+     "kind": "test",
+     "quote": "assert response.protocol == \"FTP\"",
+     "line_start": 97,
+     "line_end": 97,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The aioftp download handler sets the protocol of FTP responses to FTP, and its tests assert it.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0039",
+   "doc_path": "docs/topics/scheduler.rst",
+   "doc_line_start": 18,
+   "doc_line_end": 19,
+   "claim_quote": "You can use your own custom scheduler class by supplying its full\nPython path in the :setting:`SCHEDULER` setting.",
+   "claim": "A custom scheduler class is chosen with the SCHEDULER setting",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/engine.py",
+     "kind": "source",
+     "quote": "scheduler_cls: type[BaseScheduler] = load_object(settings[\"SCHEDULER\"])",
+     "line_start": 257,
+     "line_end": 257,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The engine loads the scheduler class from that setting.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0040",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 118,
+   "doc_line_end": 120,
+   "claim_quote": "By default Scrapy does **not** verify the TLS certificate of HTTPS servers, as\ncontrolled by the :setting:`DOWNLOAD_VERIFY_CERTIFICATES` setting (default:\n``False``).",
+   "claim": "Server certificates are not verified by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "DOWNLOAD_VERIFY_CERTIFICATES = False",
+     "line_start": 352,
+     "line_end": 352,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module sets the option to False.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0041",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 231,
+   "doc_line_end": 233,
+   "claim_quote": "Scrapy enables the remote control HTTP server\n(:class:`scrapy.extensions.remote_control.RemoteControl`) by default\n(:setting:`REMOTE_CONTROL_ENABLED`).",
+   "claim": "The remote control HTTP server is enabled by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "REMOTE_CONTROL_ENABLED = True",
+     "line_start": 583,
+     "line_end": 583,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The setting defaults to True.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0042",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 270,
+   "doc_line_end": 272,
+   "claim_quote": "By default the console binds to ``127.0.0.1`` (:setting:`TELNETCONSOLE_HOST`)\nand is protected by a username (:setting:`TELNETCONSOLE_USERNAME`, default\n``scrapy``)",
+   "claim": "The telnet console binds to 127.0.0.1 with user scrapy by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "TELNETCONSOLE_HOST = \"127.0.0.1\"",
+     "line_start": 667,
+     "line_end": 667,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "TELNETCONSOLE_USERNAME = \"scrapy\"",
+     "line_start": 669,
+     "line_end": 669,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "Both defaults are defined as documented.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0043",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 683,
+   "doc_line_end": 686,
+   "claim_quote": "Default: ``16``\n\nThe maximum number of concurrent (i.e. simultaneous) requests that will be\nperformed by the Scrapy downloader.",
+   "claim": "CONCURRENT_REQUESTS defaults to 16",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "CONCURRENT_REQUESTS = 16",
+     "line_start": 291,
+     "line_end": 291,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines 16.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0044",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 698,
+   "doc_line_end": 701,
+   "claim_quote": "Default: ``1`` (:ref:`fallback <default-settings>`: ``8``)\n\nThe maximum number of concurrent (i.e. simultaneous) requests that will be\nperformed to any single domain.",
+   "claim": "CONCURRENT_REQUESTS_PER_DOMAIN is 1 in the project template, 8 by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "kind": "source",
+     "quote": "CONCURRENT_REQUESTS_PER_DOMAIN = 1",
+     "line_start": 26,
+     "line_end": 26,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "CONCURRENT_REQUESTS_PER_DOMAIN = 8",
+     "line_start": 292,
+     "line_end": 292,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The generated project settings set 1, while the built-in fallback is 8.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0045",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 716,
+   "doc_line_end": 719,
+   "claim_quote": "Default: ``240.0``\n\nHow long, in seconds, a connection is kept open for reuse after the response it\nwas serving is complete.",
+   "claim": "CONNECTION_KEEPALIVE_TIMEOUT defaults to 240 seconds",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "CONNECTION_KEEPALIVE_TIMEOUT = 240.0",
+     "line_start": 294,
+     "line_end": 294,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines 240.0.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0046",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1093,
+   "doc_line_end": 1095,
+   "claim_quote": "Default: ``1`` (:ref:`fallback <default-settings>`: ``0``)\n\nMinimum seconds to wait between 2 consecutive requests to the same domain.",
+   "claim": "DOWNLOAD_DELAY is 1 in the project template, 0 by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "kind": "source",
+     "quote": "DOWNLOAD_DELAY = 1",
+     "line_start": 27,
+     "line_end": 27,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "DOWNLOAD_DELAY = 0",
+     "line_start": 321,
+     "line_end": 321,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The project template sets 1 second while the built-in fallback is 0.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0047",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1307,
+   "doc_line_end": 1309,
+   "claim_quote": "Default: ``180``\n\nThe amount of time (in secs) that the downloader will wait before timing out.",
+   "claim": "DOWNLOAD_TIMEOUT defaults to 180 seconds",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "DOWNLOAD_TIMEOUT = 180  # 3mins",
+     "line_start": 347,
+     "line_end": 347,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines 180.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0048",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1824,
+   "doc_line_end": 1827,
+   "claim_quote": "Default: ``16384``\n\nMaximum `frame size`_, in bytes, that servers may send, between ``16384`` and\n``16777215``.",
+   "claim": "HTTP2_MAX_FRAME_SIZE defaults to 16384, with 16777215 as the upper bound",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "HTTP2_MAX_FRAME_SIZE = 16384",
+     "line_start": 461,
+     "line_end": 461,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default is as documented; the upper bound comes from the HTTP/2 protocol itself, which the handler feeds to h2.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0049",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2011,
+   "doc_line_end": 2013,
+   "claim_quote": "Default: ``'DEBUG'``\n\nMinimum level to log.",
+   "claim": "LOG_LEVEL defaults to DEBUG",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "LOG_LEVEL = \"DEBUG\"",
+     "line_start": 512,
+     "line_end": 512,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines DEBUG.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0050",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2222,
+   "doc_line_end": 2224,
+   "claim_quote": "Default: ``5_000_000``\n\nSoft limit (in bytes) on the total size of responses being kept in memory.",
+   "claim": "RESPONSE_MAX_ACTIVE_SIZE defaults to 5,000,000 bytes",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "RESPONSE_MAX_ACTIVE_SIZE = 5_000_000",
+     "line_start": 625,
+     "line_end": 625,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines 5_000_000.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0051",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2287,
+   "doc_line_end": 2289,
+   "claim_quote": "Default: ``True`` (:ref:`fallback <default-settings>`: ``False``)\n\nIf enabled, Scrapy will respect robots.txt policies.",
+   "claim": "ROBOTSTXT_OBEY is True in the project template, False by default",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "kind": "source",
+     "quote": "ROBOTSTXT_OBEY = True",
+     "line_start": 22,
+     "line_end": 22,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "ROBOTSTXT_OBEY = False",
+     "line_start": 612,
+     "line_end": 612,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The template enables it while the fallback is disabled.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0052",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2775,
+   "doc_line_end": 2777,
+   "claim_quote": "Default: ``\"Scrapy/VERSION (+https://scrapy.org)\"``\n\nThe default User-Agent to use when crawling, unless overridden.",
+   "claim": "USER_AGENT defaults to Scrapy/VERSION (+https://scrapy.org)",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "USER_AGENT = f\"Scrapy/{import_module('scrapy').__version__} (+https://scrapy.org)\"",
+     "line_start": 683,
+     "line_end": 683,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The value is built from the package version and the same suffix.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0053",
+   "doc_path": "docs/topics/shell.rst",
+   "doc_line_start": 25,
+   "doc_line_end": 26,
+   "claim_quote": "With the :ref:`ptpython <extras>` extra, the Scrapy shell will use ptpython_\ninstead of the :term:`REPL`.",
+   "claim": "ptpython is the first shell tried when available",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/utils/_shell.py",
+     "kind": "source",
+     "quote": "\"ptpython\": _embed_ptpython_shell,",
+     "line_start": 103,
+     "line_end": 103,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "ptpython is first in the default shell preference order, so it wins when installed.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0054",
+   "doc_path": "docs/topics/shell.rst",
+   "doc_line_start": 105,
+   "doc_line_end": 107,
+   "claim_quote": "``fetch(url[, redirect=True])`` - fetch a new response from the given URL\n    and update all related objects accordingly. You can optionally ask for HTTP\n    3xx redirections to not be followed by passing ``redirect=False``",
+   "claim": "The shell fetch shortcut can skip redirects with redirect=False",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/shell.py",
+     "kind": "source",
+     "quote": "redirect: bool = True,",
+     "line_start": 139,
+     "line_end": 139,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/shell.py",
+     "kind": "source",
+     "quote": "request.meta[\"dont_redirect\"] = True",
+     "line_start": 219,
+     "line_end": 219,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The fetch method takes the parameter and sets dont_redirect when it is False.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0055",
+   "doc_path": "docs/topics/signals.rst",
+   "doc_line_start": 486,
+   "doc_line_end": 487,
+   "claim_quote": "Raise :exc:`~scrapy.exceptions.IgnoreRequest` to drop a request before it\n    reaches the scheduler.",
+   "claim": "The request_scheduled signal can drop a request with IgnoreRequest",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/core/engine.py",
+     "kind": "source",
+     "quote": "for _, result in request_scheduled_result:\n            if isinstance(result, IgnoreRequest):\n                return",
+     "line_start": 675,
+     "line_end": 677,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The engine checks the signal handler results for IgnoreRequest and skips the scheduler when it finds one.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0056",
+   "doc_path": "docs/topics/spiders.rst",
+   "doc_line_start": 193,
+   "doc_line_end": 194,
+   "claim_quote": "Keep in mind that spider arguments are only strings. The spider will not do any\nparsing on its own.",
+   "claim": "Spider arguments reach the spider as strings",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/utils/conf.py",
+     "kind": "source",
+     "quote": "def arglist_to_dict(arglist: list[str]) -> dict[str, str]:",
+     "line_start": 67,
+     "line_end": 67,
+     "match": "exact"
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "kind": "source",
+     "quote": "return dict(x.split(\"=\", 1) for x in arglist)",
+     "line_start": 71,
+     "line_end": 71,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The -a NAME=VALUE arguments are split into a dictionary of strings.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0057",
+   "doc_path": "docs/topics/stats.rst",
+   "doc_line_start": 242,
+   "doc_line_end": 243,
+   "claim_quote": "``dupefilter/filtered``\n    Number of requests dropped as duplicates.",
+   "claim": "The dupefilter/filtered stat counts requests dropped as duplicates",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/dupefilters.py",
+     "kind": "source",
+     "quote": "spider.crawler.stats.inc_value(\"dupefilter/filtered\")",
+     "line_start": 176,
+     "line_end": 176,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "RFPDupeFilter increments that stat for every filtered request.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0058",
+   "doc_path": "docs/topics/stats.rst",
+   "doc_line_start": 721,
+   "doc_line_end": 722,
+   "claim_quote": "``robotstxt/forbidden``\n    Number of requests dropped for being disallowed by ``robots.txt``.",
+   "claim": "The robotstxt/forbidden stat counts requests disallowed by robots.txt",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "kind": "source",
+     "quote": "self._stats.inc_value(\"robotstxt/forbidden\")",
+     "line_start": 172,
+     "line_end": 172,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The robots middleware increments it exactly when it raises IgnoreRequest.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0059",
+   "doc_path": "docs/topics/telnetconsole.rst",
+   "doc_line_start": 203,
+   "doc_line_end": 205,
+   "claim_quote": "Default: ``[6023, 6073]``\n\nThe port range to use for the telnet console.",
+   "claim": "The telnet console port range defaults to [6023, 6073]",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "TELNETCONSOLE_PORT = [6023, 6073]",
+     "line_start": 668,
+     "line_end": 668,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines that range.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0060",
+   "doc_path": "docs/topics/telnetconsole.rst",
+   "doc_line_start": 226,
+   "doc_line_end": 228,
+   "claim_quote": "Default: ``'scrapy'``\n\nThe username used for the telnet console",
+   "claim": "The telnet console username defaults to scrapy",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "kind": "source",
+     "quote": "TELNETCONSOLE_USERNAME = \"scrapy\"",
+     "line_start": 669,
+     "line_end": 669,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The default settings module defines scrapy.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0061",
+   "doc_path": "docs/versioning.rst",
+   "doc_line_start": 10,
+   "doc_line_end": 10,
+   "claim_quote": "There are 3 numbers in a Scrapy version: *A.B.C*",
+   "claim": "A Scrapy version has three numbers",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/VERSION",
+     "kind": "other",
+     "quote": "2.20.0",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The version file contains a three-part version.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0062",
+   "doc_path": "SECURITY.md",
+   "doc_line_start": 5,
+   "doc_line_end": 7,
+   "claim_quote": "| Version | Supported          |\n| ------- | ------------------ |\n| 2.20.x     | :white_check_mark: |",
+   "claim": "Scrapy 2.20.x is a supported release",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "scrapy/VERSION",
+     "kind": "other",
+     "quote": "2.20.0",
+     "line_start": 1,
+     "line_end": 1,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "The repository version is 2.20.0, which is in the supported 2.20.x series.",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  }
+ ]
+}

@@ -1,0 +1,4319 @@
+{
+ "tool": "attest",
+ "generated_at": "2026-12-17T09:54:11.210Z",
+ "config": {
+  "model": "subq-savant-1.4",
+  "effort": "high",
+  "k": 8,
+  "chunk_lines": 60,
+  "overlap": 12,
+  "batch": 5,
+  "sample_size": 150,
+  "seed": 42,
+  "index": "BM25 over source+config+other files (docs and tests excluded), top-k chunks per claim, one model call per batch of claims"
+ },
+ "metrics": {
+  "sample": 60,
+  "sampled_contradicted": 1,
+  "sampled_supported": 59,
+  "contradictions_found_by_baseline": 0,
+  "contradiction_recall": 0,
+  "contradictions_called_supported": 0,
+  "contradictions_called_unverifiable": 1,
+  "supported_agreement": 0.5763,
+  "overall_agreement": 0.5667,
+  "baseline_false_contradictions": 0,
+  "baseline_missing": 4
+ },
+ "errors": [],
+ "rows": [
+  {
+   "id": "c0001",
+   "doc_path": "README.rst",
+   "doc_line_start": 35,
+   "claim": "Scrapy requires Python 3.11+",
+   "claim_quote": "It is cross-platform, and requires Python 3.11+.",
+   "class": "meta",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "pyproject.toml",
+     "quote": "requires-python = \">=3.11\"",
+     "line_start": 58,
+     "line_end": 58
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The project metadata declares requires-python >= 3.11 and lists Python 3.11 as a supported classifier.",
+   "retrieved": [
+    {
+     "path": "pyproject.toml",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 9.399
+    },
+    {
+     "path": "scrapy/utils/_versions.py",
+     "lineStart": 1,
+     "lineEnd": 40,
+     "score": 8.484
+    },
+    {
+     "path": "scrapy/utils/defer.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.066
+    },
+    {
+     "path": "extras/coverage-report.sh",
+     "lineStart": 1,
+     "lineEnd": 8,
+     "score": 7.951
+    },
+    {
+     "path": "pyproject.toml",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 7.683
+    },
+    {
+     "path": "scrapy/spidermiddlewares/referer.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.581
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.515
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 7.19
+    }
+   ]
+  },
+  {
+   "id": "c0002",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 85,
+   "claim": "HTTP proxy support is provided by the HTTP proxy downloader middleware",
+   "claim_quote": "Yes. Support for HTTP proxies is provided through the HTTP Proxy downloader\nmiddleware.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/downloadermiddlewares/httpproxy.py",
+     "quote": "class HttpProxyMiddleware:",
+     "line_start": 18,
+     "line_end": 18
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "\"scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware\": 750,",
+     "line_start": 377,
+     "line_end": 377
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "HttpProxyMiddleware is a downloader middleware and it is enabled in the default downloader middleware list.",
+   "retrieved": [
+    {
+     "path": "scrapy/downloadermiddlewares/httpproxy.py",
+     "lineStart": 49,
+     "lineEnd": 99,
+     "score": 17.329
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_httpx.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 16.113
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 14.859
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http2.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.407
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 13.951
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.647
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/httpproxy.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.395
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 13.389
+    }
+   ]
+  },
+  {
+   "id": "c0003",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 202,
+   "claim": "Offsite filter messages come from a default-enabled downloader middleware that filters requests outside the spider's domains",
+   "claim_quote": "Those messages are thrown by\n:class:`~scrapy.downloadermiddlewares.offsite.OffsiteMiddleware`, which is a\ndownloader middleware (enabled by default) whose purpose is to filter out\nrequests to domains outside the ones covered by the spider.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "quote": "Filter out requests for URLs outside the domains covered by the spider.",
+     "line_start": 21,
+     "line_end": 21
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "\"scrapy.downloadermiddlewares.offsite.OffsiteMiddleware\": 50,",
+     "line_start": 364,
+     "line_end": 364
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "OffsiteMiddleware is a downloader middleware that filters requests outside the spider's domains, and it is in DOWNLOADER_MIDDLEWARES_BASE, i.e. enabled by default.",
+   "retrieved": [
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 37.633
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 36.971
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "lineStart": 97,
+     "lineEnd": 135,
+     "score": 31.465
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 27.269
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 22.641
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 21.965
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 19.958
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 19.779
+    }
+   ]
+  },
+  {
+   "id": "c0004",
+   "doc_path": "docs/faq.rst",
+   "doc_line_start": 314,
+   "claim": "Raising CloseSpider from a callback stops the spider",
+   "claim_quote": "Raise the :exc:`~scrapy.exceptions.CloseSpider` exception from a callback.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/exceptions.py",
+     "quote": "Raised from a :ref:`spider callback <topics-spiders>`",
+     "line_start": 59,
+     "line_end": 59
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "quote": "if isinstance(exc, CloseSpider):",
+     "line_start": 405,
+     "line_end": 405
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "quote": "self.crawler.engine.close_spider_async(",
+     "line_start": 277,
+     "line_end": 277
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "CloseSpider is documented as requesting the spider to be closed, and the scraper handles it by calling engine.close_spider_async.",
+   "retrieved": [
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 18.216
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 16.411
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.429
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 13.021
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 289,
+     "lineEnd": 336,
+     "score": 12.576
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 769,
+     "lineEnd": 828,
+     "score": 12.317
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 12.287
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 12.158
+    }
+   ]
+  },
+  {
+   "id": "c0006",
+   "doc_path": "docs/topics/addons.rst",
+   "doc_line_start": 78,
+   "claim": "A NotConfigured raised by an add-on's update_settings skips that add-on",
+   "claim_quote": "If the ``update_settings`` method raises\n:exc:`scrapy.exceptions.NotConfigured`, the add-on will be skipped.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/_addons.py",
+     "quote": "addon.update_settings(settings)",
+     "line_start": 40,
+     "line_end": 40
+    },
+    {
+     "path": "scrapy/_addons.py",
+     "quote": "except NotConfigured as e:",
+     "line_start": 42,
+     "line_end": 42
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "In AddonManager.load_settings, update_settings runs before the addon is appended, and a NotConfigured exception is caught, so the addon is skipped (with a warning if it has a message).",
+   "retrieved": [
+    {
+     "path": "scrapy/_addons.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 20.288
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.287
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 12.451
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.883
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/jsonvalidation.py",
+     "lineStart": 1,
+     "lineEnd": 48,
+     "score": 10.175
+    },
+    {
+     "path": "scrapy/squeues.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 9.995
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 9.969
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_streaming.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 9.672
+    }
+   ]
+  },
+  {
+   "id": "c0007",
+   "doc_path": "docs/topics/api.rst",
+   "doc_line_start": 146,
+   "claim": "SETTINGS_PRIORITIES maps priority names to these values",
+   "claim_quote": "SETTINGS_PRIORITIES = {\n            \"default\": 0,\n            \"command\": 10,\n            \"addon\": 15,\n            \"project\": 20,\n            \"spider\": 30,\n            \"cmdline\": 40,\n        }",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/__init__.py",
+     "quote": "SETTINGS_PRIORITIES: dict[str, int] = {\n    \"default\": 0,\n    \"command\": 10,\n    \"addon\": 15,\n    \"project\": 20,\n    \"spider\": 30,\n    \"cmdline\": 40,\n}",
+     "line_start": 32,
+     "line_end": 39
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 23.856
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 577,
+     "lineEnd": 636,
+     "score": 17.018
+    },
+    {
+     "path": "scrapy/commands/check.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 16.547
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 529,
+     "lineEnd": 588,
+     "score": 15.28
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.098
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 13.47
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 11.838
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 11.367
+    }
+   ]
+  },
+  {
+   "id": "c0008",
+   "doc_path": "docs/topics/asyncio.rst",
+   "doc_line_start": 170,
+   "claim": "Without a reactor, the telnet console is disabled by default",
+   "claim_quote": ":setting:`TELNETCONSOLE_ENABLED` is set to ``False``.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/crawler.py",
+     "quote": "self.settings.set(\"TELNETCONSOLE_ENABLED\", False, priority=\"default\")",
+     "line_start": 301,
+     "line_end": 301
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 16.626
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.273
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 12.057
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 11.109
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.359
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 97,
+     "lineEnd": 155,
+     "score": 9.852
+    },
+    {
+     "path": "scrapy/utils/reactorless.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 9.381
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 9.338
+    }
+   ]
+  },
+  {
+   "id": "c0009",
+   "doc_path": "docs/topics/asyncio.rst",
+   "doc_line_start": 171,
+   "claim": "Without a reactor, the HTTP and HTTPS handlers default to AiohttpDownloadHandler",
+   "claim_quote": "The ``\"http\"`` and ``\"https\"`` keys in :setting:`DOWNLOAD_HANDLERS_BASE` are\n  set to ``\"scrapy.core.downloader.handlers._aiohttp.AiohttpDownloadHandler\"``.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/crawler.py",
+     "quote": "for scheme in (\"http\", \"https\"):\n            self.settings[\"DOWNLOAD_HANDLERS_BASE\"][scheme] = (\n                \"scrapy.core.downloader.handlers._aiohttp.AiohttpDownloadHandler\"\n            )",
+     "line_start": 302,
+     "line_end": 305
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/test.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 33.631
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 33.068
+    },
+    {
+     "path": "scrapy/utils/test.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 28.304
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 22.235
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http.py",
+     "lineStart": 1,
+     "lineEnd": 20,
+     "score": 16.951
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http2.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.37
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.527
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/uriuserinfo.py",
+     "lineStart": 1,
+     "lineEnd": 58,
+     "score": 13.44
+    }
+   ]
+  },
+  {
+   "id": "c0010",
+   "doc_path": "docs/topics/autothrottle.rst",
+   "doc_line_start": 67,
+   "claim": "The autothrottle delay stays between DOWNLOAD_DELAY and AUTOTHROTTLE_MAX_DELAY",
+   "claim_quote": "download delay can't become less than :setting:`DOWNLOAD_DELAY` or greater\n   than :setting:`AUTOTHROTTLE_MAX_DELAY`",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 19.104
+    },
+    {
+     "path": "scrapy/extensions/throttle.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.085
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 14.937
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 14.521
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 13.87
+    },
+    {
+     "path": "scrapy/extensions/throttle.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.73
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 12.433
+    },
+    {
+     "path": "extras/qpsclient.py",
+     "lineStart": 1,
+     "lineEnd": 53,
+     "score": 11.135
+    }
+   ]
+  },
+  {
+   "id": "c0011",
+   "doc_path": "docs/topics/autothrottle.rst",
+   "doc_line_start": 161,
+   "claim": "AUTOTHROTTLE_TARGET_CONCURRENCY defaults to 1.0",
+   "claim_quote": "Default: ``1.0``\n\nAverage number of requests Scrapy should be sending in parallel to remote\nwebsites.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 24.242
+    },
+    {
+     "path": "scrapy/linkextractors/lxmlhtml.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 7.301
+    },
+    {
+     "path": "scrapy/core/_http2/stream.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 7.101
+    },
+    {
+     "path": "scrapy/core/_http2/stream.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 6.749
+    },
+    {
+     "path": "scrapy/core/_http2/protocol.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 6.734
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 6.696
+    },
+    {
+     "path": "scrapy/core/_http2/protocol.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 6.51
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 6.347
+    }
+   ]
+  },
+  {
+   "id": "c0012",
+   "doc_path": "docs/topics/commands.rst",
+   "doc_line_start": 338,
+   "claim": "-O overwrites the output file while -o may append to it",
+   "claim_quote": "``--overwrite-output FILE`` or ``-O FILE``: dump scraped items into FILE,\n  overwriting any existing file.",
+   "class": "cli",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/commands/__init__.py",
+     "quote": "help=\"append scraped items to the end of FILE (use - for stdout),\"",
+     "line_start": 266,
+     "line_end": 266
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "quote": "help=\"dump scraped items into FILE, overwriting any existing file,\"",
+     "line_start": 274,
+     "line_end": 274
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "quote": "# -O unambiguously means overwriting, so it ignores FEED_MODE. -o\n# does not, because appending is not supported by every storage.",
+     "line_start": 215,
+     "line_end": 216
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The -o option is documented as appending to FILE, while -O overwrites; the CLI feed processing sets mode overwrite only for -O, letting -o follow the feed mode (append by default).",
+   "retrieved": [
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 33.107
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 17.262
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 193,
+     "lineEnd": 232,
+     "score": 16.286
+    },
+    {
+     "path": "scrapy/commands/genspider.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.547
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 13.985
+    },
+    {
+     "path": "scrapy/utils/_ftp.py",
+     "lineStart": 49,
+     "lineEnd": 84,
+     "score": 13.811
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 13.219
+    },
+    {
+     "path": "docs/utils/linkfix.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.238
+    }
+   ]
+  },
+  {
+   "id": "c0013",
+   "doc_path": "docs/topics/components.rst",
+   "doc_line_start": 7,
+   "claim": "A Scrapy component is a class built with build_from_crawler",
+   "claim_quote": "A Scrapy component is any class whose objects are built using\n:func:`~scrapy.utils.misc.build_from_crawler`.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show build_from_crawler being used for add-ons and download handlers, but none of them defines what a Scrapy component is, so the claim cannot be confirmed or refuted from the provided code.",
+   "retrieved": [
+    {
+     "path": "scrapy/http/response/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 13.129
+    },
+    {
+     "path": "scrapy/utils/defer.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 12.645
+    },
+    {
+     "path": "scrapy/utils/request.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.739
+    },
+    {
+     "path": "scrapy/_addons.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.652
+    },
+    {
+     "path": "scrapy/core/downloader/contextfactory.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.508
+    },
+    {
+     "path": "scrapy/utils/misc.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.381
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/s3.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.223
+    },
+    {
+     "path": "scrapy/utils/httpobj.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.076
+    }
+   ]
+  },
+  {
+   "id": "c0014",
+   "doc_path": "docs/topics/contracts.rst",
+   "doc_line_start": 17,
+   "claim": "Contracts are @-prefixed lines of the callback docstring",
+   "claim_quote": "Each contract is prefixed with an ``@`` and included in the docstring.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "quote": "if not line.startswith(\"@\"):\n                continue\n            m = re.match(r\"@(\\w+)\\s*(.*)\", line)",
+     "line_start": 202,
+     "line_end": 204
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "quote": "Lines that start with ``@`` but do not name a registered contract are\n        ignored",
+     "line_start": 190,
+     "line_end": 191
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "ContractsManager parses the callback docstring line by line, only considering lines starting with '@' that match a registered contract name.",
+   "retrieved": [
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 23.912
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.914
+    },
+    {
+     "path": "scrapy/contracts/default.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 17.3
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 17.28
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 14.48
+    },
+    {
+     "path": "pyproject.toml",
+     "lineStart": 433,
+     "lineEnd": 492,
+     "score": 12.675
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 10.884
+    },
+    {
+     "path": "pyproject.toml",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 10.417
+    }
+   ]
+  },
+  {
+   "id": "c0015",
+   "doc_path": "docs/topics/cookies.rst",
+   "doc_line_start": 104,
+   "claim": "COOKIES_ENABLED defaults to True",
+   "claim_quote": "Default: ``True``\n\nWhether to enable :class:`~scrapy.downloadermiddlewares.cookies.CookiesMiddleware`.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "quote": "# Disable cookies (enabled by default)\n#COOKIES_ENABLED = False",
+     "line_start": 29,
+     "line_end": 30
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The project settings template states cookies are enabled by default, and only shows how to disable them with COOKIES_ENABLED = False.",
+   "retrieved": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 15.699
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.997
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 12.528
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/cookies.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.814
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 11.359
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 10.949
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/jsonvalidation.py",
+     "lineStart": 1,
+     "lineEnd": 48,
+     "score": 10.732
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 10.105
+    }
+   ]
+  },
+  {
+   "id": "c0016",
+   "doc_path": "docs/topics/coroutines.rst",
+   "doc_line_start": 278,
+   "claim": "Awaiting a request sends it through downloader middlewares only",
+   "claim_quote": "Awaiting a request sends it and returns its response. Only downloader\nmiddlewares apply.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/core/engine.py",
+     "quote": "Only downloader middlewares are applied.",
+     "line_start": 714,
+     "line_end": 714
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "quote": "\"\"\"Return a Deferred which fires with a Response as result, only downloader middlewares are applied\"\"\"",
+     "line_start": 701,
+     "line_end": 701
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The engine's download methods, which handle awaiting a request, explicitly document that only downloader middlewares are applied.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 16.663
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 289,
+     "lineEnd": 336,
+     "score": 13.277
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.617
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 721,
+     "lineEnd": 780,
+     "score": 11.709
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 11.552
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.519
+    },
+    {
+     "path": "scrapy/signals.py",
+     "lineStart": 49,
+     "lineEnd": 65,
+     "score": 11.324
+    },
+    {
+     "path": "scrapy/spidermiddlewares/start.py",
+     "lineStart": 1,
+     "lineEnd": 32,
+     "score": 11.206
+    }
+   ]
+  },
+  {
+   "id": "c0017",
+   "doc_path": "docs/topics/coroutines.rst",
+   "doc_line_start": 286,
+   "claim": "A request can only be awaited when its callback and errback are unset, and awaiting sets callback to NO_CALLBACK",
+   "claim_quote": "You may only await a request while its *callback* and *errback* are unset;\nawaiting sets its *callback* to :func:`~scrapy.http.request.NO_CALLBACK`.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "quote": "if self.callback not in (None, NO_CALLBACK) or self.errback is not None:\n            raise ValueError(\n                \"Cannot await a Request that has a callback or an errback set\"\n            )",
+     "line_start": 457,
+     "line_end": 460
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "quote": "self.callback = NO_CALLBACK\n        return crawler.engine.download_async(self).__await__()",
+     "line_start": 467,
+     "line_end": 468
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The __await__ method raises ValueError when callback/errback are set and then assigns NO_CALLBACK to callback.",
+   "retrieved": [
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 433,
+     "lineEnd": 492,
+     "score": 26.967
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 22.368
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 19.972
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 193,
+     "lineEnd": 249,
+     "score": 18.91
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 18.508
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 18.035
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 529,
+     "lineEnd": 588,
+     "score": 17.727
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 17.181
+    }
+   ]
+  },
+  {
+   "id": "c0019",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 113,
+   "claim": "A download handler is made lazy through its lazy class attribute",
+   "claim_quote": "A download handler can be marked as \"lazy\" by setting its ``lazy`` class\nattribute to ``True``.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "quote": "lazy: bool\n    \"\"\"Whether to delay instantiation of the handler; see :ref:`lazy\n    <lazy-download-handlers>`.\"\"\"",
+     "line_start": 61,
+     "line_end": 63
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "quote": "if getattr(dhcls, \"lazy\", True):\n                    return None",
+     "line_start": 143,
+     "line_end": 144
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The protocol declares a lazy attribute and _load_handler skips instantiation when lazy is true.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 25.619
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 22.703
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 20.978
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 16.499
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 13.923
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/base.py",
+     "lineStart": 1,
+     "lineEnd": 32,
+     "score": 13.631
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 12.155
+    },
+    {
+     "path": "pyproject.toml",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 11.104
+    }
+   ]
+  },
+  {
+   "id": "c0020",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 325,
+   "claim": "The HTTP/2 handler serves https URLs",
+   "claim_quote": "This handler supports ``https://host/path`` URLs and uses the HTTP/2 protocol\nfor them.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The provided excerpts include HTTP/2 stream code but nothing showing which URL schemes the HTTP/2 handler is registered for.",
+   "retrieved": [
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.759
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 13.107
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 433,
+     "lineEnd": 492,
+     "score": 11.357
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.151
+    },
+    {
+     "path": "scrapy/core/_http2/stream.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 10.416
+    },
+    {
+     "path": "scrapy/utils/url.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 10.179
+    },
+    {
+     "path": "scrapy/utils/url.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 10.114
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 10.061
+    }
+   ]
+  },
+  {
+   "id": "c0021",
+   "doc_path": "docs/topics/download-handlers.rst",
+   "doc_line_start": 539,
+   "claim": "The aioftp handler cannot be used with FTP_PASSIVE_MODE disabled",
+   "claim_quote": "Only passive mode is supported: the handler cannot be used if\n    :setting:`FTP_PASSIVE_MODE` is ``False``",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "quote": "# aioftp only supports passive mode\n        if not crawler.settings.getbool(\"FTP_PASSIVE_MODE\"):\n            raise NotConfigured(\n                f\"{type(self).__name__} does not support disabling FTP_PASSIVE_MODE.\"\n            )",
+     "line_start": 104,
+     "line_end": 108
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The AioftpDownloadHandler constructor raises NotConfigured when FTP_PASSIVE_MODE is false.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 18.666
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_aioftp.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 18.153
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/ftp.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.116
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 13.214
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.558
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 10.827
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 10.151
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 10.103
+    }
+   ]
+  },
+  {
+   "id": "c0022",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 405,
+   "claim": "CsvItemExporter has these constructor parameters",
+   "claim_quote": "CsvItemExporter(file, include_headers_line=True, join_multivalued=',', errors=None, **kwargs)\n\n   Exports items in CSV format to the given file-like object.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/exporters.py",
+     "quote": "def __init__(\n        self,\n        file: BytesIO,\n        include_headers_line: bool = True,\n        join_multivalued: str = \",\",\n        errors: str | None = None,\n        **kwargs: Any,\n    ):",
+     "line_start": 309,
+     "line_end": 316
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The CsvItemExporter __init__ signature matches the documented parameters.",
+   "retrieved": [
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 31.22
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 21.316
+    },
+    {
+     "path": "scrapy/extensions/postprocessing.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 17.141
+    },
+    {
+     "path": "scrapy/utils/iterators.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 12.448
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.379
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 11.855
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 11.55
+    },
+    {
+     "path": "scrapy/extensions/postprocessing.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.448
+    }
+   ]
+  },
+  {
+   "id": "c0023",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 444,
+   "claim": "PickleItemExporter takes a protocol argument defaulting to 4",
+   "claim_quote": "PickleItemExporter(file, protocol=4, **kwargs)\n\n   Exports items in pickle format to the given file-like object.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/exporters.py",
+     "quote": "def __init__(self, file: BytesIO, protocol: int = 4, **kwargs: Any):",
+     "line_start": 402,
+     "line_end": 402
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The PickleItemExporter constructor in scrapy/exporters.py declares protocol: int = 4, matching the documented signature.",
+   "retrieved": [
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 29.685
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 15.379
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.124
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 11.7
+    },
+    {
+     "path": "scrapy/utils/_ftp.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.354
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 11.313
+    },
+    {
+     "path": "scrapy/squeues.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.062
+    },
+    {
+     "path": "scrapy/extensions/httpcache.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 10.907
+    }
+   ]
+  },
+  {
+   "id": "c0024",
+   "doc_path": "docs/topics/exporters.rst",
+   "doc_line_start": 490,
+   "claim": "JsonItemExporter writes all objects as a list of objects",
+   "claim_quote": "Exports items in JSON format to the specified file-like object, writing all\n   objects as a list of objects.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "None of the retrieved excerpts show the JsonItemExporter implementation, so its output structure cannot be checked.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/trackref.py",
+     "lineStart": 49,
+     "lineEnd": 91,
+     "score": 21.018
+    },
+    {
+     "path": "scrapy/extensions/postprocessing.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 18.247
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 16.038
+    },
+    {
+     "path": "scrapy/utils/misc.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 14.366
+    },
+    {
+     "path": "scrapy/signalmanager.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.214
+    },
+    {
+     "path": "scrapy/utils/misc.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 13.428
+    },
+    {
+     "path": "scrapy/http/response/__init__.py",
+     "lineStart": 337,
+     "lineEnd": 382,
+     "score": 12.592
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 1009,
+     "lineEnd": 1068,
+     "score": 12.07
+    }
+   ]
+  },
+  {
+   "id": "c0025",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 315,
+   "claim": "The standard output storage uses the stdout URI scheme",
+   "claim_quote": "URI scheme: ``stdout``\n-   Example URI: ``stdout:``",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "\"stdout\": \"scrapy.extensions.feedexport.StdoutFeedStorage\",",
+     "line_start": 438,
+     "line_end": 438
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default feed storage mapping registers the stdout scheme to StdoutFeedStorage, which the feedexport excerpt documents as the standard output backend.",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 19.162
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 1057,
+     "lineEnd": 1116,
+     "score": 17.618
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 1009,
+     "lineEnd": 1068,
+     "score": 16.297
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 15.13
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 13.652
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 13.565
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 721,
+     "lineEnd": 780,
+     "score": 12.926
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 193,
+     "lineEnd": 232,
+     "score": 12.803
+    }
+   ]
+  },
+  {
+   "id": "c0026",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 715,
+   "claim": "FEED_STORE_EMPTY defaults to True",
+   "claim_quote": "Default: ``True``\n\nWhether to export empty feeds (i.e. feeds with no items).",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "FEED_STORE_EMPTY = True",
+     "line_start": 429,
+     "line_end": 429
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default settings define FEED_STORE_EMPTY as True, and the feed options code reads it via settings.getbool(\"FEED_STORE_EMPTY\").",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 1009,
+     "lineEnd": 1068,
+     "score": 13.783
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 12.714
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 11.999
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.851
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 721,
+     "lineEnd": 780,
+     "score": 10.418
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 9.264
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 8.889
+    },
+    {
+     "path": "scrapy/commands/check.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 8.782
+    }
+   ]
+  },
+  {
+   "id": "c0027",
+   "doc_path": "docs/topics/feed-exports.rst",
+   "doc_line_start": 846,
+   "claim": "%(batch_id)d is the 1-based number of the batch",
+   "claim_quote": "``%(batch_id)d`` - gets replaced by the 1-based sequence number of the batch.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "quote": "batch_id=1,",
+     "line_start": 774,
+     "line_end": 774
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "quote": "batch_id=slot.batch_id + 1,",
+     "line_start": 1013,
+     "line_end": 1013
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The first batch is created with batch_id=1 and each following batch with the previous id plus one, i.e. a 1-based sequence number that is substituted into the URI template.",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 913,
+     "lineEnd": 972,
+     "score": 20.611
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 769,
+     "lineEnd": 828,
+     "score": 17.283
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 1009,
+     "lineEnd": 1068,
+     "score": 13.042
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 817,
+     "lineEnd": 876,
+     "score": 10.472
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 9.846
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 8.212
+    },
+    {
+     "path": "scrapy/contracts/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 7.687
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 577,
+     "lineEnd": 636,
+     "score": 7.596
+    }
+   ]
+  },
+  {
+   "id": "c0028",
+   "doc_path": "docs/topics/item-pipeline.rst",
+   "doc_line_start": 64,
+   "claim": "open_spider and close_spider run concurrently while process_item follows pipeline order",
+   "claim_quote": ":meth:`open_spider` and :meth:`close_spider` run concurrently on all enabled\nitem pipelines; only :meth:`process_item` follows the :setting:`ITEM_PIPELINES`\norder.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "quote": "dfds = [self._get_dfd(m) for m in methods]",
+     "line_start": 101,
+     "line_end": 101
+    },
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "quote": "\"process_item\", item, add_spider=True, warn_deferred=True",
+     "line_start": 79,
+     "line_end": 79
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "open_spider and close_spider methods are gathered into a DeferredList (all fired in parallel), while process_item goes through _process_chain, which follows pipeline order.",
+   "retrieved": [
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 30.857
+    },
+    {
+     "path": "scrapy/templates/project/module/pipelines.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 14,
+     "score": 25.684
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 21.534
+    },
+    {
+     "path": "scrapy/pipelines/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 18.674
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 18.1
+    },
+    {
+     "path": "scrapy/spiders/crawl.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 17.834
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 15.894
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 14.915
+    }
+   ]
+  },
+  {
+   "id": "c0029",
+   "doc_path": "docs/topics/items.rst",
+   "doc_line_start": 236,
+   "claim": "Field is just an alias of dict without extra functionality",
+   "claim_quote": "The :class:`Field` class is just an alias to the built-in :class:`dict` class and\n    doesn't provide any extra functionality or attributes.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/item.py",
+     "quote": "class Field(dict[str, Any]):",
+     "line_start": 21,
+     "line_end": 21
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "Field is a dict subclass whose body is only a docstring, so it adds no functionality or attributes beyond dict.",
+   "retrieved": [
+    {
+     "path": "scrapy/item.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.516
+    },
+    {
+     "path": "scrapy/item.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.474
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 12.864
+    },
+    {
+     "path": "docs/_ext/scrapyfixautodoc.py",
+     "lineStart": 1,
+     "lineEnd": 49,
+     "score": 11.348
+    },
+    {
+     "path": "scrapy/exporters.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 11.083
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 10.825
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 529,
+     "lineEnd": 588,
+     "score": 10.337
+    },
+    {
+     "path": "scrapy/item.py",
+     "lineStart": 97,
+     "lineEnd": 155,
+     "score": 10.326
+    }
+   ]
+  },
+  {
+   "id": "c0030",
+   "doc_path": "docs/topics/logging.rst",
+   "doc_line_start": 167,
+   "claim": "LOG_FILE output goes to a file with LOG_ENCODING encoding",
+   "claim_quote": "If :setting:`LOG_FILE` is set, messages sent through the root logger will be\nredirected to a file named :setting:`LOG_FILE` with encoding\n:setting:`LOG_ENCODING`.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/utils/log.py",
+     "quote": "handler = logging.FileHandler(filename, mode=mode, encoding=encoding)",
+     "line_start": 254,
+     "line_end": 254
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "When LOG_FILE is set, _get_handler creates a FileHandler with encoding taken from LOG_ENCODING.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 20.496
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 17.904
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 481,
+     "lineEnd": 540,
+     "score": 15.949
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 14.118
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 13.281
+    },
+    {
+     "path": "scrapy/_logging/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.189
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 12.662
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 12.348
+    }
+   ]
+  },
+  {
+   "id": "c0031",
+   "doc_path": "docs/topics/logging.rst",
+   "doc_line_start": 173,
+   "claim": "With LOG_ENABLED False there is no visible log output",
+   "claim_quote": ":setting:`LOG_ENABLED` is ``False``, there won't be any visible log output.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/utils/log.py",
+     "quote": "handler = logging.NullHandler()",
+     "line_start": 258,
+     "line_end": 258
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "With no LOG_FILE and LOG_ENABLED false, _get_handler falls back to a NullHandler, which emits no output.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 10.951
+    },
+    {
+     "path": "scrapy/core/_scraper.py",
+     "lineStart": 529,
+     "lineEnd": 585,
+     "score": 10.206
+    },
+    {
+     "path": "scrapy/commands/genspider.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 9.568
+    },
+    {
+     "path": "scrapy/commands/settings.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 9.441
+    },
+    {
+     "path": "extras/scrapy.1",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 9.328
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 9.31
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 9.055
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 9.006
+    }
+   ]
+  },
+  {
+   "id": "c0032",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 124,
+   "claim": "Files are named with an SHA-1 hash of their URL by default",
+   "claim_quote": "By default, files are stored using an `SHA-1 hash`_ of their URLs for the file names.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The retrieved excerpts do not show the file naming logic of the media pipeline; the SHA-1 usage shown is for request fingerprints, not stored file names.",
+   "retrieved": [
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.377
+    },
+    {
+     "path": "scrapy/utils/request.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 15.128
+    },
+    {
+     "path": "scrapy/link.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.279
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 12.747
+    },
+    {
+     "path": "scrapy/dupefilters.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 12.733
+    },
+    {
+     "path": "scrapy/link.py",
+     "lineStart": 49,
+     "lineEnd": 62,
+     "score": 11.961
+    },
+    {
+     "path": "scrapy/pqueues.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 11.15
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 11.087
+    }
+   ]
+  },
+  {
+   "id": "c0033",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 553,
+   "claim": "FILES_EXPIRES and IMAGES_EXPIRES default to 90 days",
+   "claim_quote": "The default value for both settings is 90 days.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show ImagesPipeline.EXPIRES = 90, but do not show the default value of FilesPipeline.EXPIRES used for FILES_EXPIRES.",
+   "retrieved": [
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 721,
+     "lineEnd": 757,
+     "score": 7.159
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 7.138
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 7.052
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 6.892
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 6.847
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 6.792
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 6.748
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 6.619
+    }
+   ]
+  },
+  {
+   "id": "c0034",
+   "doc_path": "docs/topics/media-pipeline.rst",
+   "doc_line_start": 692,
+   "claim": "Media pipelines ignore redirects by default",
+   "claim_quote": "By default media pipelines ignore redirects, i.e. an HTTP redirection\nto a media file URL request will mean the media download is considered failed.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts only mention MEDIA_ALLOW_REDIRECTS in a deprecation warning; they do not show its default or the default redirect handling.",
+   "retrieved": [
+    {
+     "path": "scrapy/pipelines/images.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 20.407
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 19.687
+    },
+    {
+     "path": "scrapy/pipelines/media.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 18.914
+    },
+    {
+     "path": "scrapy/pipelines/media.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 18.867
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 961,
+     "lineEnd": 976,
+     "score": 17.67
+    },
+    {
+     "path": "scrapy/pipelines/files.py",
+     "lineStart": 913,
+     "lineEnd": 972,
+     "score": 17.11
+    },
+    {
+     "path": "scrapy/pipelines/media.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 16.671
+    },
+    {
+     "path": "scrapy/commands/fetch.py",
+     "lineStart": 97,
+     "lineEnd": 121,
+     "score": 12.675
+    }
+   ]
+  },
+  {
+   "id": "c0035",
+   "doc_path": "docs/topics/practices.rst",
+   "doc_line_start": 156,
+   "claim": "Several AsyncCrawlerProcess instances can run in the same process without a reactor",
+   "claim_quote": "With ``TWISTED_REACTOR_ENABLED=False`` you can use several instances of\n:class:`~scrapy.crawler.AsyncCrawlerProcess` in the same process:",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/crawler.py",
+     "quote": "it doesn't affect other code, and each AsyncCrawlerProcess\n            # instance has its own loop.",
+     "line_start": 1132,
+     "line_end": 1133
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The code creates a separate event loop per AsyncCrawlerProcess instance when TWISTED_REACTOR_ENABLED is False and no reactor is installed.",
+   "retrieved": [
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 1105,
+     "lineEnd": 1164,
+     "score": 23.147
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 21.922
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 1057,
+     "lineEnd": 1116,
+     "score": 21.025
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 961,
+     "lineEnd": 1020,
+     "score": 17.278
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 1009,
+     "lineEnd": 1068,
+     "score": 16.112
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 577,
+     "lineEnd": 636,
+     "score": 14.555
+    },
+    {
+     "path": "scrapy/utils/test.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.92
+    },
+    {
+     "path": "scrapy/crawler.py",
+     "lineStart": 721,
+     "lineEnd": 780,
+     "score": 13.629
+    }
+   ]
+  },
+  {
+   "id": "c0036",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 697,
+   "claim": "The Failure passed to an errback carries the request being processed",
+   "claim_quote": "Scrapy sets the ``request`` attribute of that\n:exc:`~twisted.python.failure.Failure` object to the :class:`~scrapy.Request`\nobject being processed.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/utils/defer.py",
+     "quote": "A :class:`~twisted.python.failure.Failure` that has had a\n        *request* attribute attached, identifying the request whose\n        processing raised it.",
+     "line_start": 51,
+     "line_end": 53
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The FailureWithRequest protocol documents that the Failure carries a request attribute identifying the request being processed.",
+   "retrieved": [
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 21.08
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 20.201
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 19.951
+    },
+    {
+     "path": "scrapy/spidermiddlewares/base.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.364
+    },
+    {
+     "path": "scrapy/utils/defer.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 16.722
+    },
+    {
+     "path": "scrapy/utils/defer.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 16.665
+    },
+    {
+     "path": "scrapy/spidermiddlewares/base.py",
+     "lineStart": 97,
+     "lineEnd": 112,
+     "score": 16.656
+    },
+    {
+     "path": "scrapy/spiders/crawl.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 16.558
+    }
+   ]
+  },
+  {
+   "id": "c0037",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 1217,
+   "claim": "JsonRequest sets the Content-Type and Accept headers",
+   "claim_quote": "Using the :class:`JsonRequest` will set the ``Content-Type`` header to ``application/json``\n   and ``Accept`` header to ``application/json, text/javascript, */*; q=0.01``",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/http/request/json_request.py",
+     "quote": "self.headers.setdefault(\"Content-Type\", \"application/json\")\n        self.headers.setdefault(\n            \"Accept\", \"application/json, text/javascript, */*; q=0.01\"\n        )",
+     "line_start": 37,
+     "line_end": 40
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "JsonRequest.__init__ explicitly sets both headers to the documented values.",
+   "retrieved": [
+    {
+     "path": "scrapy/http/request/json_request.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 30.705
+    },
+    {
+     "path": "scrapy/responsetypes.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 26.34
+    },
+    {
+     "path": "scrapy/selector/unified.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 18.429
+    },
+    {
+     "path": "scrapy/responsetypes.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 18.22
+    },
+    {
+     "path": "extras/upgrade-ci-pins.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.842
+    },
+    {
+     "path": "scrapy/utils/request.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.319
+    },
+    {
+     "path": "scrapy/http/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 33,
+     "score": 17.09
+    },
+    {
+     "path": "scrapy/selector/unified.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 16.864
+    }
+   ]
+  },
+  {
+   "id": "c0038",
+   "doc_path": "docs/topics/request-response.rst",
+   "doc_line_start": 1393,
+   "claim": "Response.protocol is only populated by HTTP handlers",
+   "claim_quote": "This attribute is currently only populated by the HTTP download\n        handlers, i.e. for ``http(s)`` responses. For other handlers,\n        :attr:`protocol` is always ``None``.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "contradicted",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts include download-handler code but do not show where Response.protocol is assigned, so the claim cannot be checked from them.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 18.22
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 17.27
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.046
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.622
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 14.209
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/ftp.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.853
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.718
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/base.py",
+     "lineStart": 1,
+     "lineEnd": 32,
+     "score": 12.675
+    }
+   ]
+  },
+  {
+   "id": "c0039",
+   "doc_path": "docs/topics/scheduler.rst",
+   "doc_line_start": 18,
+   "claim": "A custom scheduler class is chosen with the SCHEDULER setting",
+   "claim_quote": "You can use your own custom scheduler class by supplying its full\nPython path in the :setting:`SCHEDULER` setting.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/core/engine.py",
+     "quote": "scheduler_cls: type[BaseScheduler] = load_object(settings[\"SCHEDULER\"])",
+     "line_start": 257,
+     "line_end": 257
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The engine loads the scheduler class from the SCHEDULER setting.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 17.156
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 15.424
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 14.484
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 14.305
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.976
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 12.962
+    },
+    {
+     "path": "scrapy/core/downloader/contextfactory.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 12.834
+    },
+    {
+     "path": "scrapy/pqueues.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 12.577
+    }
+   ]
+  },
+  {
+   "id": "c0040",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 118,
+   "claim": "Server certificates are not verified by default",
+   "claim_quote": "By default Scrapy does **not** verify the TLS certificate of HTTPS servers, as\ncontrolled by the :setting:`DOWNLOAD_VERIFY_CERTIFICATES` setting (default:\n``False``).",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "DOWNLOAD_VERIFY_CERTIFICATES = False",
+     "line_start": 352,
+     "line_end": 352
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default setting disables certificate verification.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/_ftp.py",
+     "lineStart": 49,
+     "lineEnd": 84,
+     "score": 15.08
+    },
+    {
+     "path": "scrapy/utils/_ftp.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 14.445
+    },
+    {
+     "path": "scrapy/core/downloader/tls.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.207
+    },
+    {
+     "path": "scrapy/utils/_ssl.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 13.958
+    },
+    {
+     "path": "scrapy/core/downloader/contextfactory.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 13.233
+    },
+    {
+     "path": "scrapy/core/downloader/contextfactory.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 12.439
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 10.902
+    },
+    {
+     "path": "extras/scrapy.1",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.842
+    }
+   ]
+  },
+  {
+   "id": "c0041",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 231,
+   "claim": "The remote control HTTP server is enabled by default",
+   "claim_quote": "Scrapy enables the remote control HTTP server\n(:class:`scrapy.extensions.remote_control.RemoteControl`) by default\n(:setting:`REMOTE_CONTROL_ENABLED`).",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "\"scrapy.extensions.remote_control.RemoteControl\": 0,",
+     "line_start": 407,
+     "line_end": 407
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "quote": "if not crawler.settings.getbool(\"REMOTE_CONTROL_ENABLED\"):",
+     "line_start": 100,
+     "line_end": 100
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The remote control extension is in the default EXTENSIONS_BASE and is only disabled when REMOTE_CONTROL_ENABLED is false.",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 21.15
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 20.149
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 18.591
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.688
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 14.606
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 14.5
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.879
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.584
+    }
+   ]
+  },
+  {
+   "id": "c0042",
+   "doc_path": "docs/topics/security.rst",
+   "doc_line_start": 270,
+   "claim": "The telnet console binds to 127.0.0.1 with user scrapy by default",
+   "claim_quote": "By default the console binds to ``127.0.0.1`` (:setting:`TELNETCONSOLE_HOST`)\nand is protected by a username (:setting:`TELNETCONSOLE_USERNAME`, default\n``scrapy``)",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "TELNETCONSOLE_HOST = \"127.0.0.1\"",
+     "line_start": 667,
+     "line_end": 667
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "TELNETCONSOLE_USERNAME = \"scrapy\"",
+     "line_start": 669,
+     "line_end": 669
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default settings show the telnet console host as 127.0.0.1 and username as scrapy.",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 19.883
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 97,
+     "lineEnd": 155,
+     "score": 16.683
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 16.062
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 14.427
+    },
+    {
+     "path": "extras/scrapy.1",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.997
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.144
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.871
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 10.259
+    }
+   ]
+  },
+  {
+   "id": "c0043",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 683,
+   "claim": "CONCURRENT_REQUESTS defaults to 16",
+   "claim_quote": "Default: ``16``\n\nThe maximum number of concurrent (i.e. simultaneous) requests that will be\nperformed by the Scrapy downloader.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts only show CONCURRENT_REQUESTS being read from settings (e.g. self.settings.getint(\"CONCURRENT_REQUESTS\")) and a commented-out \"#CONCURRENT_REQUESTS = 16\" line in the project template. No excerpt shows the actual default value, so the claim that it defaults to 16 cannot be confirmed or refuted from the provided code.",
+   "retrieved": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 11.514
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 10.48
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 8.973
+    },
+    {
+     "path": "extras/qpsclient.py",
+     "lineStart": 1,
+     "lineEnd": 53,
+     "score": 8.36
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_http.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.32
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.165
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 8.001
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 337,
+     "lineEnd": 349,
+     "score": 7.762
+    }
+   ]
+  },
+  {
+   "id": "c0044",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 698,
+   "claim": "CONCURRENT_REQUESTS_PER_DOMAIN is 1 in the project template, 8 by default",
+   "claim_quote": "Default: ``1`` (:ref:`fallback <default-settings>`: ``8``)\n\nThe maximum number of concurrent (i.e. simultaneous) requests that will be\nperformed to any single domain.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The project template excerpt does show \"CONCURRENT_REQUESTS_PER_DOMAIN = 1\", but no excerpt shows the library default value (default_settings.py is not among the retrieved excerpts), so the \"8 by default\" part of the claim cannot be verified.",
+   "retrieved": [
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 17.481
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 12.976
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 12.225
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 12.069
+    },
+    {
+     "path": "scrapy/commands/genspider.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.814
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.632
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 721,
+     "lineEnd": 757,
+     "score": 11.419
+    },
+    {
+     "path": "scrapy/utils/project.py",
+     "lineStart": 97,
+     "lineEnd": 142,
+     "score": 10.737
+    }
+   ]
+  },
+  {
+   "id": "c0045",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 716,
+   "claim": "CONNECTION_KEEPALIVE_TIMEOUT defaults to 240 seconds",
+   "claim_quote": "Default: ``240.0``\n\nHow long, in seconds, a connection is kept open for reuse after the response it\nwas serving is complete.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The only excerpt mentioning CONNECTION_KEEPALIVE_TIMEOUT is in scrapy/core/_http2/protocol.py, where it is read with crawler.settings.getfloat(\"CONNECTION_KEEPALIVE_TIMEOUT\"). The default value (claimed to be 240) is not shown in any provided excerpt.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/_http2/agent.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 10.395
+    },
+    {
+     "path": "scrapy/core/_http2/agent.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 10.354
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 433,
+     "lineEnd": 492,
+     "score": 8.57
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_streaming.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 8.189
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.801
+    },
+    {
+     "path": "scrapy/extensions/httpcache.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 7.581
+    },
+    {
+     "path": "scrapy/commands/complete.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.294
+    },
+    {
+     "path": "scrapy/core/_http2/protocol.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.185
+    }
+   ]
+  },
+  {
+   "id": "c0046",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1093,
+   "claim": "DOWNLOAD_DELAY is 1 in the project template, 0 by default",
+   "claim_quote": "Default: ``1`` (:ref:`fallback <default-settings>`: ``0``)\n\nMinimum seconds to wait between 2 consecutive requests to the same domain.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show DOWNLOAD_DELAY being read (self.settings.getfloat(\"DOWNLOAD_DELAY\")), but neither the project template value (1) nor the library default (0) appears in the retrieved excerpts, so the claim cannot be verified.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 15.073
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.946
+    },
+    {
+     "path": "scrapy/commands/genspider.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.356
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.072
+    },
+    {
+     "path": "scrapy/utils/project.py",
+     "lineStart": 97,
+     "lineEnd": 142,
+     "score": 10.737
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 721,
+     "lineEnd": 757,
+     "score": 10.689
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 10.214
+    },
+    {
+     "path": "scrapy/_logging/__init__.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.176
+    }
+   ]
+  },
+  {
+   "id": "c0047",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1307,
+   "claim": "DOWNLOAD_TIMEOUT defaults to 180 seconds",
+   "claim_quote": "Default: ``180``\n\nThe amount of time (in secs) that the downloader will wait before timing out.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "quote": "DOWNLOAD_TIMEOUT = 180  # 3mins",
+     "line_start": 347,
+     "line_end": 347
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default settings module sets DOWNLOAD_TIMEOUT to 180, matching the claim, and DownloadTimeoutMiddleware also defaults its timeout to 180.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 8.91
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/downloadtimeout.py",
+     "lineStart": 1,
+     "lineEnd": 42,
+     "score": 8.284
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.256
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 7.928
+    },
+    {
+     "path": "scrapy/settings/default_settings.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 7.686
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 433,
+     "lineEnd": 492,
+     "score": 7.6
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_streaming.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 7.428
+    },
+    {
+     "path": "scrapy/utils/defer.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.185
+    }
+   ]
+  },
+  {
+   "id": "c0048",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 1824,
+   "claim": "HTTP2_MAX_FRAME_SIZE defaults to 16384, with 16777215 as the upper bound",
+   "claim_quote": "Default: ``16384``\n\nMaximum `frame size`_, in bytes, that servers may send, between ``16384`` and\n``16777215``.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show HTTP/2 frame-size usage but not the HTTP2_MAX_FRAME_SIZE default or bounds.",
+   "retrieved": [
+    {
+     "path": "scrapy/core/_http2/stream.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 14.634
+    },
+    {
+     "path": "scrapy/core/_http2/stream.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 13.027
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 12.01
+    },
+    {
+     "path": "scrapy/core/_http2/protocol.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 9.708
+    },
+    {
+     "path": "scrapy/utils/_download_handlers.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 8.049
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.937
+    },
+    {
+     "path": "scrapy/contracts/default.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.764
+    },
+    {
+     "path": "scrapy/extensions/remote_control.py",
+     "lineStart": 337,
+     "lineEnd": 349,
+     "score": 7.762
+    }
+   ]
+  },
+  {
+   "id": "c0049",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2011,
+   "claim": "LOG_LEVEL defaults to DEBUG",
+   "claim_quote": "Default: ``'DEBUG'``\n\nMinimum level to log.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show logging configuration but not the default value of the LOG_LEVEL setting.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 15.509
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 12.514
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.897
+    },
+    {
+     "path": "scrapy/logformatter.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.231
+    },
+    {
+     "path": "scrapy/logformatter.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.075
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 10.993
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 10.785
+    },
+    {
+     "path": "scrapy/commands/__init__.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 10.466
+    }
+   ]
+  },
+  {
+   "id": "c0050",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2222,
+   "claim": "RESPONSE_MAX_ACTIVE_SIZE defaults to 5,000,000 bytes",
+   "claim_quote": "Default: ``5_000_000``\n\nSoft limit (in bytes) on the total size of responses being kept in memory.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts reference RESPONSE_MAX_ACTIVE_SIZE but do not show its default value.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/_download_handlers.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 15.874
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 337,
+     "lineEnd": 396,
+     "score": 15.567
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/http11.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 13.602
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 13.08
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 12.881
+    },
+    {
+     "path": "scrapy/utils/_download_handlers.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 11.687
+    },
+    {
+     "path": "scrapy/core/downloader/__init__.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 11.242
+    },
+    {
+     "path": "scrapy/utils/_datatypes.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.033
+    }
+   ]
+  },
+  {
+   "id": "c0051",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2287,
+   "claim": "ROBOTSTXT_OBEY is True in the project template, False by default",
+   "claim_quote": "Default: ``True`` (:ref:`fallback <default-settings>`: ``False``)\n\nIf enabled, Scrapy will respect robots.txt policies.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The template excerpt shows ROBOTSTXT_OBEY = True, but no excerpt shows the default setting value.",
+   "retrieved": [
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 31.118
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 24.208
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 22.859
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 16.418
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 15.069
+    },
+    {
+     "path": "scrapy/settings/__init__.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 13.573
+    },
+    {
+     "path": "scrapy/spidermiddlewares/referer.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 13.316
+    },
+    {
+     "path": "scrapy/utils/project.py",
+     "lineStart": 97,
+     "lineEnd": 142,
+     "score": 12.888
+    }
+   ]
+  },
+  {
+   "id": "c0052",
+   "doc_path": "docs/topics/settings.rst",
+   "doc_line_start": 2775,
+   "claim": "USER_AGENT defaults to Scrapy/VERSION (+https://scrapy.org)",
+   "claim_quote": "Default: ``\"Scrapy/VERSION (+https://scrapy.org)\"``\n\nThe default User-Agent to use when crawling, unless overridden.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "The excerpts show USER_AGENT usage but not its default setting value.",
+   "retrieved": [
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 21.488
+    },
+    {
+     "path": "docs/_templates/layout.html",
+     "lineStart": 1,
+     "lineEnd": 24,
+     "score": 20.151
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/useragent.py",
+     "lineStart": 1,
+     "lineEnd": 41,
+     "score": 18.561
+    },
+    {
+     "path": "CITATION.cff",
+     "lineStart": 1,
+     "lineEnd": 7,
+     "score": 16.137
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.888
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 15.821
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.612
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.052
+    }
+   ]
+  },
+  {
+   "id": "c0053",
+   "doc_path": "docs/topics/shell.rst",
+   "doc_line_start": 25,
+   "claim": "ptpython is the first shell tried when available",
+   "claim_quote": "With the :ref:`ptpython <extras>` extra, the Scrapy shell will use ptpython_\ninstead of the :term:`REPL`.",
+   "class": "cli",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/utils/_shell.py",
+     "quote": "DEFAULT_PYTHON_SHELLS: KnownShellsT = {\n    \"ptpython\": _embed_ptpython_shell,",
+     "line_start": 102,
+     "line_end": 103
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "The default shell mapping lists ptpython first, and get_shell_embed_func tries shells in that order.",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/_shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 24.334
+    },
+    {
+     "path": "scrapy/utils/_shell.py",
+     "lineStart": 97,
+     "lineEnd": 148,
+     "score": 18.929
+    },
+    {
+     "path": "tox.ini",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 16.135
+    },
+    {
+     "path": "pyproject.toml",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.788
+    },
+    {
+     "path": "tox.ini",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.68
+    },
+    {
+     "path": "scrapy/commands/shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.082
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 10.225
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.055
+    }
+   ]
+  },
+  {
+   "id": "c0054",
+   "doc_path": "docs/topics/shell.rst",
+   "doc_line_start": 105,
+   "claim": "The shell fetch shortcut can skip redirects with redirect=False",
+   "claim_quote": "``fetch(url[, redirect=True])`` - fetch a new response from the given URL\n    and update all related objects accordingly. You can optionally ask for HTTP\n    3xx redirections to not be followed by passing ``redirect=False``",
+   "class": "cli",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "missing",
+   "raw_baseline_verdict": null,
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": null,
+   "retrieved": [
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 35.569
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 26.683
+    },
+    {
+     "path": "scrapy/commands/shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 24.419
+    },
+    {
+     "path": "scrapy/commands/fetch.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 22.885
+    },
+    {
+     "path": "scrapy/utils/url.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 22.845
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 193,
+     "lineEnd": 252,
+     "score": 22.569
+    },
+    {
+     "path": "scrapy/commands/fetch.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 20.744
+    },
+    {
+     "path": "scrapy/shell.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 20.313
+    }
+   ]
+  },
+  {
+   "id": "c0055",
+   "doc_path": "docs/topics/signals.rst",
+   "doc_line_start": 486,
+   "claim": "The request_scheduled signal can drop a request with IgnoreRequest",
+   "claim_quote": "Raise :exc:`~scrapy.exceptions.IgnoreRequest` to drop a request before it\n    reaches the scheduler.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "missing",
+   "raw_baseline_verdict": null,
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": null,
+   "retrieved": [
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 28.559
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 15.909
+    },
+    {
+     "path": "scrapy/exceptions.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.809
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 625,
+     "lineEnd": 684,
+     "score": 14.854
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.093
+    },
+    {
+     "path": "scrapy/core/downloader/_middleware.py",
+     "lineStart": 289,
+     "lineEnd": 336,
+     "score": 13.298
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 673,
+     "lineEnd": 732,
+     "score": 11.675
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 769,
+     "lineEnd": 828,
+     "score": 10.836
+    }
+   ]
+  },
+  {
+   "id": "c0056",
+   "doc_path": "docs/topics/spiders.rst",
+   "doc_line_start": 193,
+   "claim": "Spider arguments reach the spider as strings",
+   "claim_quote": "Keep in mind that spider arguments are only strings. The spider will not do any\nparsing on its own.",
+   "class": "api",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "missing",
+   "raw_baseline_verdict": null,
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": null,
+   "retrieved": [
+    {
+     "path": "scrapy/spiders/feed.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.42
+    },
+    {
+     "path": "scrapy/spiders/feed.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.305
+    },
+    {
+     "path": "scrapy/spiders/__init__.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 11.287
+    },
+    {
+     "path": "scrapy/utils/_httpstatus.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 9.634
+    },
+    {
+     "path": "scrapy/utils/httpobj.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.687
+    },
+    {
+     "path": "scrapy/spiders/crawl.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 8.66
+    },
+    {
+     "path": "scrapy/utils/_signal.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 8.542
+    },
+    {
+     "path": "scrapy/utils/_signal.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 8.514
+    }
+   ]
+  },
+  {
+   "id": "c0057",
+   "doc_path": "docs/topics/stats.rst",
+   "doc_line_start": 242,
+   "claim": "The dupefilter/filtered stat counts requests dropped as duplicates",
+   "claim_quote": "``dupefilter/filtered``\n    Number of requests dropped as duplicates.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "missing",
+   "raw_baseline_verdict": null,
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": null,
+   "retrieved": [
+    {
+     "path": "scrapy/dupefilters.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 23.386
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 385,
+     "lineEnd": 444,
+     "score": 17.698
+    },
+    {
+     "path": "scrapy/core/engine.py",
+     "lineStart": 913,
+     "lineEnd": 972,
+     "score": 14.661
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 12.875
+    },
+    {
+     "path": "scrapy/http/request/__init__.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 12.578
+    },
+    {
+     "path": "scrapy/core/scheduler.py",
+     "lineStart": 289,
+     "lineEnd": 348,
+     "score": 10.762
+    },
+    {
+     "path": "scrapy/dupefilters.py",
+     "lineStart": 193,
+     "lineEnd": 245,
+     "score": 10.742
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/offsite.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.406
+    }
+   ]
+  },
+  {
+   "id": "c0058",
+   "doc_path": "docs/topics/stats.rst",
+   "doc_line_start": 721,
+   "claim": "The robotstxt/forbidden stat counts requests disallowed by robots.txt",
+   "claim_quote": "``robotstxt/forbidden``\n    Number of requests dropped for being disallowed by ``robots.txt``.",
+   "class": "behavior",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "supported",
+   "raw_baseline_verdict": "supported",
+   "agreement": true,
+   "baseline_evidence": [
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "quote": "self._stats.inc_value(\"robotstxt/forbidden\")",
+     "line_start": 172,
+     "line_end": 172
+    }
+   ],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 30.089
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 28.954
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 22.486
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 241,
+     "lineEnd": 300,
+     "score": 22.011
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 19.53
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 19.518
+    },
+    {
+     "path": "scrapy/downloadermiddlewares/robotstxt.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 19.176
+    },
+    {
+     "path": "scrapy/spiders/sitemap.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 14.417
+    }
+   ]
+  },
+  {
+   "id": "c0059",
+   "doc_path": "docs/topics/telnetconsole.rst",
+   "doc_line_start": 203,
+   "claim": "The telnet console port range defaults to [6023, 6073]",
+   "claim_quote": "Default: ``[6023, 6073]``\n\nThe port range to use for the telnet console.",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 97,
+     "lineEnd": 155,
+     "score": 21.683
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 16.967
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 15.489
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.266
+    },
+    {
+     "path": "scrapy/utils/reactor.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 12.764
+    },
+    {
+     "path": "scrapy/commands/shell.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 11.345
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_http.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 10.029
+    },
+    {
+     "path": "scrapy/utils/_benchserver.py",
+     "lineStart": 1,
+     "lineEnd": 57,
+     "score": 9.028
+    }
+   ]
+  },
+  {
+   "id": "c0060",
+   "doc_path": "docs/topics/telnetconsole.rst",
+   "doc_line_start": 226,
+   "claim": "The telnet console username defaults to scrapy",
+   "claim_quote": "Default: ``'scrapy'``\n\nThe username used for the telnet console",
+   "class": "config",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 97,
+     "lineEnd": 155,
+     "score": 22.347
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 16.022
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 15.028
+    },
+    {
+     "path": "scrapy/extensions/telnet.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 13.878
+    },
+    {
+     "path": "scrapy/core/downloader/handlers/_base_http.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 11.057
+    },
+    {
+     "path": "scrapy/utils/_secrets.py",
+     "lineStart": 49,
+     "lineEnd": 79,
+     "score": 10.121
+    },
+    {
+     "path": "scrapy/utils/log.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 9.134
+    },
+    {
+     "path": "scrapy/templates/project/module/settings.py.tmpl",
+     "lineStart": 49,
+     "lineEnd": 90,
+     "score": 9.043
+    }
+   ]
+  },
+  {
+   "id": "c0061",
+   "doc_path": "docs/versioning.rst",
+   "doc_line_start": 10,
+   "claim": "A Scrapy version has three numbers",
+   "claim_quote": "There are 3 numbers in a Scrapy version: *A.B.C*",
+   "class": "meta",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.95
+    },
+    {
+     "path": "scrapy/commands/startproject.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 7.434
+    },
+    {
+     "path": "scrapy/commands/startproject.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.134
+    },
+    {
+     "path": "extras/github-release-notes.py",
+     "lineStart": 1,
+     "lineEnd": 34,
+     "score": 6.753
+    },
+    {
+     "path": "scrapy/utils/_deps_compat.py",
+     "lineStart": 1,
+     "lineEnd": 27,
+     "score": 6.624
+    },
+    {
+     "path": "scrapy/utils/_versions.py",
+     "lineStart": 1,
+     "lineEnd": 40,
+     "score": 6.523
+    },
+    {
+     "path": "scrapy/utils/conf.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 6.517
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 6.472
+    }
+   ]
+  },
+  {
+   "id": "c0062",
+   "doc_path": "SECURITY.md",
+   "doc_line_start": 5,
+   "claim": "Scrapy 2.20.x is a supported release",
+   "claim_quote": "| Version | Supported          |\n| ------- | ------------------ |\n| 2.20.x     | :white_check_mark: |",
+   "class": "meta",
+   "severity": "minor",
+   "full_verdict": "supported",
+   "baseline_verdict": "unverifiable",
+   "raw_baseline_verdict": "unverifiable",
+   "agreement": false,
+   "baseline_evidence": [],
+   "rejected_evidence": [],
+   "baseline_rationale": "",
+   "retrieved": [
+    {
+     "path": "extras/github-release-notes.py",
+     "lineStart": 1,
+     "lineEnd": 34,
+     "score": 8.937
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 8.072
+    },
+    {
+     "path": "scrapy/extensions/feedexport.py",
+     "lineStart": 97,
+     "lineEnd": 156,
+     "score": 7.375
+    },
+    {
+     "path": "docs/conf.py",
+     "lineStart": 49,
+     "lineEnd": 108,
+     "score": 7.232
+    },
+    {
+     "path": "scrapy/utils/deprecate.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.14
+    },
+    {
+     "path": "extras/pre-bump.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 7.035
+    },
+    {
+     "path": "scrapy/extensions/httpcache.py",
+     "lineStart": 1,
+     "lineEnd": 60,
+     "score": 6.762
+    },
+    {
+     "path": "scrapy/utils/_ssl.py",
+     "lineStart": 145,
+     "lineEnd": 204,
+     "score": 6.706
+    }
+   ]
+  }
+ ]
+}

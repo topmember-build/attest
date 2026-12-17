@@ -1,0 +1,2538 @@
+{
+  "claims": [
+    {
+      "claim": "Requests supports Python 3.10 and later.",
+      "claim_quote": "Requests officially supports Python 3.10+.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "README.md",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "requires-python = \">=3.10\""
+        },
+        {
+          "path": "setup.py",
+          "quote": "if sys.version_info < (3, 10):  # noqa: UP036"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Keep-alive and HTTP connection pooling are automatic.",
+      "claim_quote": "are 100% automatic, thanks to `urllib3 <https://github.com/urllib3/urllib3>`_.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/index.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "\"Connection\": \"keep-alive\","
+        },
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "from urllib3.poolmanager import PoolManager, proxy_from_url"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests handles query-string encoding and form-encoding of POST data for the user.",
+      "claim_quote": "There's no need to manually add query strings to your\nURLs, or to form-encode your POST data.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/index.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "enc_params = self._encode_params(params)"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "return urlencode(result, doseq=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "All Requests functionality is accessible through the seven listed methods.",
+      "claim_quote": "All of Requests' functionality can be accessed by these 7 methods.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/__init__.py",
+          "quote": "from .api import delete, get, head, options, patch, post, put, request"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The main API methods return Response objects.",
+      "claim_quote": "They all return an instance of the :class:`Response <Response>` object.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/api.py",
+          "quote": ") -> Response:"
+        },
+        {
+          "path": "src/requests/api.py",
+          "quote": "from .models import Response"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.json is a callable method, not a property.",
+      "claim_quote": "``Response.json`` is now a callable and not a property of a response.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "def json(self, **kwargs: Any) -> Any:"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Session objects no longer take constructor parameters.",
+      "claim_quote": "The ``Session`` API has changed. Sessions objects no longer take parameters.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "def __init__(self) -> None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The only remaining request hook is response.",
+      "claim_quote": "All request hooks have been removed except 'response'.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "HOOKS: list[str] = [\"response\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The config parameter was removed from the request methods.",
+      "claim_quote": "The ``config`` parameter to the requests method has been removed.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/api.py",
+          "quote": "method: str, url: _t.UriType, **kwargs: Unpack[_t.RequestKwargs]"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An invalid URL escape sequence raises a RequestException subclass rather than ValueError.",
+      "claim_quote": "an invalid URL escape sequence now raises a subclass of ``RequestException`` rather than a ``ValueError``",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "raise InvalidURL(f\"Invalid percent-escape sequence: '{h}'\")"
+        },
+        {
+          "path": "src/requests/exceptions.py",
+          "quote": "class InvalidURL(RequestException, ValueError):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Header keys are converted to native strings.",
+      "claim_quote": "Keys in the ``headers`` dictionary are now native strings on all Python versions",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/api.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.headers[to_native_string(name)] = value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests automatically decompresses gzip-encoded responses.",
+      "claim_quote": "Requests automatically decompresses gzip-encoded responses",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/community/faq.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "yield from self.raw.stream(chunk_size, decode_content=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Brotli-encoded responses are decoded when brotli or brotlicffi is installed.",
+      "claim_quote": "When either the `brotli <https://pypi.org/project/Brotli/>`_ or `brotlicffi <https://pypi.org/project/brotlicffi/>`_\npackage is installed, requests also decodes Brotli-encoded responses.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/community/faq.rst",
+      "evidence": [],
+      "rationale": "Brotli decoding is delegated to urllib3; the repository contains no direct implementation or test evidence.",
+      "severity": "major",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "Requests supports all officially supported Python versions and recent PyPy releases.",
+      "claim_quote": "Requests supports all `officially supported versions of Python <https://devguide.python.org/versions/>`_\nand recent releases of PyPy.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/community/faq.rst",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "\"Programming Language :: Python :: 3.15\","
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "\"Programming Language :: Python :: Implementation :: PyPy\","
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests no longer supports Python 2.7 as of 2.28.0.",
+      "claim_quote": "As of Requests 2.28.0, Requests no longer supports Python 2.7.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/community/faq.rst",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "requires-python = \">=3.10\""
+        },
+        {
+          "path": "setup.py",
+          "quote": "if sys.version_info < (3, 10):  # noqa: UP036"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Documentation files are kept in the docs directory.",
+      "claim_quote": "The documentation files live in the ``docs/`` directory of the codebase.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/dev/contributing.rst",
+      "evidence": [
+        {
+          "path": ".readthedocs.yaml",
+          "quote": "configuration: docs/conf.py"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Documentation is written in reStructuredText and built with Sphinx.",
+      "claim_quote": "They're written in `reStructuredText`_, and use `Sphinx`_ to generate the full suite of\ndocumentation.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/dev/contributing.rst",
+      "evidence": [
+        {
+          "path": "docs/requirements.txt",
+          "quote": "Sphinx==7.2.6"
+        },
+        {
+          "path": "docs/conf.py",
+          "quote": "source_suffix = \".rst\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Formatting requirements are configured in .pre-commit-config.yaml at the repository root.",
+      "claim_quote": "You can find the full list of formatting requirements specified in the\n`.pre-commit-config.yaml`_ at the top level directory of Requests.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/dev/contributing.rst",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "quote": "repos:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests uses a collection of tools to keep code style consistent.",
+      "claim_quote": "Requests uses a collection of tools to ensure the code base has a consistent\nstyle as it grows.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/dev/contributing.rst",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "quote": "- id: ruff-check"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "quote": "- id: ruff-format"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A Session persists parameters across requests.",
+      "claim_quote": "The Session object allows you to persist certain parameters across\nrequests.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "params=merge_setting(request.params, self.params),"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A Session persists cookies across all requests made through it.",
+      "claim_quote": "It also persists cookies across all requests made from the\nSession instance",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "cookies=merged_cookies,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Repeated requests to the same host reuse the underlying TCP connection.",
+      "claim_quote": "if you're making several requests to the same host, the underlying TCP\nconnection will be reused",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "num_pools=connections,"
+        },
+        {
+          "path": "src/requests/utils.py",
+          "quote": "\"Connection\": \"keep-alive\","
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Method-level parameters override session parameters.",
+      "claim_quote": "The method-level parameters override session\nparameters.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "merged_setting.update(to_key_val_list(request_setting))"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Method-level parameters are not persisted on the Session.",
+      "claim_quote": "method-level parameters will *not* be persisted across\nrequests, even if using a session.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "tests/test_requests.py",
+          "quote": "assert not s.cookies"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Sessions can be used as context managers.",
+      "claim_quote": "Sessions can also be used as context managers",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "def __enter__(self) -> Self:"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "def __exit__(self, *args: Any) -> None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Exiting a Session context manager closes the session.",
+      "claim_quote": "This will make sure the session is closed as soon as the ``with`` block is\nexited",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.close()"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Setting a method-level dict value to None omits that key.",
+      "claim_quote": "you simply set that key's value to ``None`` in the method-level\nparameter. It will automatically be omitted.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "none_keys = [k for (k, v) in merged_setting.items() if v is None]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.request is the PreparedRequest that was sent.",
+      "claim_quote": "the ``request`` attribute is actually the\n``PreparedRequest`` that was used.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "response.request = req"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Session.prepare_request applies session state to a Request.",
+      "claim_quote": "replace the call to :meth:`Request.prepare()\n<requests.Request.prepare>` with a call to\n:meth:`Session.prepare_request() <requests.Session.prepare_request>`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "auth=merge_setting(auth, self.auth),"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "SSL verification is enabled by default.",
+      "claim_quote": "By default, SSL verification is enabled",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.verify = True"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests raises SSLError when it cannot verify a certificate.",
+      "claim_quote": "Requests will throw a SSLError if\nit's unable to verify the certificate",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "raise SSLError(e, request=request)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "verify accepts a path to a CA bundle file or a directory of trusted CA certificates.",
+      "claim_quote": "You can pass ``verify`` the path to a CA_BUNDLE file or directory with certificates of trusted CAs",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "pool_kwargs[\"ca_certs\"] = verify"
+        },
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "pool_kwargs[\"ca_cert_dir\"] = verify"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A verify directory must be processed with OpenSSL's c_rehash utility.",
+      "claim_quote": "If ``verify`` is set to a path to a directory, the directory must have been processed using\nthe ``c_rehash`` utility supplied with OpenSSL.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [],
+      "rationale": "This describes OpenSSL/urllib3's handling of hashed certificate directories, not something implemented or tested in this repository.",
+      "severity": "minor",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "REQUESTS_CA_BUNDLE can specify the trusted CA list.",
+      "claim_quote": "This list of trusted CAs can also be specified through the ``REQUESTS_CA_BUNDLE`` environment variable.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "os.environ.get(\"REQUESTS_CA_BUNDLE\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "CURL_CA_BUNDLE is used when REQUESTS_CA_BUNDLE is not set.",
+      "claim_quote": "If ``REQUESTS_CA_BUNDLE`` is not set, ``CURL_CA_BUNDLE`` will be used as fallback.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "or os.environ.get(\"CURL_CA_BUNDLE\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The default verify value is True.",
+      "claim_quote": "By default, ``verify`` is set to True. Option ``verify`` only applies to host certs.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.verify = True"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "verify applies only to host certificates, not client certificates.",
+      "claim_quote": "Option ``verify`` only applies to host certs.",
+      "class": "behavior",
+      "confidence": "medium",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "if url.lower().startswith(\"https\") and verify:"
+        },
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "if cert:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A wrong certificate path or invalid certificate produces SSLError.",
+      "claim_quote": "If you specify a wrong path or an invalid cert, you'll get a SSLError",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "raise OSError("
+        },
+        {
+          "path": "tests/test_requests.py",
+          "quote": "with pytest.raises(IOError) as e:"
+        }
+      ],
+      "rationale": "The adapter raises OSError/IOError for a missing certificate or key file, and the test suite asserts IOError rather than SSLError.",
+      "severity": "major",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "Requests does not support encrypted private keys.",
+      "claim_quote": "Currently, Requests does not support using encrypted keys.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [],
+      "rationale": "Key handling is delegated to the SSL stack; no code or test in the repository establishes this restriction.",
+      "severity": "minor",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "Requests uses certificates from certifi.",
+      "claim_quote": "Requests uses certificates from the package `certifi`_.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/certs.py",
+          "quote": "from certifi import where"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "\"certifi>=2023.5.7\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "By default the response body is downloaded immediately.",
+      "claim_quote": "By default, when you make a request, the body of the response is downloaded\nimmediately.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.stream = False"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "r.content"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The stream parameter defers downloading the body until content is accessed.",
+      "claim_quote": "You can override this behaviour and defer downloading the response\nbody until you access the :attr:`Response.content <requests.Response.content>`\nattribute with the ``stream`` parameter",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "stream = kwargs.get(\"stream\")"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "self._content = b\"\".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b\"\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "With stream=True the connection is not released until data is consumed or Response.close is called.",
+      "claim_quote": "If you set ``stream`` to ``True`` when making a request, Requests cannot\nrelease the connection back to the pool unless you consume all the data or call\n:meth:`Response.close <requests.Response.close>`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if not self._content_consumed:"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.raw.close()"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Keep-alive is automatic within a Session.",
+      "claim_quote": "keep-alive is 100% automatic within a session!",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "\"Connection\": \"keep-alive\","
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests supports streaming uploads from file-like objects.",
+      "claim_quote": "Requests supports streaming uploads, which allow you to send large streams or\nfiles without reading them into memory.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "is_iterable = isinstance(data, Iterable) or hasattr(data, \"__iter__\")"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "body = data"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests supports chunked transfer encoding for outgoing and incoming requests.",
+      "claim_quote": "Requests also supports Chunked transfer encoding for outgoing and incoming requests.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.headers[\"Transfer-Encoding\"] = \"chunked\""
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "yield from self.raw.stream(chunk_size, decode_content=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A generator or length-less iterator as body sends a chunked request.",
+      "claim_quote": "To send a chunk-encoded request, simply provide a generator (or any iterator without\na length) for your body",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.headers[\"Transfer-Encoding\"] = \"chunked\""
+        },
+        {
+          "path": "tests/test_lowlevel.py",
+          "quote": "assert r.request.headers[\"Transfer-Encoding\"] == \"chunked\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Multiple files can be sent in one request.",
+      "claim_quote": "You can send multiple files in one request.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "for k, v in files:"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "files = to_key_val_list(files or {})"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The response hook is available.",
+      "claim_quote": "``response``:\n    The response generated from a Request.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "HOOKS: list[str] = [\"response\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A hook callback receives a chunk of data as its first argument.",
+      "claim_quote": "That ``callback_function`` will receive a chunk of data as its first\nargument.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "hook_data: Response,"
+        },
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "_hook_data = hook(hook_data, **kwargs)"
+        }
+      ],
+      "rationale": "The callback receives the Response object, not a chunk of data.",
+      "severity": "minor",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "A hook's non-None return value replaces the data passed in.",
+      "claim_quote": "If the callback function returns a value, it is assumed that it is to\nreplace the data that was passed in.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "if _hook_data is not None:"
+        },
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "hook_data = _hook_data"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Multiple hooks can be attached to one request.",
+      "claim_quote": "You can add multiple hooks to a single request.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "for hook in hook_list:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Session hooks are called on every request made through the session.",
+      "claim_quote": "Any hooks you add will then\nbe called on every request made to the session.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "hooks=merge_hooks(request.hooks, self.hooks),"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "r = dispatch_hook(\"response\", hooks, r, **kwargs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Multiple Session hooks are called in the order they were added.",
+      "claim_quote": "A ``Session`` can have multiple hooks, which will be called in the order\nthey are added.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/hooks.py",
+          "quote": "for hook in hook_list:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A callable auth argument can modify the request before dispatch.",
+      "claim_quote": "Any callable which is passed as the ``auth`` argument to a request method will\nhave the opportunity to modify the request before it is dispatched.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "r = auth_handler(self)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "requests.auth provides HTTPBasicAuth and HTTPDigestAuth.",
+      "claim_quote": "Requests provides two common authentication scheme\nimplementations in ``requests.auth``: :class:`HTTPBasicAuth <requests.auth.HTTPBasicAuth>` and\n:class:`HTTPDigestAuth <requests.auth.HTTPDigestAuth>`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/auth.py",
+          "quote": "class HTTPBasicAuth(AuthBase):"
+        },
+        {
+          "path": "src/requests/auth.py",
+          "quote": "class HTTPDigestAuth(AuthBase):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "With decode_unicode=True a fallback encoding can be supplied when the server provides none.",
+      "claim_quote": "When using `decode_unicode=True` with\n:meth:`Response.iter_lines() <requests.Response.iter_lines>` or\n:meth:`Response.iter_content() <requests.Response.iter_content>`, you'll want\nto provide a fallback encoding in the event the server doesn't provide one",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "decoder = codecs.getincrementaldecoder(r.encoding)(errors=\"replace\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Individual requests can use a proxy through the proxies argument.",
+      "claim_quote": "If you need to use a proxy, you can configure individual requests with the\n``proxies`` argument to any request method",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "proxies: dict[str, str] | None = None,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Proxies can be configured once on a Session.",
+      "claim_quote": "Alternatively you can configure it once for an entire\n:class:`Session <requests.Session>`",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.proxies = {}"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "proxies = merge_setting(proxies, self.proxies)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Environment proxies override values set on session.proxies.",
+      "claim_quote": "Values provided will be overwritten by environmental proxies",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "merged_setting.update(to_key_val_list(request_setting))"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests reads proxy configuration from http_proxy, https_proxy, no_proxy and all_proxy.",
+      "claim_quote": "Requests relies on the proxy configuration defined by standard\nenvironment variables ``http_proxy``, ``https_proxy``, ``no_proxy``,\nand ``all_proxy``.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "return os.environ.get(key) or os.environ.get(key.upper())"
+        },
+        {
+          "path": "src/requests/compat.py",
+          "quote": "getproxies,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Uppercase proxy environment variable variants are supported.",
+      "claim_quote": "Uppercase variants of these variables are also supported.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "return os.environ.get(key) or os.environ.get(key.upper())"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Proxy URLs must include a scheme.",
+      "claim_quote": "Note that proxy URLs must include the scheme.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "proxy = prepend_scheme_if_needed(proxy, \"http\")"
+        },
+        {
+          "path": "tests/test_requests.py",
+          "quote": "proxies={\"http\": \"non-resolvable-address\"}"
+        }
+      ],
+      "rationale": "The adapter prepends http:// when a proxy URL lacks a scheme, and tests use scheme-less proxy values.",
+      "severity": "major",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "DEFAULT_CA_BUNDLE_PATH exposes the trusted certificate bundle path.",
+      "claim_quote": "from requests.utils import DEFAULT_CA_BUNDLE_PATH",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "DEFAULT_CA_BUNDLE_PATH: str = certs.where()"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests supports SOCKS proxies in addition to HTTP proxies.",
+      "claim_quote": "In addition to basic HTTP proxies, Requests also supports proxies using the\nSOCKS protocol.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "from urllib3.contrib.socks import SOCKSProxyManager"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "SOCKS support is optional and needs extra third-party libraries.",
+      "claim_quote": "This is an optional feature that requires that additional\nthird-party libraries be installed before use.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "raise InvalidSchema(\"Missing dependencies for SOCKS support.\")"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "socks = [\"PySocks>=1.5.6, !=1.5.7\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "socks5 resolves DNS on the client while socks5h resolves on the proxy.",
+      "claim_quote": "Using the scheme ``socks5`` causes the DNS resolution to happen on the client, rather than on the proxy server.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [],
+      "rationale": "This is SOCKS/urllib3 behavior; the repository only passes the proxy URL through.",
+      "severity": "minor",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "Response.text first checks the HTTP header for an encoding, then guesses with charset_normalizer or chardet.",
+      "claim_quote": "Requests will first check for an\nencoding in the HTTP header, and if none is present, will use\n`charset_normalizer <https://pypi.org/project/charset_normalizer/>`_\nor `chardet <https://github.com/chardet/chardet>`_ to attempt to\nguess the encoding.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "if \"charset\" in params:"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "encoding = self.apparent_encoding"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "chardet is used when installed but is not mandatory on Python 3.",
+      "claim_quote": "If ``chardet`` is installed, ``requests`` uses it, however for python3\n``chardet`` is no longer a mandatory dependency.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/compat.py",
+          "quote": "for lib in (\"chardet\", \"charset_normalizer\"):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Without the use_chardet_on_py3 extra and without chardet installed, charset-normalizer is used.",
+      "claim_quote": "When you install ``requests`` without specifying ``[use_chardet_on_py3]`` extra,\nand ``chardet`` is not already installed, ``requests`` uses ``charset-normalizer``\n(MIT-licensed) to guess the encoding.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/compat.py",
+          "quote": "for lib in (\"chardet\", \"charset_normalizer\"):"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "use_chardet_on_py3 = [\"chardet>=3.0.2,<8\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "When Content-Type contains text and no charset is given, Requests uses ISO-8859-1.",
+      "claim_quote": "The only time Requests will not guess the encoding is if no explicit charset\nis present in the HTTP headers **and** the ``Content-Type``\nheader contains ``text``.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "if \"text\" in content_type:"
+        },
+        {
+          "path": "src/requests/utils.py",
+          "quote": "return \"ISO-8859-1\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests exposes GET, OPTIONS, HEAD, POST, PUT, PATCH and DELETE.",
+      "claim_quote": "Requests provides access to almost the full range of HTTP verbs: GET, OPTIONS,\nHEAD, POST, PUT, PATCH and DELETE.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/__init__.py",
+          "quote": "from .api import delete, get, head, options, patch, post, put, request"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Custom HTTP verbs can be sent via the built-in request method.",
+      "claim_quote": "These make use of the built-in ``.request``\nmethod.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/api.py",
+          "quote": "def request("
+        },
+        {
+          "path": "src/requests/api.py",
+          "quote": "return request(\"options\", url, **kwargs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Link headers are parsed automatically and exposed for consumption.",
+      "claim_quote": "Requests will automatically parse these link headers and make them easily consumable",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "links = parse_header_links(header)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests ships with the HTTPAdapter as its single transport adapter.",
+      "claim_quote": "Requests ships with a single Transport Adapter, the :class:`HTTPAdapter\n<requests.adapters.HTTPAdapter>`.",
+      "class": "api",
+      "confidence": "medium",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "class HTTPAdapter(BaseAdapter):"
+        }
+      ],
+      "rationale": "BaseAdapter is also present, but it is the abstract interface rather than a concrete transport adapter.",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A Session gets one HTTPAdapter for HTTP and one for HTTPS.",
+      "claim_quote": "Whenever\na Requests :class:`Session <requests.Session>` is initialized, one of these is\nattached to the :class:`Session <requests.Session>` object for HTTP, and one\nfor HTTPS.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.mount(\"https://\", HTTPAdapter())"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.mount(\"http://\", HTTPAdapter())"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "mount registers an adapter for a URL prefix.",
+      "claim_quote": "The mount call registers a specific instance of a Transport Adapter to a\nprefix.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "self.adapters[prefix] = adapter"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Adapters are selected by longest prefix match.",
+      "claim_quote": "The adapter will be chosen based on a longest prefix match.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "keys_to_move = [k for k in self.adapters if len(k) < len(prefix)]"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "for prefix, adapter in self.adapters.items():"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests does not retry failed connections by default.",
+      "claim_quote": "By default, Requests does not retry failed connections.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "DEFAULT_RETRIES = 0"
+        },
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "self.max_retries = Retry(0, read=False)"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Automatic retries can be implemented with urllib3.util.Retry on a Session.",
+      "claim_quote": "it is possible\nto implement automatic retries with a powerful array of features, including\nbackoff, within a Requests :class:`Session <requests.Session>` using the\n`urllib3.util.Retry`_ class",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "max_retries: int | Retry = DEFAULT_RETRIES,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.content blocks until the full response is downloaded.",
+      "claim_quote": "The :attr:`Response.content <requests.Response.content>`\nproperty will block until the entire response has been downloaded.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self._content = b\"\".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b\"\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Passing an OrderedDict for headers provides header ordering.",
+      "claim_quote": "If you pass an ``OrderedDict`` to the ``headers`` keyword argument, that will provide the headers with an ordering.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "tests/test_requests.py",
+          "quote": "ses.headers = collections.OrderedDict()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests' default header ordering is preferred over user header ordering.",
+      "claim_quote": "However, the ordering of the default headers used by Requests will be preferred",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "tests/test_requests.py",
+          "quote": "assert items[0] == (\"Accept-Encoding\", \"identity\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests do not time out unless a timeout is explicitly set.",
+      "claim_quote": "By default, requests do not time\nout unless a timeout value is set explicitly.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)"
+        },
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "timeout: _t.TimeoutType = None,"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A single timeout value applies to both connect and read timeouts.",
+      "claim_quote": "The timeout value will be applied to both the ``connect`` and the ``read``\ntimeouts.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A timeout tuple sets connect and read timeouts separately.",
+      "claim_quote": "Specify a tuple if you would like to set the values separately",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "connect, read = timeout"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Passing None as the timeout makes Requests wait indefinitely.",
+      "claim_quote": "you can tell Requests to wait forever for\na response, by passing None as a timeout value",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Connect and read timeouts are not wall-clock limits.",
+      "claim_quote": "Neither the connect nor read timeouts are `wall clock`_.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/user/advanced.rst",
+      "evidence": [],
+      "rationale": "This describes the semantics of socket timeouts; the repository only forwards values to urllib3.",
+      "severity": "minor",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "Basic authentication is supported out of the box.",
+      "claim_quote": "Many web services that require authentication accept HTTP Basic Auth. This is\nthe simplest kind, and Requests supports it straight out of the box.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/auth.py",
+          "quote": "class HTTPBasicAuth(AuthBase):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An auth tuple is shorthand for HTTPBasicAuth.",
+      "claim_quote": "Providing the credentials in a tuple like this is exactly the same as\nthe ``HTTPBasicAuth`` example above.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "auth_handler = HTTPBasicAuth(*auth)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Without an explicit auth argument, Requests tries netrc credentials for the URL hostname.",
+      "claim_quote": "If no authentication method is given with the ``auth`` argument, Requests will\nattempt to get the authentication credentials for the URL's hostname from the\nuser's netrc file.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "auth = get_netrc_auth(url)"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "if auth is None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "netrc authentication overrides raw Authorization headers set via headers=.",
+      "claim_quote": "The netrc file overrides raw HTTP authentication headers\nset with `headers=`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.prepare_auth(auth, url)"
+        },
+        {
+          "path": "src/requests/auth.py",
+          "quote": "r.headers[\"Authorization\"] = _basic_auth_str(self.username, self.password)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Netrc credentials are sent using HTTP Basic Auth.",
+      "claim_quote": "If credentials for the hostname are found, the request is sent with HTTP Basic\nAuth.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "auth_handler = HTTPBasicAuth(*auth)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Netrc is searched at ~/.netrc, ~/_netrc, or the NETRC path.",
+      "claim_quote": "Requests will search for the netrc file at `~/.netrc`, `~/_netrc`, or at the path\nspecified by the `NETRC` environment variable.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "netrc_file = os.environ.get(\"NETRC\")"
+        },
+        {
+          "path": "src/requests/utils.py",
+          "quote": "netrc_locations = (f\"~/{f}\" for f in NETRC_FILES)"
+        },
+        {
+          "path": "src/requests/utils.py",
+          "quote": "NETRC_FILES: Final = (\".netrc\", \"_netrc\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Setting trust_env to False disables netrc usage.",
+      "claim_quote": "Usage of netrc file can be disabled by setting `trust_env` to `False` in the\nRequests session",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "if self.trust_env and not auth and not self.auth:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Digest authentication is supported out of the box.",
+      "claim_quote": "Another very popular form of HTTP Authentication is Digest Authentication,\nand Requests supports this out of the box as well",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/auth.py",
+          "quote": "class HTTPDigestAuth(AuthBase):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Custom authentication subclasses AuthBase and implements __call__.",
+      "claim_quote": "To do so, subclass :class:`AuthBase <requests.auth.AuthBase>` and implement the\n``__call__()`` method",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/auth.py",
+          "quote": "class AuthBase:"
+        },
+        {
+          "path": "src/requests/auth.py",
+          "quote": "def __call__(self, r: PreparedRequest) -> PreparedRequest:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An authentication handler is called during request setup.",
+      "claim_quote": "When an authentication handler is attached to a request,\nit is called during request setup.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/authentication.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "r = auth_handler(self)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests can be installed with pip install requests.",
+      "claim_quote": "To install Requests, simply run this simple command in your terminal of choice::\n\n    $ python -m pip install requests",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/user/install.rst",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "name = \"requests\""
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "build-backend = \"setuptools.build_meta\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The source tree can be installed into site-packages with pip install .",
+      "claim_quote": "Once you have a copy of the source, you can embed it in your own Python\npackage, or install it into your site-packages easily",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/user/install.rst",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "[build-system]"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "where = [\"src\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests provides simple methods for the common HTTP verbs.",
+      "claim_quote": "Requests' simple API means that all forms of HTTP request are as obvious.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/__init__.py",
+          "quote": "from .api import delete, get, head, options, patch, post, put, request"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "URL parameters can be passed as a dictionary via the params keyword.",
+      "claim_quote": "Requests allows you to provide these arguments as a dictionary of strings,\nusing the ``params`` keyword argument.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "enc_params = self._encode_params(params)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Dictionary keys with None values are omitted from the query string.",
+      "claim_quote": "any dictionary key whose value is ``None`` will not be added to the\nURL's query string.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if v is not None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A list can be passed as a parameter value.",
+      "claim_quote": "You can also pass a list of items as a value",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "return urlencode(result, doseq=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests automatically decodes response content.",
+      "claim_quote": "Requests will automatically decode content from the server.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "content = str(self.content, encoding or \"utf-8\", errors=\"replace\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Changing r.encoding changes how r.text is decoded.",
+      "claim_quote": "If you change the encoding, Requests will use the new value of ``r.encoding``\nwhenever you call ``r.text``.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "encoding = self.encoding"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "gzip and deflate transfer-encodings are automatically decoded.",
+      "claim_quote": "The ``gzip`` and ``deflate`` transfer-encodings are automatically decoded for you.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "yield from self.raw.stream(chunk_size, decode_content=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Brotli transfer-encoding is decoded when a Brotli library is installed.",
+      "claim_quote": "The ``br``  transfer-encoding is automatically decoded for you if a Brotli library\nlike `brotli <https://pypi.org/project/brotli>`_ or `brotlicffi <https://pypi.org/project/brotlicffi>`_ is installed.",
+      "class": "behavior",
+      "confidence": "low",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [],
+      "rationale": "Brotli support comes from urllib3 and is not implemented or tested in this repository.",
+      "severity": "major",
+      "verdict": "unverifiable"
+    },
+    {
+      "claim": "Response has a built-in JSON decoder.",
+      "claim_quote": "There's also a builtin JSON decoder, in case you're dealing with JSON data",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "def json(self, **kwargs: Any) -> Any:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Invalid JSON or a 204 response makes r.json() raise requests.exceptions.JSONDecodeError.",
+      "claim_quote": "if\nthe response gets a 204 (No Content), or if the response contains invalid JSON,\nattempting ``r.json()`` raises ``requests.exceptions.JSONDecodeError``.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A successful r.json() call does not mean the HTTP response succeeded.",
+      "claim_quote": "the success of the call to ``r.json()`` does **not**\nindicate the success of the response.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "return complexjson.loads(self.text, **kwargs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The raw server response is available as r.raw.",
+      "claim_quote": "In the rare case that you'd like to get the raw socket response from the\nserver, you can access ``r.raw``.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "response.raw = resp"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "stream=True is required when using r.raw directly.",
+      "claim_quote": "If you want to do this, make sure you set\n``stream=True`` in your initial request.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "stream = kwargs.get(\"stream\")"
+        },
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "preload_content=False,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.iter_content automatically decodes gzip and deflate.",
+      "claim_quote": "``Response.iter_content`` will automatically decode the ``gzip`` and ``deflate``\ntransfer-encodings.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "decode_content=True"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.raw does not transform the response content.",
+      "claim_quote": "``Response.raw`` is a raw stream of bytes -- it does not\ntransform the response content.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "decode_content=False,"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Custom headers have lower precedence than more specific sources.",
+      "claim_quote": "Custom headers are given less precedence than more specific sources of information.",
+      "class": "behavior",
+      "confidence": "medium",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.prepare_headers(headers)"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.prepare_auth(auth, url)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Authorization headers set with headers= are overridden by netrc credentials.",
+      "claim_quote": "Authorization headers set with `headers=` will be overridden if credentials\nare specified in ``.netrc``",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.prepare_headers(headers)"
+        },
+        {
+          "path": "src/requests/auth.py",
+          "quote": "r.headers[\"Authorization\"] = _basic_auth_str(self.username, self.password)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The auth= parameter overrides netrc credentials.",
+      "claim_quote": "which in turn will be overridden by the  ``auth=``\nparameter.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "if self.trust_env and not auth and not self.auth:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Authorization headers are removed when redirected off-host.",
+      "claim_quote": "Authorization headers will be removed if you get redirected off-host.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "if \"Authorization\" in headers and self.should_strip_auth(original_url, url):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Proxy-Authorization headers are overridden by proxy credentials in the URL.",
+      "claim_quote": "Proxy-Authorization headers will be overridden by proxy credentials provided in the URL.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "headers[\"Proxy-Authorization\"] = _basic_auth_str(username, password)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Content-Length headers are overridden when the content length is known.",
+      "claim_quote": "Content-Length headers will be overridden when we can determine the length of the content.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "self.headers[\"Content-Length\"] = builtin_str(length)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Header values must be strings or bytestrings.",
+      "claim_quote": "All header values must be a ``string``, bytestring, or unicode.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/utils.py",
+          "quote": "if isinstance(header_part, str):"
+        },
+        {
+          "path": "src/requests/utils.py",
+          "quote": "elif isinstance(header_part, bytes):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A data dictionary is automatically form-encoded.",
+      "claim_quote": "Your\ndictionary of data will automatically be form-encoded when the request is made",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "content_type = \"application/x-www-form-urlencoded\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The data argument supports multiple values per key.",
+      "claim_quote": "The ``data`` argument can also have multiple values for each key.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "return urlencode(result, doseq=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Passing a string as data posts it directly.",
+      "claim_quote": "If\nyou pass in a ``string`` instead of a ``dict``, that data will be posted directly.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if isinstance(data, (str, bytes)):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The json parameter is ignored when data or files is supplied.",
+      "claim_quote": "the ``json`` parameter is ignored if either ``data`` or ``files`` is passed.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if not data and json is not None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Multipart-encoded files can be uploaded easily.",
+      "claim_quote": "Requests makes it simple to upload Multipart-encoded files",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "(body, content_type) = self._encode_files(files, raw_data)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "File upload tuples can specify filename, content type and headers.",
+      "claim_quote": "You can set the filename, content_type and headers explicitly",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "fn, fp, ft, fh = v"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Strings can be sent as file content.",
+      "claim_quote": "If you want, you can send strings to be received as files",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if isinstance(fp, (str, bytes, bytearray)):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests does not natively stream multipart/form-data uploads.",
+      "claim_quote": "By default, ``requests`` does not\nsupport this, but there is a separate package which does -",
+      "class": "behavior",
+      "confidence": "medium",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "fdata = fp.read()"
+        }
+      ],
+      "rationale": "Multipart encoding reads the file contents into memory before building the body.",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests has a built-in status-code lookup object.",
+      "claim_quote": "Requests also comes with a built-in status code lookup object for easy\nreference",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/__init__.py",
+          "quote": "from .status_codes import codes"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "raise_for_status raises for 4XX and 5XX responses.",
+      "claim_quote": "If we made a bad request (a 4XX client error or 5XX server error response), we\ncan raise it with\n:meth:`Response.raise_for_status() <requests.Response.raise_for_status>`",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if 400 <= self.status_code < 500:"
+        },
+        {
+          "path": "src/requests/models.py",
+          "quote": "elif 500 <= self.status_code < 600:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "HTTP header names are case-insensitive.",
+      "claim_quote": "HTTP Header names\nare case-insensitive.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/structures.py",
+          "quote": "self._store[key.lower()] = (key, value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Cookies are returned in a RequestsCookieJar that behaves like a dict.",
+      "claim_quote": "Cookies are returned in a :class:`~requests.cookies.RequestsCookieJar`,\nwhich acts like a ``dict`` but also offers a more complete interface",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/cookies.py",
+          "quote": "class RequestsCookieJar(CookieJar, MutableMapping[str, str | None]):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Cookie jars can be passed into requests.",
+      "claim_quote": "Cookie jars can\nalso be passed in to requests",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "if isinstance(cookies, cookielib.CookieJar):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Requests follows redirects for all verbs except HEAD by default.",
+      "claim_quote": "By default Requests will perform location redirection for all verbs except\nHEAD.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "allow_redirects: bool = True,"
+        },
+        {
+          "path": "src/requests/api.py",
+          "quote": "kwargs.setdefault(\"allow_redirects\", False)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.history contains the Response objects that led to the final response.",
+      "claim_quote": "The :attr:`Response.history <requests.Response.history>` list contains the\n:class:`Response <requests.Response>` objects that were created in order to\ncomplete the request.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "resp.history = hist[:]"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Response.history is ordered oldest to most recent.",
+      "claim_quote": "The list is sorted from the oldest to the most recent\nresponse.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "history.insert(0, r)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "allow_redirects=False disables redirect handling for the main verbs.",
+      "claim_quote": "If you're using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable\nredirection handling with the ``allow_redirects`` parameter",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "if allow_redirects:"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "HEAD requests can follow redirects when allow_redirects=True is passed.",
+      "claim_quote": "If you're using HEAD, you can enable redirection as well",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/api.py",
+          "quote": "kwargs.setdefault(\"allow_redirects\", False)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The timeout parameter limits how long Requests waits for a response.",
+      "claim_quote": "You can tell Requests to stop waiting for a response after a given number of\nseconds with the ``timeout`` parameter.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "If no timeout is specified, Requests do not time out.",
+      "claim_quote": "If no timeout is specified explicitly, requests do\nnot time out.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)"
+        }
+      ],
+      "rationale": "",
+      "severity": "critical",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Network problems raise ConnectionError.",
+      "claim_quote": "In the event of a network problem (e.g. DNS failure, refused connection, etc),\nRequests will raise a :exc:`~requests.exceptions.ConnectionError` exception.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/adapters.py",
+          "quote": "raise ConnectionError(err, request=request)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "raise_for_status raises HTTPError on an unsuccessful status code.",
+      "claim_quote": ":meth:`Response.raise_for_status() <requests.Response.raise_for_status>` will\nraise an :exc:`~requests.exceptions.HTTPError` if the HTTP request\nreturned an unsuccessful status code.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/models.py",
+          "quote": "raise HTTPError(http_error_msg, response=self)"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Request timeouts raise Timeout.",
+      "claim_quote": "If a request times out, a :exc:`~requests.exceptions.Timeout` exception is\nraised.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/exceptions.py",
+          "quote": "class ConnectTimeout(ConnectionError, Timeout):"
+        },
+        {
+          "path": "src/requests/exceptions.py",
+          "quote": "class ReadTimeout(Timeout):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Exceeding the maximum redirects raises TooManyRedirects.",
+      "claim_quote": "If a request exceeds the configured number of maximum redirections, a\n:exc:`~requests.exceptions.TooManyRedirects` exception is raised.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/sessions.py",
+          "quote": "raise TooManyRedirects("
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    },
+    {
+      "claim": "All explicitly raised Requests exceptions inherit from RequestException.",
+      "claim_quote": "All exceptions that Requests explicitly raises inherit from\n:exc:`requests.exceptions.RequestException`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/user/quickstart.rst",
+      "evidence": [
+        {
+          "path": "src/requests/exceptions.py",
+          "quote": "class RequestException(IOError):"
+        },
+        {
+          "path": "src/requests/exceptions.py",
+          "quote": "class HTTPError(RequestException):"
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "supported"
+    }
+  ]
+}

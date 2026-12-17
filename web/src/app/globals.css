@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Self-hosted so builds never depend on fetching Google Fonts. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/geist-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/geist-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/instrument-serif.woff2") format("woff2");
+}
+
 @theme {
   --color-paper: #f1ede3;
   --color-panel: #fbf9f3;
@@ -19,9 +42,8 @@
   --color-navy-bg: #dde3ef;
   --color-gold: #a67c2e;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 @layer base {
@@ -51,7 +73,7 @@
 }
 
 .display {
-  font-family: var(--font-display);
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 0.98;

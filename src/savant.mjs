@@ -60,10 +60,14 @@ function postSse(urlString, headers, bodyString, { onDelta, onStart, timeoutMs =
           const choice = j.choices?.[0];
           if (!choice) return;
           const delta = choice.delta ?? choice.message ?? {};
-          if (typeof delta.content === 'string' && delta.content) { content.push(delta.content); onDelta?.({ content: delta.content }); }
-          if (typeof delta.reasoning === 'string' && delta.reasoning) { reasoning.push(delta.reasoning); onDelta?.({ reasoning: delta.reasoning }); }
+          if (typeof delta.content === 'string' && delta.content) content.push(delta.content);
+          if (typeof delta.reasoning === 'string' && delta.reasoning) reasoning.push(delta.reasoning);
           if (typeof delta.refusal === 'string' && delta.refusal) refusal = delta.refusal;
           if (choice.finish_reason) finishReason = choice.finish_reason;
+          // Called on every choice event, including empty keepalive deltas emitted while the model reasons.
+          const cl = content.reduce((s, x) => s + x.length, 0);
+          const rl = reasoning.reduce((s, x) => s + x.length, 0);
+          onDelta?.({ contentChars: cl, reasoningChars: rl });
         };
 
         res.setEncoding('utf8');
@@ -179,7 +183,7 @@ export async function callSavant({
         {
           timeoutMs,
           onStart: ({ status, contentType }) => onAttempt?.({ attempt, streamOpened: status, contentType }),
-          onDelta: onProgress ? (() => { let n = 0; let last = 0; return () => { n++; if (n === 1 || Date.now() - last > 15000) { last = Date.now(); onProgress({ chunks: n, elapsedMs: Date.now() - t0 }); } }; })() : undefined
+          onDelta: onProgress ? (() => { let n = 0; let last = 0; return (st) => { n++; if (n === 1 || Date.now() - last > 15000) { last = Date.now(); onProgress({ events: n, elapsedMs: Date.now() - t0, contentChars: st?.contentChars ?? 0, reasoningChars: st?.reasoningChars ?? 0 }); } }; })() : undefined
         }
       );
       const ms = Date.now() - t0;

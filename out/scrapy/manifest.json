@@ -1,0 +1,5620 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "scrapy",
+ "slug": "scrapy",
+ "generated_at": "2026-12-17T08:09:36.930Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "source_url": "https://github.com/scrapy/scrapy",
+ "corpus": {
+  "hash": "ba03c9eeddf95a5e42b5ec7b5d58ad5ab763b2bc945cfc9400c3873be695d6ce",
+  "files_total": 665,
+  "files_included": 665,
+  "lines_included": 158422,
+  "est_input_tokens": 1592895,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "other": {
+    "files": 11,
+    "chars": 32567,
+    "tokens": 9739,
+    "lines": 1142
+   },
+   "config": {
+    "files": 8,
+    "chars": 29493,
+    "tokens": 8791,
+    "lines": 1061
+   },
+   "doc": {
+    "files": 67,
+    "chars": 1334432,
+    "tokens": 334571,
+    "lines": 37408
+   },
+   "test": {
+    "files": 353,
+    "chars": 2710433,
+    "tokens": 802297,
+    "lines": 77455
+   },
+   "source": {
+    "files": 226,
+    "chars": 1476359,
+    "tokens": 437497,
+    "lines": 41356
+   }
+  },
+  "requested_paths": null
+ },
+ "excluded": [
+  {
+   "path": "docs/_static/logo.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/inspector_01.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/network_01.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/network_02.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/network_03.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/scrapy_architecture.odg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/scrapy_architecture.png",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/topics/_images/scrapy_architecture_02.png",
+   "reason": "binary"
+  },
+  {
+   "path": "scrapy/core/_http2/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/extensions/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/py.typed",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/templates/project/module/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "scrapy/utils/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/keys/example-com.cert.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/keys/example-com.key.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/keys/localhost.ip.crt",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/keys/localhost.ip.key",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/keys/mitmproxy-ca.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/keys/mitmproxy-dhparam.pem",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/mocks/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/mockserver/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/sample_data/compressed/bomb-br.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/bomb-deflate.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/bomb-gzip.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/bomb-zstd.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/feed-sample1.tar",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/feed-sample1.xml.bz2",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/feed-sample1.xml.gz",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/feed-sample1.zip",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-br.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-gzip-deflate-gzip.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-gzip-deflate.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-gzip.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-rawdeflate.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-zlibdeflate.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-zstd-static-content-size.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-zstd-static-no-content-size.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/html-zstd-streaming-no-content-size.bin",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/truncated-crc-error-short.gz",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/truncated-crc-error.gz",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/compressed/unexpected-eof.gz",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/test_site/files/images/python-logo-master-v3-TM-flattened.png",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/test_site/files/images/python-powered-h-50x65.png",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/sample_data/test_site/files/images/scrapy.png",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/spiders/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_spiderloader/spiders_from_addons/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/nested/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_utils_misc/test.egg",
+   "reason": "binary"
+  },
+  {
+   "path": "tests/test_utils_misc/test_walk_modules/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_utils_misc/test_walk_modules/mod/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_utils_misc/test_walk_modules/mod/mod0.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_utils_misc/test_walk_modules/mod1.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/utils/bases/__init__.py",
+   "reason": "empty"
+  }
+ ],
+ "included": [
+  {
+   "path": "README.rst",
+   "kind": "doc",
+   "lines": 55,
+   "chars": 1793,
+   "estTokens": 463,
+   "sha256": "fe4a631dfdfa11d6643373f22d25e48ac7c0d43d96187e998597e725ba65c36e"
+  },
+  {
+   "path": "docs/index.rst",
+   "kind": "doc",
+   "lines": 300,
+   "chars": 6950,
+   "estTokens": 1752,
+   "sha256": "71894961d2ab4178749be42120cc998491e15567d5b81c57e4ba98725ca4c13f"
+  },
+  {
+   "path": "docs/contributing.rst",
+   "kind": "doc",
+   "lines": 445,
+   "chars": 18152,
+   "estTokens": 4552,
+   "sha256": "99758edd17adc5197dbc5199169dce13eaeba144f94efa2532daed60239c8fb6"
+  },
+  {
+   "path": "docs/faq.rst",
+   "kind": "doc",
+   "lines": 453,
+   "chars": 16884,
+   "estTokens": 4235,
+   "sha256": "703adf86fc01ea9310a44aa3770f94da700a0b9940a734bf8712192a113a82f4"
+  },
+  {
+   "path": "docs/intro/examples.rst",
+   "kind": "doc",
+   "lines": 21,
+   "chars": 746,
+   "estTokens": 201,
+   "sha256": "535b487777fb29785f8db35c2d18bf5c4f5b0ba862a53d147e72f95d56e7519e"
+  },
+  {
+   "path": "docs/intro/getting-help.rst",
+   "kind": "doc",
+   "lines": 51,
+   "chars": 1476,
+   "estTokens": 383,
+   "sha256": "1134ac40cc4742e253ea40124e33a4e9da16a288d60930ce5a464cb90c3e696f"
+  },
+  {
+   "path": "docs/intro/install.rst",
+   "kind": "doc",
+   "lines": 257,
+   "chars": 8401,
+   "estTokens": 2115,
+   "sha256": "1d4fad239383590a532d926cfbfd6108f943e118544914d18f5cb19f3633ad0e"
+  },
+  {
+   "path": "docs/intro/overview.rst",
+   "kind": "doc",
+   "lines": 161,
+   "chars": 6702,
+   "estTokens": 1690,
+   "sha256": "a731a926bdf24c8b5bc634cba3cfacafdb6718003137d39b640f21fe38a30b60"
+  },
+  {
+   "path": "docs/intro/tutorial.rst",
+   "kind": "doc",
+   "lines": 871,
+   "chars": 32056,
+   "estTokens": 8028,
+   "sha256": "c5c212ca8c0f58892126b44ee130012f7f8346fd63b8ca295a1d60df90245bef"
+  },
+  {
+   "path": "docs/news.rst",
+   "kind": "doc",
+   "lines": 4832,
+   "chars": 193671,
+   "estTokens": 48432,
+   "sha256": "655ade1408f6b59ce6a660d2cf83f6bcedbecd35af983c6ed17fa45a9e840324"
+  },
+  {
+   "path": "docs/news/0.x.rst",
+   "kind": "doc",
+   "lines": 929,
+   "chars": 52952,
+   "estTokens": 13252,
+   "sha256": "cb72f8b6abe41db1ef38a6568077b0100c5a561e22d093827432e7a57a769904"
+  },
+  {
+   "path": "docs/news/1.x.rst",
+   "kind": "doc",
+   "lines": 2339,
+   "chars": 95727,
+   "estTokens": 23946,
+   "sha256": "e7435bcc944f22bec5870873fab514f9147c4a1f96b508d4ad52fce9bedcdce9"
+  },
+  {
+   "path": "docs/news/2.x.rst",
+   "kind": "doc",
+   "lines": 4384,
+   "chars": 155478,
+   "estTokens": 38884,
+   "sha256": "94eed9496acf665f29d8d24daa24e9684fe61bade4dfc2271cecfc2ae22d91db"
+  },
+  {
+   "path": "docs/topics/addons.rst",
+   "kind": "doc",
+   "lines": 220,
+   "chars": 7539,
+   "estTokens": 1899,
+   "sha256": "80ffdb55fa9a42f9b6302df1098e98d53577f2f9d5c678a44bcea446a9f9d9af"
+  },
+  {
+   "path": "docs/topics/agents.rst",
+   "kind": "doc",
+   "lines": 54,
+   "chars": 2057,
+   "estTokens": 529,
+   "sha256": "51bb6dfa7c0fff831113f294a28bcec67b2ea6382feb6c4f62adedc417790ce6"
+  },
+  {
+   "path": "docs/topics/api.rst",
+   "kind": "doc",
+   "lines": 217,
+   "chars": 5935,
+   "estTokens": 1498,
+   "sha256": "7f173d63836981333fe604e37d2b1679a53da5f3693c86eef9ff296b09f5b00f"
+  },
+  {
+   "path": "docs/topics/architecture.rst",
+   "kind": "doc",
+   "lines": 166,
+   "chars": 5561,
+   "estTokens": 1405,
+   "sha256": "9e131e3f50269a41db81ef9689727c06a24340a1a0cebf6856b62e8a78915926"
+  },
+  {
+   "path": "docs/topics/asyncio.rst",
+   "kind": "doc",
+   "lines": 378,
+   "chars": 15199,
+   "estTokens": 3814,
+   "sha256": "2f8fcd5ffba0a7d7334480053a7b819e339d217a43e5d4108acd402abc4d7d6a"
+  },
+  {
+   "path": "docs/topics/autothrottle.rst",
+   "kind": "doc",
+   "lines": 192,
+   "chars": 6964,
+   "estTokens": 1755,
+   "sha256": "c58b3d8cb4266b95f29f556d2d871afec0dfaccc32519f42607e629bd0415a2c"
+  },
+  {
+   "path": "docs/topics/benchmarking.rst",
+   "kind": "doc",
+   "lines": 87,
+   "chars": 5267,
+   "estTokens": 1331,
+   "sha256": "c410d2680b70dc51cf425d719bba80bc1fe6e223545f55c6d476b23b2b1f8b72"
+  },
+  {
+   "path": "docs/topics/commands.rst",
+   "kind": "doc",
+   "lines": 955,
+   "chars": 28191,
+   "estTokens": 7062,
+   "sha256": "2f62db8fcd625953278dcaa12b99a1b3ec98fe60f91354d2c32cce03f5b64d2b"
+  },
+  {
+   "path": "docs/topics/components.rst",
+   "kind": "doc",
+   "lines": 158,
+   "chars": 5777,
+   "estTokens": 1459,
+   "sha256": "353970934c6303cee89c041e349032e9c74688e2a71927b7f2a4ae70d7ec9fc2"
+  },
+  {
+   "path": "docs/topics/concepts.rst",
+   "kind": "doc",
+   "lines": 103,
+   "chars": 4073,
+   "estTokens": 1033,
+   "sha256": "9b193d6fff836a9c7432faf5c67375c7673a45d31b4b26084dd874f5fd1f59db"
+  },
+  {
+   "path": "docs/topics/contracts.rst",
+   "kind": "doc",
+   "lines": 160,
+   "chars": 4699,
+   "estTokens": 1189,
+   "sha256": "cdfcc6ad577b096857c866ffebc8ac9b7c3e82b1fb3acf6d66a957341392d2b1"
+  },
+  {
+   "path": "docs/topics/cookies.rst",
+   "kind": "doc",
+   "lines": 136,
+   "chars": 4105,
+   "estTokens": 1041,
+   "sha256": "b12376800830e5ce0e3a3ddfd3b710a5aa16dba8478383fe98cb6d585d91054a"
+  },
+  {
+   "path": "docs/topics/coroutines.rst",
+   "kind": "doc",
+   "lines": 317,
+   "chars": 10484,
+   "estTokens": 2635,
+   "sha256": "0a928f4203b6de58365cd02c354250139981d09b0bc20f5a5e4f7bdf3db09545"
+  },
+  {
+   "path": "docs/topics/debug.rst",
+   "kind": "doc",
+   "lines": 265,
+   "chars": 8395,
+   "estTokens": 2113,
+   "sha256": "a079dc89c3a42c125a9809c9ae78156f7cc6369c8ff31ac15fa1eaa53d41d647"
+  },
+  {
+   "path": "docs/topics/deploy.rst",
+   "kind": "doc",
+   "lines": 60,
+   "chars": 2274,
+   "estTokens": 583,
+   "sha256": "30fda4ad0102b39427604da99d666242338478331bb35aacc8ec0d7904aa762c"
+  },
+  {
+   "path": "docs/topics/developer-tools.rst",
+   "kind": "doc",
+   "lines": 315,
+   "chars": 13806,
+   "estTokens": 3466,
+   "sha256": "6a8dbd93f84702da18100bd22f6b8cdbd8b445e26f65325d59c9474023519744"
+  },
+  {
+   "path": "docs/topics/djangoitem.rst",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 194,
+   "estTokens": 63,
+   "sha256": "cf4e225d3bb7a5af1fb5e1a2bf32ee9765bde3078abf7cf3ed1b033549071bf9"
+  },
+  {
+   "path": "docs/topics/download-handlers.rst",
+   "kind": "doc",
+   "lines": 606,
+   "chars": 21116,
+   "estTokens": 5293,
+   "sha256": "388e56855341e97018e1ec60c9a461866a8bafa4d77305cafb2df749f1a95f6e"
+  },
+  {
+   "path": "docs/topics/downloader-middleware.rst",
+   "kind": "doc",
+   "lines": 1420,
+   "chars": 45896,
+   "estTokens": 11488,
+   "sha256": "3ca686043dbd69631e7cdda440ed949c9d057fdac953dd27c873d1fb8a77d12d"
+  },
+  {
+   "path": "docs/topics/dynamic-content.rst",
+   "kind": "doc",
+   "lines": 289,
+   "chars": 11073,
+   "estTokens": 2783,
+   "sha256": "6af2364faa6f90dfad4d68807258d2cb587fe109890ddeee479bfec3c60288f7"
+  },
+  {
+   "path": "docs/topics/exceptions.rst",
+   "kind": "doc",
+   "lines": 28,
+   "chars": 536,
+   "estTokens": 148,
+   "sha256": "7adce75379162985cd0cc09d19077fe6b8154c6ec72fdc299d1c622c68be75eb"
+  },
+  {
+   "path": "docs/topics/exporters.rst",
+   "kind": "doc",
+   "lines": 546,
+   "chars": 18993,
+   "estTokens": 4763,
+   "sha256": "c4d54ee32ba3ee5ec3b993db509948b0ff59a42d41be023b4e3b2301a2b2d093"
+  },
+  {
+   "path": "docs/topics/extensions.rst",
+   "kind": "doc",
+   "lines": 557,
+   "chars": 17514,
+   "estTokens": 4393,
+   "sha256": "8c23e82e8c7d9f1597f20d0aaf2d914ac4799494678b3f4e0b3fe1223616a028"
+  },
+  {
+   "path": "docs/topics/extraction.rst",
+   "kind": "doc",
+   "lines": 209,
+   "chars": 6873,
+   "estTokens": 1733,
+   "sha256": "ee51b6e1167f0d9e91ce467c3b9158a9ae8d3459eaa25c1ed540a7aca49a45e9"
+  },
+  {
+   "path": "docs/topics/feed-exports.rst",
+   "kind": "doc",
+   "lines": 968,
+   "chars": 30117,
+   "estTokens": 7544,
+   "sha256": "946f13e8452f98212ef575477bb1d0fb7133db2d6b0c082ea6045f6a1e421ad9"
+  },
+  {
+   "path": "docs/topics/item-pipeline.rst",
+   "kind": "doc",
+   "lines": 410,
+   "chars": 12360,
+   "estTokens": 3104,
+   "sha256": "ee3b042027720cc84e30da24df56cf00a751efcb0840cc2a21a5d6a408f34d93"
+  },
+  {
+   "path": "docs/topics/items.rst",
+   "kind": "doc",
+   "lines": 436,
+   "chars": 12324,
+   "estTokens": 3095,
+   "sha256": "e0f82443096229468361d152280aa7234fa77cd193d5050524ccdc641f0d9490"
+  },
+  {
+   "path": "docs/topics/jobs.rst",
+   "kind": "doc",
+   "lines": 207,
+   "chars": 7089,
+   "estTokens": 1787,
+   "sha256": "ee81c4dc1454b48a8b9bd73313e56545e25525555b797bf46dd7eeee831d27e8"
+  },
+  {
+   "path": "docs/topics/leaks.rst",
+   "kind": "doc",
+   "lines": 284,
+   "chars": 11140,
+   "estTokens": 2799,
+   "sha256": "9169583ca4f27cd3d90504226866d598eb7885c1f23a1d244ca595a6776ac6c4"
+  },
+  {
+   "path": "docs/topics/link-extractors.rst",
+   "kind": "doc",
+   "lines": 58,
+   "chars": 1673,
+   "estTokens": 433,
+   "sha256": "10a42b394860a0396b6bf72daf1ff2cd51239b1bb8a5780f0fc754d850efaad4"
+  },
+  {
+   "path": "docs/topics/loaders.rst",
+   "kind": "doc",
+   "lines": 464,
+   "chars": 17120,
+   "estTokens": 4294,
+   "sha256": "6af72c5c0f764cd830efc86e804d817581a3216a2356c3b062bb1e8f19680ec1"
+  },
+  {
+   "path": "docs/topics/logging.rst",
+   "kind": "doc",
+   "lines": 411,
+   "chars": 12832,
+   "estTokens": 3222,
+   "sha256": "b30f411eaadea07c3fed3919203f6c3e9f2e09289fba5eb6cf074e6055a418ff"
+  },
+  {
+   "path": "docs/topics/media-pipeline.rst",
+   "kind": "doc",
+   "lines": 1089,
+   "chars": 37283,
+   "estTokens": 9335,
+   "sha256": "a0495e0541b37ebaa588d742759f53433ab6d0ab49ae89008c2fa100afae8dfd"
+  },
+  {
+   "path": "docs/topics/optimize.rst",
+   "kind": "doc",
+   "lines": 409,
+   "chars": 15930,
+   "estTokens": 3997,
+   "sha256": "11da45a2f1d4c176c673e28d77a132afc44602efe42e2ffe235488baa3cae364"
+  },
+  {
+   "path": "docs/topics/practices.rst",
+   "kind": "doc",
+   "lines": 587,
+   "chars": 20089,
+   "estTokens": 5037,
+   "sha256": "4cc706342fd7e480563ae7c4ad57f2a146dd2961c9de6b6447322dd504722fa5"
+  },
+  {
+   "path": "docs/topics/request-response.rst",
+   "kind": "doc",
+   "lines": 1649,
+   "chars": 55402,
+   "estTokens": 13865,
+   "sha256": "9a642f133c4a7265bf0632d4e463176421342c2541f5c10c691b0d12e4684a41"
+  },
+  {
+   "path": "docs/topics/scheduler.rst",
+   "kind": "doc",
+   "lines": 47,
+   "chars": 1065,
+   "estTokens": 281,
+   "sha256": "bb2064ecccb194a9ad6201d50ebf216247631b71f9736aaefd449fcaf00986d5"
+  },
+  {
+   "path": "docs/topics/scrapyd.rst",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 188,
+   "estTokens": 61,
+   "sha256": "399ea397f206765999d4bbd11e7bb97a186cadd93f46ae2b32dafa1625c4f6fe"
+  },
+  {
+   "path": "docs/topics/security.rst",
+   "kind": "doc",
+   "lines": 350,
+   "chars": 12887,
+   "estTokens": 3236,
+   "sha256": "6103b39c144e3373bf98099c4a436c1cb88f99f3b7e3d6be4a0017c51a2b7c25"
+  },
+  {
+   "path": "docs/topics/selectors.rst",
+   "kind": "doc",
+   "lines": 1194,
+   "chars": 38278,
+   "estTokens": 9584,
+   "sha256": "f783cca5da50cdedbc8d1877eed4e6ca5f2084fa962eabff1577da9e12504814"
+  },
+  {
+   "path": "docs/topics/settings.rst",
+   "kind": "doc",
+   "lines": 2817,
+   "chars": 87075,
+   "estTokens": 21783,
+   "sha256": "96ef7b0095d3cb95b4ea2f0f06a35bbe70de1761a3179cda255c55f484723ce9"
+  },
+  {
+   "path": "docs/topics/shell.rst",
+   "kind": "doc",
+   "lines": 345,
+   "chars": 12098,
+   "estTokens": 3039,
+   "sha256": "54706170de4319603de7f75b70f207c40387a84bae935a77f3dc8f84cf9e1509"
+  },
+  {
+   "path": "docs/topics/signals.rst",
+   "kind": "doc",
+   "lines": 680,
+   "chars": 23206,
+   "estTokens": 5816,
+   "sha256": "975ff4399b624c28c5e3401acd96e6a1309bedc7677ee651fd2ddd340ebc5549"
+  },
+  {
+   "path": "docs/topics/spider-middleware.rst",
+   "kind": "doc",
+   "lines": 461,
+   "chars": 16702,
+   "estTokens": 4190,
+   "sha256": "f3d9470ac36bb6296efe4b5f8d3cbc2256fab54ddce0471a28458fccbeeec476"
+  },
+  {
+   "path": "docs/topics/spiders.rst",
+   "kind": "doc",
+   "lines": 582,
+   "chars": 17253,
+   "estTokens": 4328,
+   "sha256": "5ebdf74372475a0dba3b2d6ad100dcb2ad710aa68c15152dad0e4ec13da57f66"
+  },
+  {
+   "path": "docs/topics/stats.rst",
+   "kind": "doc",
+   "lines": 829,
+   "chars": 27458,
+   "estTokens": 6879,
+   "sha256": "e7bea78e4c49c3ef433f6afc7fa9b0c46edc2b780684d8c32c672af93a4ed9a4"
+  },
+  {
+   "path": "docs/topics/telnetconsole.rst",
+   "kind": "doc",
+   "lines": 240,
+   "chars": 8154,
+   "estTokens": 2053,
+   "sha256": "82c586f97e501cf3e9bcd55ece122e76a8172ae178ad74224239ed1e58579556"
+  },
+  {
+   "path": "docs/versioning.rst",
+   "kind": "doc",
+   "lines": 66,
+   "chars": 2012,
+   "estTokens": 517,
+   "sha256": "a33f61278943431f4969cf202a792256181bb7eeb224e687528cb81e11b65aeb"
+  },
+  {
+   "path": "AGENTS.md",
+   "kind": "doc",
+   "lines": 100,
+   "chars": 4920,
+   "estTokens": 1244,
+   "sha256": "d5095d3f5eab6825b8dea2cbbc475658c2949a50c5a7018d9b7410c686bd5c38"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "kind": "doc",
+   "lines": 134,
+   "chars": 5485,
+   "estTokens": 1386,
+   "sha256": "0c5491b9340a794d02cfb19d4d59de97a21d26c0a8aa6c4b619cad0f009c6bdd"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "kind": "doc",
+   "lines": 7,
+   "chars": 303,
+   "estTokens": 90,
+   "sha256": "7906a9a55a23b605a6767ae099e70edf67eaf4027ce4c68d52dee1b53e373926"
+  },
+  {
+   "path": "INSTALL.md",
+   "kind": "doc",
+   "lines": 5,
+   "chars": 155,
+   "estTokens": 53,
+   "sha256": "74cdd33bed1603578460b7a89cbc7f6042ab03c3fd66f16f0f72eb1535fd4e11"
+  },
+  {
+   "path": "NEWS",
+   "kind": "doc",
+   "lines": 2,
+   "chars": 18,
+   "estTokens": 19,
+   "sha256": "2a41d1b512693087eca84e5eb21f73f2511b2f1374cd4d8c811b4c6bbf5ab13a"
+  },
+  {
+   "path": "SECURITY.md",
+   "kind": "doc",
+   "lines": 13,
+   "chars": 307,
+   "estTokens": 91,
+   "sha256": "918ca2efc3e53dc5c057c20fca06b5944fd5c491898f56135bbbf6d8f77370bb"
+  },
+  {
+   "path": ".gitignore",
+   "kind": "config",
+   "lines": 32,
+   "chars": 332,
+   "estTokens": 112,
+   "sha256": "0a5121b4d43d6364c81b49ee35cd3e0fa8a3a5843f73b4cf58476e1871f1701c"
+  },
+  {
+   "path": ".pre-commit-config.yaml",
+   "kind": "config",
+   "lines": 42,
+   "chars": 930,
+   "estTokens": 288,
+   "sha256": "0506d6745c1ba024a86b6d78f03ab41a10236d75c1ae9975ecfb820480893c12"
+  },
+  {
+   "path": ".readthedocs.yml",
+   "kind": "config",
+   "lines": 9,
+   "chars": 145,
+   "estTokens": 57,
+   "sha256": "96b117d37db3adbccd1cbdb651220ea78cd8e30b710f9f7ac08c66465352f786"
+  },
+  {
+   "path": "codecov.yml",
+   "kind": "config",
+   "lines": 18,
+   "chars": 368,
+   "estTokens": 123,
+   "sha256": "23227c2059efcd312cabe33ef0210df90007c1f075c112f52a6afb761dfc3347"
+  },
+  {
+   "path": "docs/Makefile",
+   "kind": "config",
+   "lines": 21,
+   "chars": 633,
+   "estTokens": 201,
+   "sha256": "1caeeaaa022a5d41646a3fac03a23172fc38a3624eea1202efc65a613a4da645"
+  },
+  {
+   "path": "pyproject.toml",
+   "kind": "config",
+   "lines": 534,
+   "chars": 15726,
+   "estTokens": 4640,
+   "sha256": "a8480ebf269c221761c929e691a370eca35f2d49101a34e3eb4ec4c4662f4b45"
+  },
+  {
+   "path": "scrapy/templates/project/scrapy.cfg",
+   "kind": "config",
+   "lines": 12,
+   "chars": 273,
+   "estTokens": 95,
+   "sha256": "ad15def7a367023a52f3fd80b42fdf960cbbba57aab5db8b98f77e2bbdb4206e"
+  },
+  {
+   "path": "tox.ini",
+   "kind": "config",
+   "lines": 393,
+   "chars": 11086,
+   "estTokens": 3275,
+   "sha256": "e9f91784d7e7c48787ffdc77f82dfc6dc378c8456159e04ba36091b1d7234a72"
+  },
+  {
+   "path": "docs/_ext/scrapydocs.py",
+   "kind": "source",
+   "lines": 155,
+   "chars": 4820,
+   "estTokens": 1432,
+   "sha256": "4d6d9a694db06fba1a92cabd20c3db94241f0eb300ed100983a43e0cb6c3609e"
+  },
+  {
+   "path": "docs/_ext/scrapyfixautodoc.py",
+   "kind": "source",
+   "lines": 49,
+   "chars": 1585,
+   "estTokens": 481,
+   "sha256": "ee632a14d1c3c7c425863b10c9a53a1ae097e978eebe0167387745135d880704"
+  },
+  {
+   "path": "docs/_static/custom.css",
+   "kind": "source",
+   "lines": 57,
+   "chars": 1687,
+   "estTokens": 511,
+   "sha256": "9a6532321cff775725a32d9b947662b948b56c8e581ad5aee4f263fe98c32fb5"
+  },
+  {
+   "path": "docs/_static/selectors-sample1.html",
+   "kind": "source",
+   "lines": 17,
+   "chars": 667,
+   "estTokens": 211,
+   "sha256": "c8b221be99735c0819b5724804a6cefcbf951f81f018d7afe23176312a630d3c"
+  },
+  {
+   "path": "docs/_templates/layout.html",
+   "kind": "source",
+   "lines": 24,
+   "chars": 851,
+   "estTokens": 265,
+   "sha256": "dae83157037b53f265b1650b6ef6ac0a314fb1a299751f842d8dd2ecd0e75a49"
+  },
+  {
+   "path": "docs/_tests/quotes.html",
+   "kind": "source",
+   "lines": 281,
+   "chars": 10290,
+   "estTokens": 3041,
+   "sha256": "b4ecfd833044829004b2b89dcf21e3fbb586e0cdd02f2376c7e98191e8fd0b74"
+  },
+  {
+   "path": "docs/_tests/quotes1.html",
+   "kind": "source",
+   "lines": 281,
+   "chars": 10290,
+   "estTokens": 3041,
+   "sha256": "b4ecfd833044829004b2b89dcf21e3fbb586e0cdd02f2376c7e98191e8fd0b74"
+  },
+  {
+   "path": "docs/conf.py",
+   "kind": "source",
+   "lines": 180,
+   "chars": 6424,
+   "estTokens": 1904,
+   "sha256": "9576f008de079a2ec448cc4521c1efdb426dfc2cde520d2c535d67b8d973940d"
+  },
+  {
+   "path": "docs/utils/linkfix.py",
+   "kind": "source",
+   "lines": 69,
+   "chars": 1975,
+   "estTokens": 595,
+   "sha256": "2af1bcc5de8be525158f9d32ab47319d0e9003d3358f624b58f86ebcf19c1b41"
+  },
+  {
+   "path": "extras/coverage-report.sh",
+   "kind": "source",
+   "lines": 8,
+   "chars": 252,
+   "estTokens": 89,
+   "sha256": "851fac1b30c7e41462b49485869e1a959ca0eb5078c129a3a200c0c3dc4f69c6"
+  },
+  {
+   "path": "extras/github-release-notes.py",
+   "kind": "source",
+   "lines": 34,
+   "chars": 1331,
+   "estTokens": 406,
+   "sha256": "63d68a9e9bcf5868f7f9d3957b604350eaa62bfd48e71182e9cdaee5ca7ff306"
+  },
+  {
+   "path": "extras/pre-bump.py",
+   "kind": "source",
+   "lines": 69,
+   "chars": 2146,
+   "estTokens": 646,
+   "sha256": "3b17fbb1bb4d0e7e63e1ca78c1ecc6f5e0644d08202f6e137217ef2a8e6469a6"
+  },
+  {
+   "path": "extras/qps-bench-server.py",
+   "kind": "source",
+   "lines": 62,
+   "chars": 1634,
+   "estTokens": 495,
+   "sha256": "18bdb2776bc25e7cbaae156136dbfae01a8a203460e21fc83bd0f73c145531e3"
+  },
+  {
+   "path": "extras/qpsclient.py",
+   "kind": "source",
+   "lines": 53,
+   "chars": 1397,
+   "estTokens": 425,
+   "sha256": "75114e014df68088a7bbd3c3cfd697257b0bb96fd4d67b84a4bb492f77282a77"
+  },
+  {
+   "path": "extras/upgrade-ci-pins.py",
+   "kind": "source",
+   "lines": 187,
+   "chars": 6434,
+   "estTokens": 1907,
+   "sha256": "79e8aa6b468ce16058ccc5277b386ea837f92ad9693c8891bb42e74e26041dcd"
+  },
+  {
+   "path": "scrapy/__init__.py",
+   "kind": "source",
+   "lines": 42,
+   "chars": 958,
+   "estTokens": 296,
+   "sha256": "d734bf7c69be160081c35bae01ec9def7e11fb7ee2e86f1c983d1db9ea231e47"
+  },
+  {
+   "path": "scrapy/__main__.py",
+   "kind": "source",
+   "lines": 6,
+   "chars": 101,
+   "estTokens": 44,
+   "sha256": "c84f7c10100f2b3589fee6063e77f5f0492752251bed3f01753756b2ae01b4cb"
+  },
+  {
+   "path": "scrapy/_addons.py",
+   "kind": "source",
+   "lines": 73,
+   "chars": 2846,
+   "estTokens": 852,
+   "sha256": "0583eb68cbdd5bcbc2bf640d1c12e89d2db9d33e45d042df79c31aa0b66f5ac7"
+  },
+  {
+   "path": "scrapy/_extension.py",
+   "kind": "source",
+   "lines": 20,
+   "chars": 559,
+   "estTokens": 179,
+   "sha256": "810500ca0cb4757778d0dca5d3478dc365fdd42b2bd78c9d41c3b0f56f576b10"
+  },
+  {
+   "path": "scrapy/_logging/__init__.py",
+   "kind": "source",
+   "lines": 71,
+   "chars": 2244,
+   "estTokens": 674,
+   "sha256": "9cdea890b16d9171b03c75974efd8380ac95bb499ffe84ab083bfe55530569c8"
+  },
+  {
+   "path": "scrapy/_middleware.py",
+   "kind": "source",
+   "lines": 163,
+   "chars": 6196,
+   "estTokens": 1837,
+   "sha256": "878614dbf0a14835b01211a5409f1437ac4cca4c26ccb0763ab41a3b112f6583"
+  },
+  {
+   "path": "scrapy/addons.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 284,
+   "estTokens": 98,
+   "sha256": "fefafdaff2adc59f435c9b88701a18c72ff1dfa8b413b81ef557a58273566f1a"
+  },
+  {
+   "path": "scrapy/cmdline.py",
+   "kind": "source",
+   "lines": 251,
+   "chars": 7996,
+   "estTokens": 2366,
+   "sha256": "d103ad7b470118f780bacbd83e3378909da39a4b3eb90310bf43c56f9d7777be"
+  },
+  {
+   "path": "scrapy/commands/__init__.py",
+   "kind": "source",
+   "lines": 367,
+   "chars": 12827,
+   "estTokens": 3787,
+   "sha256": "d16f6d0d84f97d4a8eeb74ae3da116081e94ddf379915995372d7b00442c256a"
+  },
+  {
+   "path": "scrapy/commands/bench.py",
+   "kind": "source",
+   "lines": 79,
+   "chars": 2390,
+   "estTokens": 717,
+   "sha256": "a7e77d23f7202d51680b3c6e65943715d5802fac8ff9bcf36e0d94c6e33f8954"
+  },
+  {
+   "path": "scrapy/commands/check.py",
+   "kind": "source",
+   "lines": 197,
+   "chars": 7046,
+   "estTokens": 2087,
+   "sha256": "cde29f6d481cda1e491d6875ac95bb539d28239e0f49a655fc20c537d07ab834"
+  },
+  {
+   "path": "scrapy/commands/complete.py",
+   "kind": "source",
+   "lines": 168,
+   "chars": 5428,
+   "estTokens": 1611,
+   "sha256": "c0fcb0fb9ad03231c9608ea583dc09387be286282c438766513c3cd59778cc62"
+  },
+  {
+   "path": "scrapy/commands/crawl.py",
+   "kind": "source",
+   "lines": 33,
+   "chars": 910,
+   "estTokens": 282,
+   "sha256": "957f5bf2c3355e11d1bb93a95f29574fdf7d658c36224cbf0b832a2a853546c4"
+  },
+  {
+   "path": "scrapy/commands/edit.py",
+   "kind": "source",
+   "lines": 70,
+   "chars": 2113,
+   "estTokens": 636,
+   "sha256": "2187a02f6ba5c209727cf850ba33252576c781075af4936e6e504e379bccc432"
+  },
+  {
+   "path": "scrapy/commands/fetch.py",
+   "kind": "source",
+   "lines": 121,
+   "chars": 4075,
+   "estTokens": 1213,
+   "sha256": "57c353b7ea95d964e69b8bffae8d3207ab7ce33c267b2b14bde9117e0088de59"
+  },
+  {
+   "path": "scrapy/commands/genrequest.py",
+   "kind": "source",
+   "lines": 74,
+   "chars": 2275,
+   "estTokens": 684,
+   "sha256": "a5c29845e564adee273feb182277f8cf2d75c60c125320a16f2a6f078faac1f6"
+  },
+  {
+   "path": "scrapy/commands/genspider.py",
+   "kind": "source",
+   "lines": 246,
+   "chars": 8154,
+   "estTokens": 2413,
+   "sha256": "88d76506076a738b5fdfbcb348c465ddae2576de494e08b9332572cfc4c8950e"
+  },
+  {
+   "path": "scrapy/commands/list.py",
+   "kind": "source",
+   "lines": 24,
+   "chars": 683,
+   "estTokens": 215,
+   "sha256": "cf32d554daae0cd39f04db7a2ae07a55d86dccc2b7ab763519302915baf42cde"
+  },
+  {
+   "path": "scrapy/commands/parse.py",
+   "kind": "source",
+   "lines": 432,
+   "chars": 14934,
+   "estTokens": 4407,
+   "sha256": "3ebecdbf42aabd4a57e38483b93480f17f7ac55cc6790536e0d91b662d1684e7"
+  },
+  {
+   "path": "scrapy/commands/runspider.py",
+   "kind": "source",
+   "lines": 75,
+   "chars": 2807,
+   "estTokens": 840,
+   "sha256": "55432a5770ba2fd4bd1c6c3ca13cce74566e05d214257c8468155b2aa8c25e5a"
+  },
+  {
+   "path": "scrapy/commands/settings.py",
+   "kind": "source",
+   "lines": 109,
+   "chars": 3782,
+   "estTokens": 1127,
+   "sha256": "6339b46dbeb223c9f4ec72beb6cc08335837e0586e2ba66de3124dfd765f133e"
+  },
+  {
+   "path": "scrapy/commands/shell.py",
+   "kind": "source",
+   "lines": 158,
+   "chars": 5654,
+   "estTokens": 1677,
+   "sha256": "e5991fdfa25b91863d440fd752d8ea1f3dcfb6c0e2dfe7744644755efdd43c98"
+  },
+  {
+   "path": "scrapy/commands/startproject.py",
+   "kind": "source",
+   "lines": 142,
+   "chars": 4461,
+   "estTokens": 1327,
+   "sha256": "812ffff6ec5e3a609d8eb6c701e3a2b1747d77b3be8b65d3e3f8afbf8c19223a"
+  },
+  {
+   "path": "scrapy/commands/version.py",
+   "kind": "source",
+   "lines": 37,
+   "chars": 1104,
+   "estTokens": 339,
+   "sha256": "e75dfaedbdf24069eb858f859ecdeb83d70bed698f909819f8377973471310b8"
+  },
+  {
+   "path": "scrapy/commands/view.py",
+   "kind": "source",
+   "lines": 29,
+   "chars": 892,
+   "estTokens": 277,
+   "sha256": "e25ddc6617f1c2b7a24f066ba12629f45db9af08d4a3dc3a9faf8a0e5a1c7d35"
+  },
+  {
+   "path": "scrapy/contracts/__init__.py",
+   "kind": "source",
+   "lines": 354,
+   "chars": 12808,
+   "estTokens": 3782,
+   "sha256": "738583d2d3752b6f79cb9039f0c64280e7dbb48a0de35131e214f2f8a77f7c74"
+  },
+  {
+   "path": "scrapy/contracts/default.py",
+   "kind": "source",
+   "lines": 243,
+   "chars": 6166,
+   "estTokens": 1828,
+   "sha256": "3f55a2d87bd559586fef85ff7a61e2dab19fe552d95d0ea446ed8030c5c34a52"
+  },
+  {
+   "path": "scrapy/core/__init__.py",
+   "kind": "source",
+   "lines": 4,
+   "chars": 51,
+   "estTokens": 29,
+   "sha256": "a96ad97827da3b4adcd2183e316d856a6935dd2f94e55701aa627347110bf267"
+  },
+  {
+   "path": "scrapy/core/_http2/agent.py",
+   "kind": "source",
+   "lines": 200,
+   "chars": 7599,
+   "estTokens": 2249,
+   "sha256": "1d35c020eafa55b94bd0cd0c683ebd3770a9204a7e384d12882a17e278604462"
+  },
+  {
+   "path": "scrapy/core/_http2/protocol.py",
+   "kind": "source",
+   "lines": 535,
+   "chars": 21390,
+   "estTokens": 6306,
+   "sha256": "4b668c891dbf2aeac33847a727e00fcb98917152eca3b796ac85b7f934e69160"
+  },
+  {
+   "path": "scrapy/core/_http2/stream.py",
+   "kind": "source",
+   "lines": 558,
+   "chars": 21859,
+   "estTokens": 6444,
+   "sha256": "bb01161d77a5f18ba2218368593c75147da12a738c2b6fe62a2abc0a791ef912"
+  },
+  {
+   "path": "scrapy/core/_scraper.py",
+   "kind": "source",
+   "lines": 585,
+   "chars": 22607,
+   "estTokens": 6664,
+   "sha256": "b552556dcdfe21868c6948860b86a18e8b4d7bb9a03245e1af7bf0048c7c1643"
+  },
+  {
+   "path": "scrapy/core/_spidermw.py",
+   "kind": "source",
+   "lines": 325,
+   "chars": 13282,
+   "estTokens": 3921,
+   "sha256": "f7e74ff2e3d771d293b041f8bb73fe22e3fc929ab4345a95626780c960ae0f2c"
+  },
+  {
+   "path": "scrapy/core/downloader/__init__.py",
+   "kind": "source",
+   "lines": 817,
+   "chars": 33716,
+   "estTokens": 9931,
+   "sha256": "84d368b937b2feca51a57f50f92c095e59b31872136f2f93ceb719ef087cf6b6"
+  },
+  {
+   "path": "scrapy/core/downloader/_idna_patch.py",
+   "kind": "source",
+   "lines": 78,
+   "chars": 2870,
+   "estTokens": 859,
+   "sha256": "58e8ea56221bc933fda3f05bffbf0a4316dc91e65797b603b4f426c26560fc1c"
+  },
+  {
+   "path": "scrapy/core/downloader/_middleware.py",
+   "kind": "source",
+   "lines": 336,
+   "chars": 14286,
+   "estTokens": 4216,
+   "sha256": "1b2195b97e1c2274d0298c26fe92b903c577f535227838a9c600887fd3adb48a"
+  },
+  {
+   "path": "scrapy/core/downloader/contextfactory.py",
+   "kind": "source",
+   "lines": 334,
+   "chars": 13040,
+   "estTokens": 3850,
+   "sha256": "4f6a4866cc8ed0c314450e82ebcc8ec93aa242338df8e8ede1ad68c2565c42dc"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/__init__.py",
+   "kind": "source",
+   "lines": 275,
+   "chars": 11004,
+   "estTokens": 3251,
+   "sha256": "71952ab5d380c8ef09d804f50900b347a3a9d14768dc557eaaedd41e3869aac3"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/_aioftp.py",
+   "kind": "source",
+   "lines": 281,
+   "chars": 10443,
+   "estTokens": 3086,
+   "sha256": "4a1eaac6eeab7c1dda29fac0a3a775fcda079f3d09a5ec49bd2020c8641db419"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/_aiohttp.py",
+   "kind": "source",
+   "lines": 270,
+   "chars": 9856,
+   "estTokens": 2913,
+   "sha256": "8b1f5c709f46f4ac1ee9e54af24e39fb575e1376df2feb4a7facf953b8f151ea"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/_base_http.py",
+   "kind": "source",
+   "lines": 81,
+   "chars": 2892,
+   "estTokens": 865,
+   "sha256": "2141a2554ff417a1412371099a771b662ace54063bcbd21924c56705f1578e88"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/_base_streaming.py",
+   "kind": "source",
+   "lines": 398,
+   "chars": 14959,
+   "estTokens": 4414,
+   "sha256": "649fd8dffc0a9df7fe431dcacbd07296229c44653bea164aea711b0b322fe89e"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/_httpx.py",
+   "kind": "source",
+   "lines": 293,
+   "chars": 11051,
+   "estTokens": 3265,
+   "sha256": "bbef353d88c090038aa7c8d9e12888f66133b6094763f61725ffe7f33fcdf01b"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/base.py",
+   "kind": "source",
+   "lines": 32,
+   "chars": 787,
+   "estTokens": 246,
+   "sha256": "d4b25b874d0d1a3bdc9dfd3296783b8db6d52a9b4418e259c3ff1c239dd6a251"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/datauri.py",
+   "kind": "source",
+   "lines": 25,
+   "chars": 832,
+   "estTokens": 259,
+   "sha256": "666d341f465de2c9f5feedaf2ccf33c3e7a3130c66cae203c843621b6ad3bc74"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/file.py",
+   "kind": "source",
+   "lines": 23,
+   "chars": 737,
+   "estTokens": 231,
+   "sha256": "2a789bd6b9a3a8ef78aaab5307be1e86fd8b5e7e82175a85ad11c60d5d558460"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/ftp.py",
+   "kind": "source",
+   "lines": 208,
+   "chars": 8137,
+   "estTokens": 2408,
+   "sha256": "b5d2e04c19f3aae62a33c8f80931da7cd15a1fa4c6e568b847821fe973c573a4"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/http.py",
+   "kind": "source",
+   "lines": 20,
+   "chars": 557,
+   "estTokens": 178,
+   "sha256": "74b4b21bca9f9e2753dfd4ab29efd5cc113032978bd28144404ce6c4a2a2b780"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/http11.py",
+   "kind": "source",
+   "lines": 1301,
+   "chars": 49724,
+   "estTokens": 14639,
+   "sha256": "663bac998dec17fca0b75eca8c9a19cb4dc30c0e3b38271f663e89d0f6cf9335"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/http2.py",
+   "kind": "source",
+   "lines": 147,
+   "chars": 5166,
+   "estTokens": 1534,
+   "sha256": "a4fd8cf98f50fd47296a1a5eec93157cf31e36dcdd2c6111b2c5bf0079b737f1"
+  },
+  {
+   "path": "scrapy/core/downloader/handlers/s3.py",
+   "kind": "source",
+   "lines": 86,
+   "chars": 3470,
+   "estTokens": 1035,
+   "sha256": "e71f6d145d04df67a9504f3c6ce734e644d37dd3b0655769c08c83274359a2e3"
+  },
+  {
+   "path": "scrapy/core/downloader/middleware.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 354,
+   "estTokens": 119,
+   "sha256": "755d6bf89eb5d83ebe6d16192f2daa52c4297758e95bc3c84474ccc3fdbc3386"
+  },
+  {
+   "path": "scrapy/core/downloader/tls.py",
+   "kind": "source",
+   "lines": 173,
+   "chars": 5579,
+   "estTokens": 1655,
+   "sha256": "a2c8e84aa1bc48cdb4f1a6876c5665b8dabc69e06990a96f24038a7185808c83"
+  },
+  {
+   "path": "scrapy/core/engine.py",
+   "kind": "source",
+   "lines": 1118,
+   "chars": 44664,
+   "estTokens": 13151,
+   "sha256": "4e0ebd9bfd99b0be59089ff706082605a4a600d22942cf29f2d3fafba4891240"
+  },
+  {
+   "path": "scrapy/core/scheduler.py",
+   "kind": "source",
+   "lines": 596,
+   "chars": 23214,
+   "estTokens": 6842,
+   "sha256": "55875e48773fcc4175e07114d1c80b4e2f8c14a4a359377e825e8c70d51a2465"
+  },
+  {
+   "path": "scrapy/core/scraper.py",
+   "kind": "source",
+   "lines": 19,
+   "chars": 375,
+   "estTokens": 125,
+   "sha256": "74af29b12d4878d9e3252ccca9b65360578b4278377e4deb4a082a535ab37dac"
+  },
+  {
+   "path": "scrapy/core/spidermw.py",
+   "kind": "source",
+   "lines": 18,
+   "chars": 398,
+   "estTokens": 132,
+   "sha256": "6c3fb492b342ffae0c59c7574cbe48ee669b4f42c32751f24c904628844020d2"
+  },
+  {
+   "path": "scrapy/crawler.py",
+   "kind": "source",
+   "lines": 1387,
+   "chars": 56456,
+   "estTokens": 16619,
+   "sha256": "7edc19e53466337acad791ab5a3a31bb4ae96de410f2a4b6d5bb3ffe5237aa30"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/cookies.py",
+   "kind": "source",
+   "lines": 179,
+   "chars": 6319,
+   "estTokens": 1873,
+   "sha256": "b1ea1e71724cc4371a9fdb3f0d3c173e3d7d1a0a9241a6c690542f9bfc057251"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/defaultheaders.py",
+   "kind": "source",
+   "lines": 38,
+   "chars": 1051,
+   "estTokens": 324,
+   "sha256": "99593df821ce44d7e1117085ec2b69d598937842e01f2c1238543fec28934404"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/downloadtimeout.py",
+   "kind": "source",
+   "lines": 42,
+   "chars": 1333,
+   "estTokens": 407,
+   "sha256": "30a34d4e104ebaa367627b40b7c9d1356744efbeff229a559df723f7da46ca38"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/httpauth.py",
+   "kind": "source",
+   "lines": 120,
+   "chars": 4134,
+   "estTokens": 1230,
+   "sha256": "ef4cafc55b000a04307674324e781e99f000ad6486ee689f4d78f1743b8c72e7"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/httpcache.py",
+   "kind": "source",
+   "lines": 256,
+   "chars": 10065,
+   "estTokens": 2975,
+   "sha256": "28d817e1ee62c84b0e6728ff24a7459dd1eb326b07d736245b35c43d890289e0"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/httpcompression.py",
+   "kind": "source",
+   "lines": 225,
+   "chars": 9009,
+   "estTokens": 2664,
+   "sha256": "808e16422b6bb32fcf5cb99d321cf24326a403ed2a688eaa50875a2684ecdde6"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/httpproxy.py",
+   "kind": "source",
+   "lines": 99,
+   "chars": 3834,
+   "estTokens": 1142,
+   "sha256": "2d87f39a4c780e3e92a8d66011cdb22a49f07991043cc05eef6a03690b58f657"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/jsonvalidation.py",
+   "kind": "source",
+   "lines": 48,
+   "chars": 1410,
+   "estTokens": 429,
+   "sha256": "27b080d05342ef0ec942434a391ca02c9b1056af95952f536b9741c88d4aeeba"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/offsite.py",
+   "kind": "source",
+   "lines": 135,
+   "chars": 4984,
+   "estTokens": 1480,
+   "sha256": "c0be7feaf59221ab75a6ab9ceb60628947bc29e3995c2adcf3f4f17e10f49511"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/redirect.py",
+   "kind": "source",
+   "lines": 336,
+   "chars": 13780,
+   "estTokens": 4067,
+   "sha256": "08442767a225cb30bc12edb0b0695855c6c5afff74e25e7d343775f2b497bab5"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/retry.py",
+   "kind": "source",
+   "lines": 208,
+   "chars": 7859,
+   "estTokens": 2326,
+   "sha256": "57e923732fbc2fcddc00605cfeff5440144b49b14175e218adb127dfe3c99535"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/robotstxt.py",
+   "kind": "source",
+   "lines": 249,
+   "chars": 10040,
+   "estTokens": 2967,
+   "sha256": "3152c42842344f77c6971a5c1ee3a0a46c426f0d0a2e1ab18c1e8a6a56562779"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/stats.py",
+   "kind": "source",
+   "lines": 87,
+   "chars": 3091,
+   "estTokens": 924,
+   "sha256": "260fd01c1e07e0d8dc5188f7c1305dd72e51ff10fce5767966fcfa4ce0db92b6"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/uriuserinfo.py",
+   "kind": "source",
+   "lines": 58,
+   "chars": 1840,
+   "estTokens": 556,
+   "sha256": "3a5bdc1620654d0af25482658ac42a9a2901b7cb4c7bdd09c8c5c22fa0199173"
+  },
+  {
+   "path": "scrapy/downloadermiddlewares/useragent.py",
+   "kind": "source",
+   "lines": 41,
+   "chars": 1348,
+   "estTokens": 411,
+   "sha256": "792b52e343c795eaf31198b7574e9dd97ec1cd40e5911b2a6e71ee064ce82d64"
+  },
+  {
+   "path": "scrapy/dupefilters.py",
+   "kind": "source",
+   "lines": 245,
+   "chars": 8457,
+   "estTokens": 2502,
+   "sha256": "6e93f3b87fadd5f1caf69c2643bb86c9dcd87b78796ad5c9acf39aaafca8055e"
+  },
+  {
+   "path": "scrapy/exceptions.py",
+   "kind": "source",
+   "lines": 208,
+   "chars": 6659,
+   "estTokens": 1973,
+   "sha256": "ff8d884ef44abd440fb05885ff1699c5717040ff578677880fda81ff3bb578f3"
+  },
+  {
+   "path": "scrapy/exporters.py",
+   "kind": "source",
+   "lines": 460,
+   "chars": 17478,
+   "estTokens": 5155,
+   "sha256": "36276cab208ceda379a15c4b02c270e34f7f8c4dfd7aa4af8819ca3563beafbc"
+  },
+  {
+   "path": "scrapy/extension.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 298,
+   "estTokens": 102,
+   "sha256": "f077a826982ce342968758458ad4f288e85ea4fa0057efb60c686c1601c7c016"
+  },
+  {
+   "path": "scrapy/extensions/closespider.py",
+   "kind": "source",
+   "lines": 148,
+   "chars": 5573,
+   "estTokens": 1654,
+   "sha256": "b896c9cbb5703b4362882761cb0be5ed55e10cfae3c614c2b62c2efe7b94a17b"
+  },
+  {
+   "path": "scrapy/extensions/corestats.py",
+   "kind": "source",
+   "lines": 59,
+   "chars": 2364,
+   "estTokens": 710,
+   "sha256": "4331dd151cad5ace8d36c6388a60a87682010bc7848e38360b8ec5e8c55c1ef7"
+  },
+  {
+   "path": "scrapy/extensions/debug.py",
+   "kind": "source",
+   "lines": 76,
+   "chars": 2302,
+   "estTokens": 692,
+   "sha256": "2ad8034b8f31d73a474d11dc650eaecde184667c514af167fbbd9997a4df0989"
+  },
+  {
+   "path": "scrapy/extensions/event_loop_lag.py",
+   "kind": "source",
+   "lines": 71,
+   "chars": 2571,
+   "estTokens": 771,
+   "sha256": "beb5d18d363b675adb6d6cb40527253601ae5bef426e414ae18df4c4036a2ad0"
+  },
+  {
+   "path": "scrapy/extensions/feedexport.py",
+   "kind": "source",
+   "lines": 1143,
+   "chars": 43957,
+   "estTokens": 12943,
+   "sha256": "b253c06f827219a013506fdc17a68710acc2e1f614ca957b3214d7d655b59683"
+  },
+  {
+   "path": "scrapy/extensions/httpcache.py",
+   "kind": "source",
+   "lines": 461,
+   "chars": 18114,
+   "estTokens": 5342,
+   "sha256": "2c649e0cd37f8c7eadfddaa54881973a30db2e8fb691baae704bd14fcf29407e"
+  },
+  {
+   "path": "scrapy/extensions/logcount.py",
+   "kind": "source",
+   "lines": 46,
+   "chars": 1336,
+   "estTokens": 407,
+   "sha256": "80e17b5665cecf2e8691cd3435b1617138fe141a8ab064996a9d24d9e8573eaf"
+  },
+  {
+   "path": "scrapy/extensions/logstats.py",
+   "kind": "source",
+   "lines": 97,
+   "chars": 3330,
+   "estTokens": 994,
+   "sha256": "320f2b10217d457971305313b74cdeffaceeb5b126303367e250722ebc081231"
+  },
+  {
+   "path": "scrapy/extensions/memdebug.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 1151,
+   "estTokens": 353,
+   "sha256": "842bc9dbb8c2584ea38f3495e066e5721e0472161c5390fff7adf04c4a1ea4b4"
+  },
+  {
+   "path": "scrapy/extensions/memusage.py",
+   "kind": "source",
+   "lines": 184,
+   "chars": 7502,
+   "estTokens": 2221,
+   "sha256": "5f5eff0c89f4128d36dbaa3bb968c17ab42b5c4ecc5f146096e83105c7ca5420"
+  },
+  {
+   "path": "scrapy/extensions/periodic_log.py",
+   "kind": "source",
+   "lines": 185,
+   "chars": 6298,
+   "estTokens": 1867,
+   "sha256": "f44dec49bfd5ebfcd51d4185e3ac8a1dbae0b87504a0764c48d1eb6cac51f80e"
+  },
+  {
+   "path": "scrapy/extensions/postprocessing.py",
+   "kind": "source",
+   "lines": 164,
+   "chars": 4812,
+   "estTokens": 1430,
+   "sha256": "1e9db1f8c02e6716c5b6a7a0e329301233ac1fafbed58005075174446f438108"
+  },
+  {
+   "path": "scrapy/extensions/remote_control.py",
+   "kind": "source",
+   "lines": 349,
+   "chars": 13370,
+   "estTokens": 3947,
+   "sha256": "42ddfc10afaca79a6cacdbe35fd65c6c0a3a51a69023cdc11ce19930b808bf65"
+  },
+  {
+   "path": "scrapy/extensions/spiderstate.py",
+   "kind": "source",
+   "lines": 95,
+   "chars": 3077,
+   "estTokens": 919,
+   "sha256": "e2bba594efcafcc19dc906000ba8c9e98d31c81de914496b6bd9433a170f7d68"
+  },
+  {
+   "path": "scrapy/extensions/statsmailer.py",
+   "kind": "source",
+   "lines": 54,
+   "chars": 1891,
+   "estTokens": 571,
+   "sha256": "f0fd6b15589f07731d41bbbde156e75659cad74048aa13a7ae9a78b229596396"
+  },
+  {
+   "path": "scrapy/extensions/telnet.py",
+   "kind": "source",
+   "lines": 155,
+   "chars": 5658,
+   "estTokens": 1679,
+   "sha256": "682c206230b04ef6273d4df3baa8a864db6b149d5ba1b74eb19eb6f9a217945b"
+  },
+  {
+   "path": "scrapy/extensions/throttle.py",
+   "kind": "source",
+   "lines": 126,
+   "chars": 4541,
+   "estTokens": 1350,
+   "sha256": "c1cdc08ef02695d4e9c760515f6054de54c83c36fc69a6eeade82320f5a7609e"
+  },
+  {
+   "path": "scrapy/http/__init__.py",
+   "kind": "source",
+   "lines": 33,
+   "chars": 934,
+   "estTokens": 289,
+   "sha256": "d555dc830e6190de66358c4c805b76ee6e0eac3ea915e05f1e0a26aa99a33999"
+  },
+  {
+   "path": "scrapy/http/cookies.py",
+   "kind": "source",
+   "lines": 235,
+   "chars": 7864,
+   "estTokens": 2327,
+   "sha256": "c2dc736351d5a23d7cb5b301e60db893fa859d9f62f23359195ddc297dcb6044"
+  },
+  {
+   "path": "scrapy/http/headers.py",
+   "kind": "source",
+   "lines": 276,
+   "chars": 10004,
+   "estTokens": 2957,
+   "sha256": "5a5f484ca9aecf5d24062abaae09006e1a27b58fc25a2d462dd4950c0eae808b"
+  },
+  {
+   "path": "scrapy/http/request/__init__.py",
+   "kind": "source",
+   "lines": 598,
+   "chars": 21586,
+   "estTokens": 6363,
+   "sha256": "fd1052c8c8e807e3bef24729003d300106311d6bf88f440a2ce3233258a27d3c"
+  },
+  {
+   "path": "scrapy/http/request/form.py",
+   "kind": "source",
+   "lines": 322,
+   "chars": 10808,
+   "estTokens": 3193,
+   "sha256": "11bcfe134f3544c91010976c160d1cae0605934d5b33f9144365713b2e297e37"
+  },
+  {
+   "path": "scrapy/http/request/json_request.py",
+   "kind": "source",
+   "lines": 73,
+   "chars": 2338,
+   "estTokens": 702,
+   "sha256": "5b124f4cb126c0bbb8b39051087654c20908a4ea74ea64e7314fe98d6ad0007b"
+  },
+  {
+   "path": "scrapy/http/request/rpc.py",
+   "kind": "source",
+   "lines": 43,
+   "chars": 1198,
+   "estTokens": 367,
+   "sha256": "96aaf4a2d1d15e94954efc2c31d51333ccf6079def0c0f77312ab7789b94b399"
+  },
+  {
+   "path": "scrapy/http/response/__init__.py",
+   "kind": "source",
+   "lines": 382,
+   "chars": 12918,
+   "estTokens": 3814,
+   "sha256": "930078f0f25c9978410af46dd4499d0d279f2a20890f7585f695b7bed773d94c"
+  },
+  {
+   "path": "scrapy/http/response/body_file.py",
+   "kind": "source",
+   "lines": 41,
+   "chars": 1214,
+   "estTokens": 372,
+   "sha256": "2e4a1ce997ee0380a0ea40a68fb4a9168903707e8174d0ce228646462e308107"
+  },
+  {
+   "path": "scrapy/http/response/html.py",
+   "kind": "source",
+   "lines": 14,
+   "chars": 346,
+   "estTokens": 116,
+   "sha256": "4579f4f992620e3681816828525098584758a3740ae2a10c96393be05e5a80d1"
+  },
+  {
+   "path": "scrapy/http/response/json.py",
+   "kind": "source",
+   "lines": 6,
+   "chars": 106,
+   "estTokens": 46,
+   "sha256": "6f702627b2a73ee1569e23dd75a7771172890624ccd09ff9b60c0bd6fbeb08e1"
+  },
+  {
+   "path": "scrapy/http/response/text.py",
+   "kind": "source",
+   "lines": 425,
+   "chars": 15340,
+   "estTokens": 4526,
+   "sha256": "b04b5b740c38d6678bbd3a52da07e61805bfbd6d90c47d548bc5d0e8df40f46f"
+  },
+  {
+   "path": "scrapy/http/response/xml.py",
+   "kind": "source",
+   "lines": 14,
+   "chars": 344,
+   "estTokens": 116,
+   "sha256": "1eea66649dab10cefe60fab460dbbb48b9268ab99035032fd43c132069fa0ca9"
+  },
+  {
+   "path": "scrapy/interfaces.py",
+   "kind": "source",
+   "lines": 24,
+   "chars": 468,
+   "estTokens": 152,
+   "sha256": "8bc2eaee90d338e59837e7131e4b57ef526367c969f875ea8e53204822f4b852"
+  },
+  {
+   "path": "scrapy/item.py",
+   "kind": "source",
+   "lines": 155,
+   "chars": 5415,
+   "estTokens": 1607,
+   "sha256": "5a192aea082c9fcb01f8a74813bbdeed9c653a93d0097b2ae91b45b7bd37b3f2"
+  },
+  {
+   "path": "scrapy/link.py",
+   "kind": "source",
+   "lines": 62,
+   "chars": 2082,
+   "estTokens": 627,
+   "sha256": "be60b3449000eef20fd03c0d7d7b13bcc145a0471db00e9cad919d2286c65daf"
+  },
+  {
+   "path": "scrapy/linkextractors/__init__.py",
+   "kind": "source",
+   "lines": 147,
+   "chars": 2234,
+   "estTokens": 672,
+   "sha256": "1babac4750c79078bed6653214fe69f1956cfe2c5b7b60fc609e041fd11488f0"
+  },
+  {
+   "path": "scrapy/linkextractors/lxmlhtml.py",
+   "kind": "source",
+   "lines": 459,
+   "chars": 17733,
+   "estTokens": 5230,
+   "sha256": "3129a1a3d9d563e14dff6fd1b90db9e7ff203e1e79d974280f4ffd272ffadff0"
+  },
+  {
+   "path": "scrapy/loader/__init__.py",
+   "kind": "source",
+   "lines": 107,
+   "chars": 3772,
+   "estTokens": 1124,
+   "sha256": "3f2bb5ffea1b30ae9b35a9a6ee0448bfad6a84e71ee559280b9c8f9eb30b5351"
+  },
+  {
+   "path": "scrapy/logformatter.py",
+   "kind": "source",
+   "lines": 195,
+   "chars": 6663,
+   "estTokens": 1974,
+   "sha256": "f81af9e8a5f3d36e8eff290d5da35dcf503680b3521eb37a253e49adcba9f398"
+  },
+  {
+   "path": "scrapy/mail.py",
+   "kind": "source",
+   "lines": 242,
+   "chars": 7467,
+   "estTokens": 2211,
+   "sha256": "23c9f0fa84fab7d02e3957979129847ad5a586149da73c95d2dc1211a7e2b707"
+  },
+  {
+   "path": "scrapy/middleware.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 302,
+   "estTokens": 103,
+   "sha256": "630aacfd02a5a70fdb3f53618b9e28b17a2380ce7145c564db43363061063ebf"
+  },
+  {
+   "path": "scrapy/pipelines/__init__.py",
+   "kind": "source",
+   "lines": 160,
+   "chars": 5835,
+   "estTokens": 1731,
+   "sha256": "67feb53536f99a07d0b7258bc3f2862185ef600f21bccf701c425ec8545965de"
+  },
+  {
+   "path": "scrapy/pipelines/files.py",
+   "kind": "source",
+   "lines": 976,
+   "chars": 35143,
+   "estTokens": 10351,
+   "sha256": "543f8f9540cb4c8521cf9343aacc3b8769f2b26b069c605cfe450e37d8581c51"
+  },
+  {
+   "path": "scrapy/pipelines/images.py",
+   "kind": "source",
+   "lines": 318,
+   "chars": 11118,
+   "estTokens": 3284,
+   "sha256": "4659a59cf8bd5ef41510ad2b1ecdd46bd53178d489af9df2deef391d3984d7a4"
+  },
+  {
+   "path": "scrapy/pipelines/media.py",
+   "kind": "source",
+   "lines": 356,
+   "chars": 12866,
+   "estTokens": 3799,
+   "sha256": "453829cc872ea9a99eaca66f37c9ce6e1e3450a10d26784e502a03934f566258"
+  },
+  {
+   "path": "scrapy/pqueues.py",
+   "kind": "source",
+   "lines": 510,
+   "chars": 18229,
+   "estTokens": 5376,
+   "sha256": "688105942ef18192a8317a47a0c144677faa1c15ad202ed5dde68ee6597d3a32"
+  },
+  {
+   "path": "scrapy/resolver.py",
+   "kind": "source",
+   "lines": 157,
+   "chars": 5417,
+   "estTokens": 1608,
+   "sha256": "083c00e146da26a38dfd2c471cdb1e07e64c5c8d6dcafbceec060b7a548d211b"
+  },
+  {
+   "path": "scrapy/responsetypes.py",
+   "kind": "source",
+   "lines": 138,
+   "chars": 5408,
+   "estTokens": 1605,
+   "sha256": "755da83dc2953aaa5f71270291153353077c1bbfd0a564846421565c8ba7e1a8"
+  },
+  {
+   "path": "scrapy/robotstxt.py",
+   "kind": "source",
+   "lines": 157,
+   "chars": 5599,
+   "estTokens": 1661,
+   "sha256": "7025c4470cb2862f98eae94240aa0d04d38e64856cc7ee6d0ecde6c89836959b"
+  },
+  {
+   "path": "scrapy/selector/__init__.py",
+   "kind": "source",
+   "lines": 12,
+   "chars": 149,
+   "estTokens": 58,
+   "sha256": "a1ee3868c146ce4c2a08d70596ed9215da6a6030f8a5b222d2f6caefdc51a175"
+  },
+  {
+   "path": "scrapy/selector/unified.py",
+   "kind": "source",
+   "lines": 136,
+   "chars": 5154,
+   "estTokens": 1530,
+   "sha256": "bf85f64148096a4b88ef2f21c3f4c78626a42f1d2ee65d8c450615ba7d276cc0"
+  },
+  {
+   "path": "scrapy/settings/__init__.py",
+   "kind": "source",
+   "lines": 757,
+   "chars": 28427,
+   "estTokens": 8375,
+   "sha256": "b079ad61a0710b4876a79fab5212ff8f03125872f71a089227edd8f71020c3fe"
+  },
+  {
+   "path": "scrapy/settings/default_settings.py",
+   "kind": "source",
+   "lines": 702,
+   "chars": 20464,
+   "estTokens": 6033,
+   "sha256": "c7e1b4786aea7210771ac3bae86bc5655c8239de93ed17d7be63a0a39c3d3da6"
+  },
+  {
+   "path": "scrapy/shell.py",
+   "kind": "source",
+   "lines": 303,
+   "chars": 11744,
+   "estTokens": 3469,
+   "sha256": "ac0ccd12d9495d3fb35bf6b9c39eb69f6111a834ce7df83a2478a0b97f6aa1cd"
+  },
+  {
+   "path": "scrapy/signalmanager.py",
+   "kind": "source",
+   "lines": 183,
+   "chars": 6253,
+   "estTokens": 1854,
+   "sha256": "10f9cd7ac32a24ea6b6fd035873dc6c90477aebf4db660e17f5105a41015f0f8"
+  },
+  {
+   "path": "scrapy/signals.py",
+   "kind": "source",
+   "lines": 65,
+   "chars": 2466,
+   "estTokens": 740,
+   "sha256": "455fe8b41d764c1b91d531ce1171985e8a3a7f71712963468d7566342952bc33"
+  },
+  {
+   "path": "scrapy/spiderloader.py",
+   "kind": "source",
+   "lines": 155,
+   "chars": 5313,
+   "estTokens": 1577,
+   "sha256": "71006f8105f1c450d7ee83d729acab4725397a853c80d7e7923d5580ca7dc15f"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/base.py",
+   "kind": "source",
+   "lines": 112,
+   "chars": 3907,
+   "estTokens": 1164,
+   "sha256": "df6dd2ec0d514bfb406a9a9acc50195f7495ec23efd121d896340a550cbcc2d8"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/depth.py",
+   "kind": "source",
+   "lines": 131,
+   "chars": 4376,
+   "estTokens": 1302,
+   "sha256": "44937245da90f2ae75047b3ba471aef1b642bac0f532a86348b25299a9e79808"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/httperror.py",
+   "kind": "source",
+   "lines": 124,
+   "chars": 4315,
+   "estTokens": 1284,
+   "sha256": "49f5f287ebd2ff7be139713ea5036af58f7e78e0a3f6310ba8e09d2b02b09862"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/metacopy.py",
+   "kind": "source",
+   "lines": 67,
+   "chars": 2208,
+   "estTokens": 664,
+   "sha256": "338e74c86918182442a4c689d65d8c3109098edc246688dd80f6e00d8e92823a"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/referer.py",
+   "kind": "source",
+   "lines": 445,
+   "chars": 16914,
+   "estTokens": 4989,
+   "sha256": "e3b9495a50cd7b6fde2f175558446d14a5bf41279f0f216a6dafb4987f8161a8"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/start.py",
+   "kind": "source",
+   "lines": 32,
+   "chars": 870,
+   "estTokens": 270,
+   "sha256": "7103f33be96dccdbd45b6813c19552e59c3b22a78a04090e701217ee611c6080"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/stickymeta.py",
+   "kind": "source",
+   "lines": 41,
+   "chars": 1410,
+   "estTokens": 429,
+   "sha256": "415f8b3c36b9bbf32cbbe84625c6843714cf95b2323ad332ab84b8c54861e364"
+  },
+  {
+   "path": "scrapy/spidermiddlewares/urllength.py",
+   "kind": "source",
+   "lines": 50,
+   "chars": 1387,
+   "estTokens": 422,
+   "sha256": "d87827b92761624385846a566bdb77386d721aaf2564d6425da16d9cc060558c"
+  },
+  {
+   "path": "scrapy/spiders/__init__.py",
+   "kind": "source",
+   "lines": 346,
+   "chars": 12844,
+   "estTokens": 3792,
+   "sha256": "c4f5063b1daf0daf5a790de44edecda7fcce416c75ab47121e7f19af5f601d14"
+  },
+  {
+   "path": "scrapy/spiders/crawl.py",
+   "kind": "source",
+   "lines": 361,
+   "chars": 14093,
+   "estTokens": 4159,
+   "sha256": "8829e0ad7de12538f79b95e97995e537a6c5f1eef7382e4f9e0b6798d9e40aaa"
+  },
+  {
+   "path": "scrapy/spiders/feed.py",
+   "kind": "source",
+   "lines": 244,
+   "chars": 9373,
+   "estTokens": 2771,
+   "sha256": "8ebedc8dc4abd2b7d53bd1877d2579edcb8be8b26adac0d3893379abdfd5344f"
+  },
+  {
+   "path": "scrapy/spiders/sitemap.py",
+   "kind": "source",
+   "lines": 444,
+   "chars": 16479,
+   "estTokens": 4861,
+   "sha256": "7bf7eff3d57cb239cec6e0ae359bc2ec9eccfeb33a530f7358a7f97c93584a6a"
+  },
+  {
+   "path": "scrapy/squeues.py",
+   "kind": "source",
+   "lines": 202,
+   "chars": 6985,
+   "estTokens": 2069,
+   "sha256": "384709779356a5477b8c9c6551606f6b8f3c67dac86352451b61e2bc7eda52e4"
+  },
+  {
+   "path": "scrapy/statscollectors.py",
+   "kind": "source",
+   "lines": 196,
+   "chars": 5943,
+   "estTokens": 1762,
+   "sha256": "943c4e4b163e06e903e78c530b3170564bb8212a331d870afbff7575bcaa6e7d"
+  },
+  {
+   "path": "scrapy/templates/project/module/items.py.tmpl",
+   "kind": "source",
+   "lines": 14,
+   "chars": 290,
+   "estTokens": 100,
+   "sha256": "e1ee507a92edd100b71c90fd50ddb5defd808b4fe673b81996a227d5e1ff5407"
+  },
+  {
+   "path": "scrapy/templates/project/module/middlewares.py.tmpl",
+   "kind": "source",
+   "lines": 101,
+   "chars": 3559,
+   "estTokens": 1061,
+   "sha256": "58eed1726b19ff0c3c6382d7d59a793fa65c593bfb88d46a3b8018dc5de67899"
+  },
+  {
+   "path": "scrapy/templates/project/module/pipelines.py.tmpl",
+   "kind": "source",
+   "lines": 14,
+   "chars": 360,
+   "estTokens": 120,
+   "sha256": "d0c9664747d957fa6139ea42fc3b1e9bc25c5400277cb7111abd337a806ae272"
+  },
+  {
+   "path": "scrapy/templates/project/module/settings.py.tmpl",
+   "kind": "source",
+   "lines": 90,
+   "chars": 3016,
+   "estTokens": 902,
+   "sha256": "cd4f0c8113d74cacb77dc14133b0640173f855bdc222bcfa89a6b786c45ff29c"
+  },
+  {
+   "path": "scrapy/templates/project/module/spiders/__init__.py",
+   "kind": "source",
+   "lines": 5,
+   "chars": 161,
+   "estTokens": 62,
+   "sha256": "50bc1e719931dff353a61933ef2fea89acc1794a071670825a72928e80c2663d"
+  },
+  {
+   "path": "scrapy/templates/spiders/basic.tmpl",
+   "kind": "source",
+   "lines": 11,
+   "chars": 173,
+   "estTokens": 65,
+   "sha256": "730b6cb1f231b2f0864f000586134d5a56fc06b85e29f066ac76ad4c6f77897d"
+  },
+  {
+   "path": "scrapy/templates/spiders/crawl.tmpl",
+   "kind": "source",
+   "lines": 19,
+   "chars": 608,
+   "estTokens": 193,
+   "sha256": "192c3bdbf8af57e341c1105b8122a2112a27d92a3a4b1888cdeb98ea0392cf72"
+  },
+  {
+   "path": "scrapy/templates/spiders/csvfeed.tmpl",
+   "kind": "source",
+   "lines": 21,
+   "chars": 526,
+   "estTokens": 169,
+   "sha256": "b143829e60eed98a1c531aa2ab7e2b2483bd645ac8c0d9bc6c5847240af9c19c"
+  },
+  {
+   "path": "scrapy/templates/spiders/xmlfeed.tmpl",
+   "kind": "source",
+   "lines": 17,
+   "chars": 524,
+   "estTokens": 169,
+   "sha256": "5b3de7f2586245a1c9e6e8e3310df47b43e74437e0e4210e55feffc9f6be60d9"
+  },
+  {
+   "path": "scrapy/utils/_benchserver.py",
+   "kind": "source",
+   "lines": 57,
+   "chars": 1660,
+   "estTokens": 503,
+   "sha256": "232c835d8e86c4d96d6ded327f9f1d3bb287b44ae9a678f2f90739ee1416ccc5"
+  },
+  {
+   "path": "scrapy/utils/_colorize.py",
+   "kind": "source",
+   "lines": 48,
+   "chars": 1479,
+   "estTokens": 449,
+   "sha256": "cf2f9afa8919127085ed22c2f1491afb42dda3023640c25fdf618bede24c7fa9"
+  },
+  {
+   "path": "scrapy/utils/_compression.py",
+   "kind": "source",
+   "lines": 136,
+   "chars": 4469,
+   "estTokens": 1329,
+   "sha256": "99742525b734726c695a6acebee7ecad967adffecdd727d0f8955d12fdc0becd"
+  },
+  {
+   "path": "scrapy/utils/_datatypes.py",
+   "kind": "source",
+   "lines": 131,
+   "chars": 4243,
+   "estTokens": 1262,
+   "sha256": "a0e458c1d220e55d80dc909a492e11f89b9250143a289494e8db3294b7f0f9aa"
+  },
+  {
+   "path": "scrapy/utils/_deps_compat.py",
+   "kind": "source",
+   "lines": 27,
+   "chars": 1288,
+   "estTokens": 393,
+   "sha256": "8ac8dec278b68d9fc59db7d432497cf4185893b1edeaa1c1063787fc9fc2b51d"
+  },
+  {
+   "path": "scrapy/utils/_download_handlers.py",
+   "kind": "source",
+   "lines": 225,
+   "chars": 7380,
+   "estTokens": 2185,
+   "sha256": "6736597f09dd8e0fc8ef185735ae9cf10d5be846ed48260281e66f217005856b"
+  },
+  {
+   "path": "scrapy/utils/_engine.py",
+   "kind": "source",
+   "lines": 48,
+   "chars": 1310,
+   "estTokens": 400,
+   "sha256": "a29b81ffdb9d6e8a0cfeae2839ea8c1469b15fcdde081ea6ca52dd1186d61109"
+  },
+  {
+   "path": "scrapy/utils/_ftp.py",
+   "kind": "source",
+   "lines": 84,
+   "chars": 2859,
+   "estTokens": 855,
+   "sha256": "fc45a7e324ebe122a337b367c142d7d30c0f5a5e13abe551a89c1f241c5f6a5f"
+  },
+  {
+   "path": "scrapy/utils/_httpstatus.py",
+   "kind": "source",
+   "lines": 176,
+   "chars": 6676,
+   "estTokens": 1978,
+   "sha256": "fa03bf87bd148f4f0c1325bc478f64098eb601e9fa12e5e3c5a93bef17d5023e"
+  },
+  {
+   "path": "scrapy/utils/_ossignals.py",
+   "kind": "source",
+   "lines": 34,
+   "chars": 1136,
+   "estTokens": 349,
+   "sha256": "a1d103949e6c052ab342d8ab2690d1fbf25b4ec3c5496beef2de4d910a972890"
+  },
+  {
+   "path": "scrapy/utils/_remote_control.py",
+   "kind": "source",
+   "lines": 94,
+   "chars": 2343,
+   "estTokens": 704,
+   "sha256": "df42c2650d6a12bb0886e949d2e05371f655bb57dc782e98a4142ac83d311946"
+  },
+  {
+   "path": "scrapy/utils/_secrets.py",
+   "kind": "source",
+   "lines": 79,
+   "chars": 2351,
+   "estTokens": 706,
+   "sha256": "56c362cd53bd57cbcce56bae33bc7b36fc64f4660c3bd6212e13f3e8e36c671f"
+  },
+  {
+   "path": "scrapy/utils/_shell.py",
+   "kind": "source",
+   "lines": 148,
+   "chars": 5109,
+   "estTokens": 1517,
+   "sha256": "0482485014eb0a15e32914f3078ef4d3a70cafb33447519f29a151703fa3a4ed"
+  },
+  {
+   "path": "scrapy/utils/_signal.py",
+   "kind": "source",
+   "lines": 212,
+   "chars": 7047,
+   "estTokens": 2087,
+   "sha256": "d9f77345ca570f8cc95e6a32920092d9c93cdc3424e8963b1d306073c1988c42"
+  },
+  {
+   "path": "scrapy/utils/_sitemap.py",
+   "kind": "source",
+   "lines": 120,
+   "chars": 3416,
+   "estTokens": 1019,
+   "sha256": "96a9a2db9c75b1e96821c260304838598a0250b39651f514ce35498ac9d7848a"
+  },
+  {
+   "path": "scrapy/utils/_ssl.py",
+   "kind": "source",
+   "lines": 204,
+   "chars": 6476,
+   "estTokens": 1919,
+   "sha256": "4f2b625b2829cdf57e5ce53f527c7d2ff7508a0950e93fbf58e90d014b1a0e67"
+  },
+  {
+   "path": "scrapy/utils/_stopmode.py",
+   "kind": "source",
+   "lines": 28,
+   "chars": 772,
+   "estTokens": 242,
+   "sha256": "96ab43121a1cd0017d2408673f4fb86c7d3737288b438dda8dcd99d7a2786edd"
+  },
+  {
+   "path": "scrapy/utils/_template.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 933,
+   "estTokens": 289,
+   "sha256": "49e45ac4488f3c8405938c10123380a09d1ee56f8ff2145b5144929d49968837"
+  },
+  {
+   "path": "scrapy/utils/_versions.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 1147,
+   "estTokens": 352,
+   "sha256": "2901ccc3345c788c05804386cdc4105404ecda239b14822226786c3285f117f6"
+  },
+  {
+   "path": "scrapy/utils/asyncgen.py",
+   "kind": "source",
+   "lines": 18,
+   "chars": 426,
+   "estTokens": 140,
+   "sha256": "ad9a9abadfcc5a060d68ed89ce2069846bc61eae5effac25b8c0079510ba53c3"
+  },
+  {
+   "path": "scrapy/utils/asyncio.py",
+   "kind": "source",
+   "lines": 379,
+   "chars": 12901,
+   "estTokens": 3809,
+   "sha256": "00a43cb9045ede622d54eebc767ea62dc155597334ac2cba7d5f07b9fab1fee1"
+  },
+  {
+   "path": "scrapy/utils/benchserver.py",
+   "kind": "source",
+   "lines": 21,
+   "chars": 337,
+   "estTokens": 114,
+   "sha256": "687c0ef4753255e3f3816e37ccad41c87dcaec6facd3dc35b6be7abd84ab1ede"
+  },
+  {
+   "path": "scrapy/utils/boto.py",
+   "kind": "source",
+   "lines": 31,
+   "chars": 751,
+   "estTokens": 235,
+   "sha256": "0c945981ef9c4b8e393025f605abe5059126734ae07500d80a9a35305bd6785a"
+  },
+  {
+   "path": "scrapy/utils/conf.py",
+   "kind": "source",
+   "lines": 232,
+   "chars": 8573,
+   "estTokens": 2536,
+   "sha256": "23022959367aa84e88e2d76646ecc9fad3b440358bc8e560a7e3861d75e567d0"
+  },
+  {
+   "path": "scrapy/utils/console.py",
+   "kind": "source",
+   "lines": 26,
+   "chars": 503,
+   "estTokens": 162,
+   "sha256": "a8d2eae73eadf5fca5549069b4f56c35663896b4055f2ac0d73dfedf264382fb"
+  },
+  {
+   "path": "scrapy/utils/curl.py",
+   "kind": "source",
+   "lines": 245,
+   "chars": 8390,
+   "estTokens": 2482,
+   "sha256": "a854fdc627c7de5d5833a8889759692e5a285f6eba3448555844dfdfa3ed22e3"
+  },
+  {
+   "path": "scrapy/utils/datatypes.py",
+   "kind": "source",
+   "lines": 24,
+   "chars": 465,
+   "estTokens": 151,
+   "sha256": "872d65d28928b5993f24c1f50847968ed3ab727ff2eb442fb089a20bf311b4c0"
+  },
+  {
+   "path": "scrapy/utils/decorators.py",
+   "kind": "source",
+   "lines": 172,
+   "chars": 4981,
+   "estTokens": 1479,
+   "sha256": "cb1d53365ac4218e438a8101da05e876930e4c13e31e2d6f9fc355dfcadc2d31"
+  },
+  {
+   "path": "scrapy/utils/defer.py",
+   "kind": "source",
+   "lines": 744,
+   "chars": 26103,
+   "estTokens": 7692,
+   "sha256": "056fdc79a1621b2110ff8fb45fda914431fcf339024603c6366cdd0eef3fa5d1"
+  },
+  {
+   "path": "scrapy/utils/deprecate.py",
+   "kind": "source",
+   "lines": 165,
+   "chars": 5062,
+   "estTokens": 1503,
+   "sha256": "66a294d3fec3b4610e5acc47ac57bdc1ba8d7e107099e15a84bf7eaae9fe1a58"
+  },
+  {
+   "path": "scrapy/utils/display.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 311,
+   "estTokens": 106,
+   "sha256": "9bcf65f83dd425972aee629235ff1fede4190626f398198b6571cf10b34d9808"
+  },
+  {
+   "path": "scrapy/utils/engine.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 421,
+   "estTokens": 138,
+   "sha256": "290f533353aaf1845afac0a587b9456bed388a06b1cb882ced3d278605c2dad8"
+  },
+  {
+   "path": "scrapy/utils/ftp.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 336,
+   "estTokens": 113,
+   "sha256": "424405fa0be8454fff76b2270657ef54be87c143f858dcc331ec4bf33a83ddf3"
+  },
+  {
+   "path": "scrapy/utils/gz.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 329,
+   "estTokens": 111,
+   "sha256": "c117fe1d32da6a8270976744b79cbbc007c4a082be4c5b6425a4bbfaaeed72d0"
+  },
+  {
+   "path": "scrapy/utils/httpobj.py",
+   "kind": "source",
+   "lines": 67,
+   "chars": 2677,
+   "estTokens": 802,
+   "sha256": "7b2c66b30368a7b7b40b5a8ebdc16acd8df53265f34a707a2069f21d031f4c4f"
+  },
+  {
+   "path": "scrapy/utils/iterators.py",
+   "kind": "source",
+   "lines": 186,
+   "chars": 5815,
+   "estTokens": 1725,
+   "sha256": "03e886f5c69ed2d65ec4e4d572e935455ff1df503d97a0b1ab656b7f102ecf3e"
+  },
+  {
+   "path": "scrapy/utils/job.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 292,
+   "estTokens": 100,
+   "sha256": "85ef82b992ed64718976102b18f28022fd6d51150f047651f814e47bda5166e7"
+  },
+  {
+   "path": "scrapy/utils/log.py",
+   "kind": "source",
+   "lines": 374,
+   "chars": 12231,
+   "estTokens": 3612,
+   "sha256": "3ecd1276f0d5ab967d16133fd3878f62d6fec7d864e21e1f170c88a20ec0a889"
+  },
+  {
+   "path": "scrapy/utils/misc.py",
+   "kind": "source",
+   "lines": 312,
+   "chars": 10096,
+   "estTokens": 2984,
+   "sha256": "b9a54bcd90f4bc612fefde8c8db042f55003817a7c4e41f3776795a3c6b91717"
+  },
+  {
+   "path": "scrapy/utils/ossignal.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 416,
+   "estTokens": 137,
+   "sha256": "c4d0d2add698cde01eab7952fee3348c7cb20e95c22b264285f0c42253cee5c1"
+  },
+  {
+   "path": "scrapy/utils/project.py",
+   "kind": "source",
+   "lines": 142,
+   "chars": 4425,
+   "estTokens": 1316,
+   "sha256": "ee111a6f4521b1a9c1ebbdf0764c6e85503f2c6486e403658f70babf188ec022"
+  },
+  {
+   "path": "scrapy/utils/python.py",
+   "kind": "source",
+   "lines": 415,
+   "chars": 12784,
+   "estTokens": 3774,
+   "sha256": "e626a04a32a1f0ff73c04cfaeef099461710b0b929f8934cfa4e46b0ad976743"
+  },
+  {
+   "path": "scrapy/utils/reactor.py",
+   "kind": "source",
+   "lines": 289,
+   "chars": 10708,
+   "estTokens": 3164,
+   "sha256": "21d7995f3ee0a151d4526aaa822d27a923b4825e959b9e27c93a11d1eb53a89d"
+  },
+  {
+   "path": "scrapy/utils/reactorless.py",
+   "kind": "source",
+   "lines": 75,
+   "chars": 2462,
+   "estTokens": 739,
+   "sha256": "4944f2a966966039b8e98ccd0202a1ffb76088fb2905a894baee8561796915ba"
+  },
+  {
+   "path": "scrapy/utils/request.py",
+   "kind": "source",
+   "lines": 283,
+   "chars": 10330,
+   "estTokens": 3053,
+   "sha256": "92f45e9b623fbb3858657fc28dcec84b0c989c0dc0c76e306afbb202179d241c"
+  },
+  {
+   "path": "scrapy/utils/response.py",
+   "kind": "source",
+   "lines": 170,
+   "chars": 5658,
+   "estTokens": 1679,
+   "sha256": "e7733d7583d81ba742acf100df67e145929eb32eccaefe1b81366c1556afdb58"
+  },
+  {
+   "path": "scrapy/utils/serialize.py",
+   "kind": "source",
+   "lines": 29,
+   "chars": 873,
+   "estTokens": 271,
+   "sha256": "2f708f3266fe30812a02483a63aa30499850bd709b6a751a48e5c4596b5e4d20"
+  },
+  {
+   "path": "scrapy/utils/signal.py",
+   "kind": "source",
+   "lines": 24,
+   "chars": 465,
+   "estTokens": 151,
+   "sha256": "4110f6343abbf4f6e55759764c975ed8da084353bd63c85c4edf4ea503522997"
+  },
+  {
+   "path": "scrapy/utils/sitemap.py",
+   "kind": "source",
+   "lines": 17,
+   "chars": 346,
+   "estTokens": 116,
+   "sha256": "fb393e83de17629189dadf7fab0258925e35c55bd24c01c9334320f89a511fdb"
+  },
+  {
+   "path": "scrapy/utils/spider.py",
+   "kind": "source",
+   "lines": 156,
+   "chars": 4553,
+   "estTokens": 1354,
+   "sha256": "ac05c1251168511ce2a3e7662e9fb315d0ead6d2eb77f5dd53c4f389b423a119"
+  },
+  {
+   "path": "scrapy/utils/ssl.py",
+   "kind": "source",
+   "lines": 47,
+   "chars": 1183,
+   "estTokens": 362,
+   "sha256": "9b174f9333bd9f91e282ae7a1c5ef8537ad403f1e23e7cea48609829be0fc7f0"
+  },
+  {
+   "path": "scrapy/utils/template.py",
+   "kind": "source",
+   "lines": 22,
+   "chars": 429,
+   "estTokens": 141,
+   "sha256": "e9c2b2da35c761b2546321d554b556777197ac239f51e355c6429e2453c85c9b"
+  },
+  {
+   "path": "scrapy/utils/test.py",
+   "kind": "source",
+   "lines": 124,
+   "chars": 4260,
+   "estTokens": 1267,
+   "sha256": "2aff5698a1230d9ddccb150f40f4274d0464d560b61a5039dc2ffd24c4c9341e"
+  },
+  {
+   "path": "scrapy/utils/trackref.py",
+   "kind": "source",
+   "lines": 91,
+   "chars": 2765,
+   "estTokens": 828,
+   "sha256": "8be5c55ebb276f2dbc3a4034c660f702e7a42a8a9a98a439b8521e907535f0bd"
+  },
+  {
+   "path": "scrapy/utils/url.py",
+   "kind": "source",
+   "lines": 209,
+   "chars": 6599,
+   "estTokens": 1955,
+   "sha256": "8ff3b4ab7d9d4aab5fe134971005d43d79c5a955ad908b7ad9cb79bd5c16b560"
+  },
+  {
+   "path": "scrapy/utils/versions.py",
+   "kind": "source",
+   "lines": 16,
+   "chars": 300,
+   "estTokens": 103,
+   "sha256": "8990bb3ca4555c4811c367146eb3e8d23add8581401044e6b45b8dfa3cee5ed8"
+  },
+  {
+   "path": "conftest.py",
+   "kind": "test",
+   "lines": 307,
+   "chars": 10971,
+   "estTokens": 3241,
+   "sha256": "961da7e0dbfd62c9c0c944c1e03d46416024d5e37f64ebe9b5636460f6f9f351"
+  },
+  {
+   "path": "docs/conftest.py",
+   "kind": "test",
+   "lines": 35,
+   "chars": 921,
+   "estTokens": 285,
+   "sha256": "cec0d42fa8f26b91ebbee099292bb6191c9b53d1b6c25a63e05c4bbb93ab6976"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/args_settings.py",
+   "kind": "test",
+   "lines": 26,
+   "chars": 627,
+   "estTokens": 199,
+   "sha256": "26f29df63653bd02dc629e2ebdb6d2542aba9383246d137fced1eb739a37dc02"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_custom_loop.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 417,
+   "estTokens": 137,
+   "sha256": "ca623a89136fff203d08dc6f5594ec7674e2942e0a0f575d98700078aa7f1ef6"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_custom_loop_custom_settings_different.py",
+   "kind": "test",
+   "lines": 24,
+   "chars": 483,
+   "estTokens": 157,
+   "sha256": "5a0849ba7b7a7300ff5899d2203c092e2bcf9e643657f1fbfbbfd09611af60e0"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_custom_loop_custom_settings_same.py",
+   "kind": "test",
+   "lines": 24,
+   "chars": 492,
+   "estTokens": 159,
+   "sha256": "16a7594633a2e974f7626e4a35bb5d5014bc149996ed81922cb07c87c8fd5c9e"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_deferred_signal.py",
+   "kind": "test",
+   "lines": 49,
+   "chars": 1196,
+   "estTokens": 366,
+   "sha256": "0b1c19c84787630d2517ec93dccd1a839d24d873ee792c22d629a258b3570cc0"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_no_reactor.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 674,
+   "estTokens": 213,
+   "sha256": "2e93a39f260a558f1f0a1f8286bedde790470ce088bc3300a4ce9b3cb2f6ba2a"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_reactor.py",
+   "kind": "test",
+   "lines": 54,
+   "chars": 1296,
+   "estTokens": 396,
+   "sha256": "1d9474fbda2757a912656793f2a1cc17a201a2d7c2421feec27dd6f1f224e003"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_reactor_different_loop.py",
+   "kind": "test",
+   "lines": 30,
+   "chars": 619,
+   "estTokens": 197,
+   "sha256": "b9edab7f09fc07b5bd2f9d98ee4119230abfc9f978dc46260aa6aeaea31bb170"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_reactor_loop_not_current.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 446,
+   "estTokens": 146,
+   "sha256": "e5f87e9315f4913501e360a1fde6b19fb01bbe082522d796522981f4c3d0a935"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_reactor_same_loop.py",
+   "kind": "test",
+   "lines": 33,
+   "chars": 690,
+   "estTokens": 217,
+   "sha256": "2a2fa22dfbe03a404b6ea01b11bc70ab7ce5117c0d543d936f881f20a540b41c"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/asyncio_enabled_reactor_same_loop_default.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 701,
+   "estTokens": 221,
+   "sha256": "4453147269451ffd6b4452bea08dfc095d4e72c4b761ad984700c79788cb6fdd"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/caching_hostname_resolver.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 941,
+   "estTokens": 291,
+   "sha256": "807fecaca1ca7f2f56937c9fc5b778dd06d5bf3849c9f2bd31ebc1d120516089"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/caching_hostname_resolver_ipv6.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 608,
+   "estTokens": 193,
+   "sha256": "fef96194b2ac83c1f410a15f167d52ad852102bd62ccf13a90f04bd406d8c78a"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/closespider_timeout_no_item.py",
+   "kind": "test",
+   "lines": 38,
+   "chars": 918,
+   "estTokens": 284,
+   "sha256": "569fea9cc167a8fc221862bce52c9d870c2534f5a14ff8be0e758565f9a4ec72"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/default_name_resolver.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 476,
+   "estTokens": 154,
+   "sha256": "888f03f61c178af809eabbcfebd30156efb4808f306b07426a0561d30648c4b7"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/dns_resolver_deprecated.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 875,
+   "estTokens": 272,
+   "sha256": "32484355c09ba3ad641ff589bd75673fba160aea1f5fe56f4b8853219570c68e"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/multi.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 309,
+   "estTokens": 105,
+   "sha256": "a98f0e697215ccffaebdf4a7274573768c1b4f2c3bc0a07e5fd8bb661d7dbbeb"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactor_default.py",
+   "kind": "test",
+   "lines": 19,
+   "chars": 340,
+   "estTokens": 114,
+   "sha256": "00164c042a49c6a8601a710d351823132e5bb93a34bd532ab42b4ed0e47ecee8"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactor_settings.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 916,
+   "estTokens": 284,
+   "sha256": "44775746d0fba063f04e00ddc5949309d391bc78d4ba64b174d8c05d645e2654"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_current_loop.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 694,
+   "estTokens": 219,
+   "sha256": "8eea52eea95a4cca80a3d7598b10468cdbaa042250ac595736808afdaf039fcd"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_custom_loop.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 548,
+   "estTokens": 176,
+   "sha256": "50b13d03c46102081c77b1581be3e153de37b090c6f42e2cfe1e1904dd8514e0"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_custom_settings.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 806,
+   "estTokens": 252,
+   "sha256": "f310e481a456631a414d02b7561d2fdf38059755ab0833a63dfbb895ec65fdce"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_datauri.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 415,
+   "estTokens": 137,
+   "sha256": "f31617be5a643cc564642c3cfedebbd6c96a0235d31306dd988d61664ee0bb37"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_import_hook.py",
+   "kind": "test",
+   "lines": 19,
+   "chars": 364,
+   "estTokens": 122,
+   "sha256": "bad1741901b012180267af5d4fd2de292c2f663f8660366aeeb22d1358e3db9a"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_import_hook_multiple.py",
+   "kind": "test",
+   "lines": 30,
+   "chars": 685,
+   "estTokens": 216,
+   "sha256": "40ae138a6e282b43a4d525d9c06a992bc43fab806073771a48bf4e0e0363f418"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_import_hook_uninstall.py",
+   "kind": "test",
+   "lines": 30,
+   "chars": 692,
+   "estTokens": 218,
+   "sha256": "254ad13e29416471b12b9371a8dd852ceaab248722b0b9077e403bf0219ae2cf"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_reactor.py",
+   "kind": "test",
+   "lines": 7,
+   "chars": 181,
+   "estTokens": 68,
+   "sha256": "b0ecc57b2bb37086adda6358765df3937847ca844a56b18320fcd51ae6c9742d"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_simple.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 460,
+   "estTokens": 150,
+   "sha256": "a76aa4e35cf59d0429e232da2015614da9c870dd972dcaf2541fc4893ae890b3"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_sleeping.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 431,
+   "estTokens": 141,
+   "sha256": "745a61cdac72dd38345d14f03493b73ba6438fd10d2e8ce843ab3f740d0595e4"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_sleeping_no_stop_after_crawl.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 409,
+   "estTokens": 135,
+   "sha256": "8fc1b9f668374782c75c50c23fc3d835813a76a154dc5f8d38778156fd6c311e"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_start_running_loop.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 659,
+   "estTokens": 208,
+   "sha256": "8ed2b5a27417bb2effc451106c79e39c19f2866ea3fe30e00c381e573c55e4ac"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_telnetconsole_disabled.py",
+   "kind": "test",
+   "lines": 22,
+   "chars": 370,
+   "estTokens": 123,
+   "sha256": "ae9fb6b233e67a8864385e7813d08a82c4e90e0f0e96f0b48ca02c39897ae139"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_telnetconsole_enabled.py",
+   "kind": "test",
+   "lines": 22,
+   "chars": 369,
+   "estTokens": 123,
+   "sha256": "c1f4601d9595463100ca7873e68647795cc8879e8dd33433883ce4c16a583175"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_then_reactor.py",
+   "kind": "test",
+   "lines": 20,
+   "chars": 392,
+   "estTokens": 130,
+   "sha256": "6d6bdc7037a9d2c68e1a8b412ebefd904255cdf322189c830dc4603436600dec"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/reactorless_two_processes.py",
+   "kind": "test",
+   "lines": 19,
+   "chars": 437,
+   "estTokens": 143,
+   "sha256": "f9dfb090f161dc827b3edcc8a514a53be6c56e4132eda63ec843258ae4d6796c"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/simple.py",
+   "kind": "test",
+   "lines": 19,
+   "chars": 395,
+   "estTokens": 131,
+   "sha256": "613afca29b888485a9e6d49a61bbb2dd9e748cc49e10dbb6092e2f89a5b1d6cf"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/sleeping.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 399,
+   "estTokens": 132,
+   "sha256": "6c535c86f1664b589394693e2c7c91c9a424043267c081c38bc28ec14a25ed92"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/twisted_reactor_asyncio.py",
+   "kind": "test",
+   "lines": 16,
+   "chars": 328,
+   "estTokens": 111,
+   "sha256": "044964b8faca2d6d43b2a1f999ed1c03f50af702fb5aca53979af3dfb36b846b"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/twisted_reactor_custom_settings.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 336,
+   "estTokens": 113,
+   "sha256": "438d3d4ad27f815b71329f4f759de977b597fe3a5abc573188ad433083267887"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/twisted_reactor_custom_settings_same.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 567,
+   "estTokens": 181,
+   "sha256": "5f69c50b3742f21862b134fdbd2dbd370cc0674eff6feb4643b129f36d12ef68"
+  },
+  {
+   "path": "tests/AsyncCrawlerProcess/twisted_reactor_custom_settings_select.py",
+   "kind": "test",
+   "lines": 31,
+   "chars": 677,
+   "estTokens": 214,
+   "sha256": "d679b35103a63637d273ee4844d542fa240e4f68c53641885ea87661c45f210a"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/custom_loop_different.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 721,
+   "estTokens": 227,
+   "sha256": "add4bfb4ce6f78394190bd14d96d1f76ee32f07c6f58bc245586275db12cc965"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/custom_loop_same.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 792,
+   "estTokens": 247,
+   "sha256": "ae80c641d9b00beee8c303fdbce179b64b4afc813ad0fd2b3a36559c53bbe989"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/multi_parallel.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 613,
+   "estTokens": 195,
+   "sha256": "0124c2f0c4472f6bc0e44ca323a79ac498f6dc835b0db44b52c79a16fdb5b077"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/multi_seq.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 601,
+   "estTokens": 191,
+   "sha256": "67c8a5d03762f11be7097edba6f05e9627368f27645a8be6622048cee1bfa594"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/no_reactor.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 399,
+   "estTokens": 132,
+   "sha256": "dbf68271f8a3a3eae90940b3278d8b687ca4bd50a49d9bee34c7f28cd1a8527b"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/reactorless_custom_settings.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 589,
+   "estTokens": 188,
+   "sha256": "6058cb3ead55c9628774b2299751e31952e49912cb5b725229c0afce595e6588"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/reactorless_datauri.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 551,
+   "estTokens": 177,
+   "sha256": "88cae8f6bf3153625de8ec1f8d9b0b61c69e71fd261cff5649a1925676c8fae4"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/reactorless_loop_not_running.py",
+   "kind": "test",
+   "lines": 24,
+   "chars": 509,
+   "estTokens": 164,
+   "sha256": "808c4ab4129f7397963b06ba981690c6b8d00f8e00a4a6aba9a605f4f524ee1a"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/reactorless_reactor.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 509,
+   "estTokens": 164,
+   "sha256": "0b7b233d5d08e2cd2be44236ceb8a162d425791d6148113bb67a1f8ac523974a"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/reactorless_simple.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 601,
+   "estTokens": 191,
+   "sha256": "7aa2ae967920f61cc5cc4c0f6edb24f6f09e88494f92565060a0e419ef6db3d6"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/simple.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 678,
+   "estTokens": 214,
+   "sha256": "70d1e0d4b146d4cdfc5706ea6d7aa5a5f99ea82e6bde7a95c38debdb6e19da66"
+  },
+  {
+   "path": "tests/AsyncCrawlerRunner/simple_default_reactor.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 493,
+   "estTokens": 159,
+   "sha256": "95d66e1a9528b0a5c52ea51a7f94db872fb9abd2953750849611d4aaf7b0a167"
+  },
+  {
+   "path": "tests/CrawlerProcess/args_settings.py",
+   "kind": "test",
+   "lines": 26,
+   "chars": 617,
+   "estTokens": 196,
+   "sha256": "519273673f48eb9b8c5d8c57caf35bc7eea7195e8c9e0db1835b45655aefc93d"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_custom_loop.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 407,
+   "estTokens": 134,
+   "sha256": "b5d3a01a8c08fbc0efcaaa75043a5c26a8596791a186e9a4368492aa244e5f1f"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_deferred_signal.py",
+   "kind": "test",
+   "lines": 49,
+   "chars": 1186,
+   "estTokens": 363,
+   "sha256": "e586e98793d8eff917287980a93f4dd8dcc3cd5d491fa703456037224849de02"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_enabled_no_reactor.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 664,
+   "estTokens": 210,
+   "sha256": "a784f3c0af2f79ba33d8cb7d14147abb37da1ad89620721662f35b68e5cfe5b2"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_enabled_reactor.py",
+   "kind": "test",
+   "lines": 60,
+   "chars": 1576,
+   "estTokens": 478,
+   "sha256": "e82eed9613565f53a65646c3bbfcc46b317083787e597973c653140dd5c65b4d"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_enabled_reactor_different_loop.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 666,
+   "estTokens": 210,
+   "sha256": "8b5ec0d06a5784dc55e3b34318eb26a98734134f2cc33c532d0aa6477e9e580a"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_enabled_reactor_loop_not_current.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 436,
+   "estTokens": 143,
+   "sha256": "0e228b84e3ebd8603677f59f79c676cc3085bd8ffc3afc156bf784f73d8d337c"
+  },
+  {
+   "path": "tests/CrawlerProcess/asyncio_enabled_reactor_same_loop.py",
+   "kind": "test",
+   "lines": 33,
+   "chars": 680,
+   "estTokens": 214,
+   "sha256": "7509e31441f530a01da65a2720bae46921a6e5e1f00f69feef30c60b4037b7c2"
+  },
+  {
+   "path": "tests/CrawlerProcess/caching_hostname_resolver.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 931,
+   "estTokens": 288,
+   "sha256": "adbcb2e573f9b78e14b24be5328d59967b3ca239220aacabe315feeba22396ad"
+  },
+  {
+   "path": "tests/CrawlerProcess/caching_hostname_resolver_ipv6.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 598,
+   "estTokens": 190,
+   "sha256": "c41ef93ff3dd0ab8620ae2e1c657248bb0b39a4489993abf0c5d330ae58bb7bc"
+  },
+  {
+   "path": "tests/CrawlerProcess/default_name_resolver.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 466,
+   "estTokens": 152,
+   "sha256": "e7db33c0ce8e90f6d76a0535446d3d7c315aa39e4dc20797e2ec7e6e05029a65"
+  },
+  {
+   "path": "tests/CrawlerProcess/dns_resolver_deprecated.py",
+   "kind": "test",
+   "lines": 32,
+   "chars": 860,
+   "estTokens": 267,
+   "sha256": "33125d919ccbbb95a0febd4bbc47a818760bb343d55b114793f8ffd75b824219"
+  },
+  {
+   "path": "tests/CrawlerProcess/multi.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 299,
+   "estTokens": 102,
+   "sha256": "a7b17084f01f9b64a65f5dae49b070864f145a7e92dd352020e1d0a43f5eea02"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_default.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 383,
+   "estTokens": 127,
+   "sha256": "12f42601a5fe8007146f4aea980ccbc2bfe3d6780f8776f14c59a986948e05c1"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_default_twisted_reactor_select.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 469,
+   "estTokens": 152,
+   "sha256": "0619c5e54eb8dd289ebbcb54b807128c2025732bf87f827abab53d04b09c173e"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_select.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 393,
+   "estTokens": 130,
+   "sha256": "79cd7d7c336e86256a4f68c89bda07b8be07276cd2594065843cb78d44074a8c"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_select_subclass_twisted_reactor_select.py",
+   "kind": "test",
+   "lines": 34,
+   "chars": 632,
+   "estTokens": 200,
+   "sha256": "81bd56ed18c3103851f598ae0dfc098bb550c16bace61e1733323105d811d65d"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_select_twisted_reactor_select.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 422,
+   "estTokens": 139,
+   "sha256": "7d625d70753a79eddce02056946513ceba20dc98a6a8c3759af9e18a97500c5e"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactor_settings.py",
+   "kind": "test",
+   "lines": 37,
+   "chars": 906,
+   "estTokens": 281,
+   "sha256": "083494a1e24750ee253429136157980817d488dcb88f54912b3ccf04af072be7"
+  },
+  {
+   "path": "tests/CrawlerProcess/reactorless.py",
+   "kind": "test",
+   "lines": 4,
+   "chars": 103,
+   "estTokens": 45,
+   "sha256": "ea7e1cb1dd5046454bc57bb0ccd6e0779acfa5c48f9ae235cc08d4b152183820"
+  },
+  {
+   "path": "tests/CrawlerProcess/simple.py",
+   "kind": "test",
+   "lines": 19,
+   "chars": 385,
+   "estTokens": 128,
+   "sha256": "051fdaf929cb968d7a938589e7fa9285cd59281b2f401335f944acdcc30aed0d"
+  },
+  {
+   "path": "tests/CrawlerProcess/sleeping.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 618,
+   "estTokens": 196,
+   "sha256": "1797682637355a866f3056b6901bcb47f9e7992b0d2223037a11848e0fe11950"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_asyncio.py",
+   "kind": "test",
+   "lines": 16,
+   "chars": 318,
+   "estTokens": 108,
+   "sha256": "30d1ef77b2e0e46d8d7783570e7954d385846a6139253692e5af544f494bc09b"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_custom_settings.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 326,
+   "estTokens": 110,
+   "sha256": "4ff1e4c7ac1e95ab1957a920a6c3f6c27be179a44fca1b75ad26fb397b97b9ff"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_custom_settings_conflict.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 626,
+   "estTokens": 199,
+   "sha256": "c57100c493cb6da88eed187d51bd3ca63cccb7ccb9d7e33e832bf2f5668df68a"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_custom_settings_same.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 557,
+   "estTokens": 178,
+   "sha256": "efad54b731b6e5136a00fac825a65532b59245726ca3c04a1b4dcf9c11debc12"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_poll.py",
+   "kind": "test",
+   "lines": 16,
+   "chars": 295,
+   "estTokens": 101,
+   "sha256": "7b6aed55d8a401612c0bfe36a9d3896712284d173ea961ea33ea78330dff5f59"
+  },
+  {
+   "path": "tests/CrawlerProcess/twisted_reactor_select.py",
+   "kind": "test",
+   "lines": 16,
+   "chars": 304,
+   "estTokens": 104,
+   "sha256": "7b0b77cbf5b305f907366234d53d0c92c189f75c43b7e75872e043ecda668c1a"
+  },
+  {
+   "path": "tests/CrawlerRunner/change_reactor.py",
+   "kind": "test",
+   "lines": 33,
+   "chars": 689,
+   "estTokens": 217,
+   "sha256": "3d1b7f1b704c32a3311095cfb12f707babf0fd89e328b7af23413dec196a0424"
+  },
+  {
+   "path": "tests/CrawlerRunner/custom_loop_different.py",
+   "kind": "test",
+   "lines": 30,
+   "chars": 628,
+   "estTokens": 199,
+   "sha256": "46f651c98dfeb25865020b68e1811cfaa2f3c7b9697dad94d9e041b476681e4a"
+  },
+  {
+   "path": "tests/CrawlerRunner/custom_loop_same.py",
+   "kind": "test",
+   "lines": 30,
+   "chars": 699,
+   "estTokens": 220,
+   "sha256": "9f6e22661be3724e577eb8323808b8f28d00a958510791cef59294bea89413f8"
+  },
+  {
+   "path": "tests/CrawlerRunner/explicit_default_reactor.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 544,
+   "estTokens": 174,
+   "sha256": "f1845a05c0cb27f2c7127fd9e31ef80c8dad18282a12ecb50e16ee4b0d224468"
+  },
+  {
+   "path": "tests/CrawlerRunner/install_reactor_select.py",
+   "kind": "test",
+   "lines": 31,
+   "chars": 699,
+   "estTokens": 220,
+   "sha256": "044330f852a3cdd2cc73bb9dfe8165d417ec83b5cd34b5e9d7e4360c386ae9ff"
+  },
+  {
+   "path": "tests/CrawlerRunner/ip_address.py",
+   "kind": "test",
+   "lines": 67,
+   "chars": 2031,
+   "estTokens": 612,
+   "sha256": "9632165c6fb1c1c96b39a6b91613ecb684dac1f7b59aebaa0a699e6988a492a3"
+  },
+  {
+   "path": "tests/CrawlerRunner/multi_parallel.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 520,
+   "estTokens": 167,
+   "sha256": "75e02d77b9d67e724558843dd981ea5f02d652efab98a8d018e157b634fb6510"
+  },
+  {
+   "path": "tests/CrawlerRunner/multi_seq.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 575,
+   "estTokens": 184,
+   "sha256": "f443760c978a2139767e275ed470781d382ba77ee4a2275f33ee613167f706ce"
+  },
+  {
+   "path": "tests/CrawlerRunner/no_reactor.py",
+   "kind": "test",
+   "lines": 20,
+   "chars": 365,
+   "estTokens": 122,
+   "sha256": "4d1242b81123806c5a26d901035f981e275a655bbfd83ab3b77e1279f4ce7da3"
+  },
+  {
+   "path": "tests/CrawlerRunner/reactorless.py",
+   "kind": "test",
+   "lines": 4,
+   "chars": 101,
+   "estTokens": 44,
+   "sha256": "8b396f6137074d520fa8a35e5782f9a8290f62874854eab8876dba00c8d78b2f"
+  },
+  {
+   "path": "tests/CrawlerRunner/simple.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 585,
+   "estTokens": 187,
+   "sha256": "de9929170f45b2dd44285690659263c61f948771e7e2cb4731733e5ad5a91827"
+  },
+  {
+   "path": "tests/__init__.py",
+   "kind": "test",
+   "lines": 38,
+   "chars": 1126,
+   "estTokens": 346,
+   "sha256": "a4def7f432d2317bb2ec7800f01765b7bc855b8e4efb583e48f32cc4ef270ef3"
+  },
+  {
+   "path": "tests/benchmarks/__init__.py",
+   "kind": "test",
+   "lines": 67,
+   "chars": 2194,
+   "estTokens": 660,
+   "sha256": "37724651ce4b0ede15fcadcc421633467f944e513a7e7f85cb878d5bfa8e6984"
+  },
+  {
+   "path": "tests/benchmarks/conftest.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 683,
+   "estTokens": 215,
+   "sha256": "601e39729a7901ff449f8f7567fca6e324601867d942ae21fb1f94e413f16154"
+  },
+  {
+   "path": "tests/benchmarks/test_crawl.py",
+   "kind": "test",
+   "lines": 388,
+   "chars": 13682,
+   "estTokens": 4039,
+   "sha256": "e8fd3d5401659258a246d22e0c2b2fbaa5f689726afca5624e9bf99fe6fce998"
+  },
+  {
+   "path": "tests/benchmarks/test_encoding.py",
+   "kind": "test",
+   "lines": 67,
+   "chars": 1815,
+   "estTokens": 548,
+   "sha256": "897bd8a58cdce0b025e5a8036aa37a1113c6f5bf311fcce069f3f885eeb8f80e"
+  },
+  {
+   "path": "tests/benchmarks/test_exporters.py",
+   "kind": "test",
+   "lines": 108,
+   "chars": 3036,
+   "estTokens": 907,
+   "sha256": "fdd8be2c85a64d71cdf3dcce6bece7e3f6c2ae79bf09fb5d2d3ed6ac902b8fab"
+  },
+  {
+   "path": "tests/benchmarks/test_httpcompression.py",
+   "kind": "test",
+   "lines": 173,
+   "chars": 5400,
+   "estTokens": 1603,
+   "sha256": "af4045a403e57ef376c9a116d828a844288e462a01adeb7333c7e94d7b6c00b9"
+  },
+  {
+   "path": "tests/benchmarks/test_urls.py",
+   "kind": "test",
+   "lines": 154,
+   "chars": 5043,
+   "estTokens": 1498,
+   "sha256": "ecc60c5070baed064f20bbb54e8ec4e9174012a6220f3f1ea358f1d9da1edac5"
+  },
+  {
+   "path": "tests/benchmarks/urls.txt",
+   "kind": "test",
+   "lines": 134,
+   "chars": 4807,
+   "estTokens": 1428,
+   "sha256": "9e8479d300c58c6f403d20f663b6148a068e8c5a20ddc94029341973f156167f"
+  },
+  {
+   "path": "tests/ignores.txt",
+   "kind": "test",
+   "lines": 26,
+   "chars": 602,
+   "estTokens": 192,
+   "sha256": "721df8db8db24b60be243aa019f4cb6e8804e176aed383bd2cdd354bf5ba9223"
+  },
+  {
+   "path": "tests/keys/__init__.py",
+   "kind": "test",
+   "lines": 66,
+   "chars": 1960,
+   "estTokens": 591,
+   "sha256": "faf5d12743a83bdc9f67da4f9ebd1773c06260b73c294c23b4240a5996cf65ed"
+  },
+  {
+   "path": "tests/keys/example-com.conf",
+   "kind": "test",
+   "lines": 85,
+   "chars": 3126,
+   "estTokens": 934,
+   "sha256": "33fff477923070cc55e2fc9f7a4c3c78e239262a658fd1d3592cf7cd1510ddf2"
+  },
+  {
+   "path": "tests/keys/example-com.gen.README",
+   "kind": "test",
+   "lines": 24,
+   "chars": 932,
+   "estTokens": 289,
+   "sha256": "10bbae50231d69d303f61f723fa2d3cfbd77374bec84ff655b6ef24050833601"
+  },
+  {
+   "path": "tests/keys/localhost-ip.gen.README",
+   "kind": "test",
+   "lines": 21,
+   "chars": 944,
+   "estTokens": 292,
+   "sha256": "e944b9559e82ec2653737c464c5626b4639c2420fd924440b9827de2b6efb20a"
+  },
+  {
+   "path": "tests/keys/localhost.gen.README",
+   "kind": "test",
+   "lines": 21,
+   "chars": 944,
+   "estTokens": 292,
+   "sha256": "c176bbb6b889eb1c88e79aaca68b20466dcce758444222674a6deb43971b8fd8"
+  },
+  {
+   "path": "tests/mocks/dummydbm.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 539,
+   "estTokens": 173,
+   "sha256": "16f3b11627351229be67062c5fa82a31023e548b137101245e8ec0b28beb3d9a"
+  },
+  {
+   "path": "tests/mockserver/dns.py",
+   "kind": "test",
+   "lines": 89,
+   "chars": 2506,
+   "estTokens": 752,
+   "sha256": "04d80f5a4859fb5ea23a3dd4507116e3b0d3990c1a495fff4bc6db93e69aec40"
+  },
+  {
+   "path": "tests/mockserver/ftp.py",
+   "kind": "test",
+   "lines": 93,
+   "chars": 2700,
+   "estTokens": 809,
+   "sha256": "2d38366b40ed130cfaf270144115a7e6d130df45116102b0137f2144ef72dafc"
+  },
+  {
+   "path": "tests/mockserver/http.py",
+   "kind": "test",
+   "lines": 140,
+   "chars": 4599,
+   "estTokens": 1367,
+   "sha256": "f29fa857d445b2002f60f1ec1593b3fbedd44652f6e9b3b68c0be0e21324ec3c"
+  },
+  {
+   "path": "tests/mockserver/http_base.py",
+   "kind": "test",
+   "lines": 185,
+   "chars": 6124,
+   "estTokens": 1816,
+   "sha256": "111c865632187dd00491391fec4254f44f7c9ce5517174d2a3bcc7881408c5c3"
+  },
+  {
+   "path": "tests/mockserver/http_resources.py",
+   "kind": "test",
+   "lines": 684,
+   "chars": 22951,
+   "estTokens": 6765,
+   "sha256": "733cfde88f22c6ce03c472e2a4c134c7ec1b7798a946b78fa28e1ea6d8c39345"
+  },
+  {
+   "path": "tests/mockserver/mitm_proxy.py",
+   "kind": "test",
+   "lines": 120,
+   "chars": 4152,
+   "estTokens": 1236,
+   "sha256": "12c8343dc352b23842005a041f66a06a61a8f32160599b0066eeaa294749e5fc"
+  },
+  {
+   "path": "tests/mockserver/mitm_proxy_addon.py",
+   "kind": "test",
+   "lines": 21,
+   "chars": 803,
+   "estTokens": 251,
+   "sha256": "b66b646d8f5fad3c83f4bf613690e07f3ee9109e8de34b3b3a959bbed475177d"
+  },
+  {
+   "path": "tests/mockserver/proxy_echo.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 379,
+   "estTokens": 126,
+   "sha256": "38ad372fdf15d287094d44c34344114b382ab19613d71d9878a8efbac7f1f220"
+  },
+  {
+   "path": "tests/mockserver/proxy_stalling.py",
+   "kind": "test",
+   "lines": 105,
+   "chars": 3568,
+   "estTokens": 1064,
+   "sha256": "3706e2fc7d61d0207622ae6d67c3568ac03cb2d04c7c6ceaac50fe62d009cacd"
+  },
+  {
+   "path": "tests/mockserver/raw_http.py",
+   "kind": "test",
+   "lines": 72,
+   "chars": 2328,
+   "estTokens": 699,
+   "sha256": "9715a4b1cbbc26cb07a1cb0d3aa73d79bfcfc75fc111d80135730d3d75bdb6f8"
+  },
+  {
+   "path": "tests/mockserver/simple_https.py",
+   "kind": "test",
+   "lines": 66,
+   "chars": 1798,
+   "estTokens": 543,
+   "sha256": "e5ba93a88738f9fa5894bd300520cc214886d303fdc1908141dcc6757c9da711"
+  },
+  {
+   "path": "tests/mockserver/utils.py",
+   "kind": "test",
+   "lines": 55,
+   "chars": 2088,
+   "estTokens": 629,
+   "sha256": "8a9307a8a27e255933066583814ac627140c6757885dbb36d4b2690e81980f8d"
+  },
+  {
+   "path": "tests/pipelines.py",
+   "kind": "test",
+   "lines": 17,
+   "chars": 265,
+   "estTokens": 92,
+   "sha256": "474a34acead4d79abed69afe5295ecb69e2c0c74790ffe4e36a1d6bfc02f20ce"
+  },
+  {
+   "path": "tests/sample_data/books/book.html",
+   "kind": "test",
+   "lines": 362,
+   "chars": 9275,
+   "estTokens": 2742,
+   "sha256": "a6e572bec156bf80ff3149b89b6d218cdcf8866ccc26ccf69a5431db8e142c6a"
+  },
+  {
+   "path": "tests/sample_data/books/listing.html",
+   "kind": "test",
+   "lines": 2241,
+   "chars": 51274,
+   "estTokens": 15095,
+   "sha256": "9fdd63da34161ebd13408d7a85105f83ec3c9f351c5d77cd0aa578790e121c1e"
+  },
+  {
+   "path": "tests/sample_data/compressed/feed-sample1.xml",
+   "kind": "test",
+   "lines": 101,
+   "chars": 9950,
+   "estTokens": 2941,
+   "sha256": "1a8c0dccc2aa984f1f77c494bc6cc53c1d0a6e7e62b5a5f970cb7a7cf0ee629d"
+  },
+  {
+   "path": "tests/sample_data/compressed/unexpected-eof-output.txt",
+   "kind": "test",
+   "lines": 1,
+   "chars": 8576,
+   "estTokens": 2537,
+   "sha256": "b53e39410c35215751ae4f476e5f28bec378ff41ac1425df37d48d8a23b183fb"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample1.xml",
+   "kind": "test",
+   "lines": 101,
+   "chars": 9950,
+   "estTokens": 2941,
+   "sha256": "1a8c0dccc2aa984f1f77c494bc6cc53c1d0a6e7e62b5a5f970cb7a7cf0ee629d"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample2.xml",
+   "kind": "test",
+   "lines": 101,
+   "chars": 6388,
+   "estTokens": 1893,
+   "sha256": "fb2782b1f353098174c6e54f5b2b8905ef85e4152251ce3abd19c8d441e703d8"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample3.csv",
+   "kind": "test",
+   "lines": 7,
+   "chars": 75,
+   "estTokens": 37,
+   "sha256": "fcbfd5bdc91173692f17b3c7d5ed1b3fb155b59353adccf9558f4a864ca3ed78"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample4.csv",
+   "kind": "test",
+   "lines": 4,
+   "chars": 45,
+   "estTokens": 28,
+   "sha256": "716d46bd45f55fc9648f7680259eebf16721682c836b0ed7eeabc8bdd43b4330"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample5.csv",
+   "kind": "test",
+   "lines": 4,
+   "chars": 46,
+   "estTokens": 28,
+   "sha256": "ac41542da3613d110c17bf0b388aa4135cb761d58a056d099bbee0ce99419380"
+  },
+  {
+   "path": "tests/sample_data/feeds/feed-sample6.csv",
+   "kind": "test",
+   "lines": 7,
+   "chars": 95,
+   "estTokens": 42,
+   "sha256": "a2be68db23a82e4971418b9a4b81d2355bdad123a092446c1653927ec9a7c4b6"
+  },
+  {
+   "path": "tests/sample_data/link_extractor/linkextractor.html",
+   "kind": "test",
+   "lines": 23,
+   "chars": 830,
+   "estTokens": 259,
+   "sha256": "9e4852655af17a126c9ea11135d504bb9fea82b3ab6e3bf7b6a35e0c69d5ad26"
+  },
+  {
+   "path": "tests/sample_data/link_extractor/linkextractor_latin1.html",
+   "kind": "test",
+   "lines": 21,
+   "chars": 578,
+   "estTokens": 184,
+   "sha256": "d1709fa8a6db23a0d358e2444749552bc7e9850bd1a00dc9897784b69b7ea35c"
+  },
+  {
+   "path": "tests/sample_data/link_extractor/linkextractor_no_href.html",
+   "kind": "test",
+   "lines": 26,
+   "chars": 736,
+   "estTokens": 231,
+   "sha256": "8c430488a5cdc23620f525d2f773ad1238b8cef4d95acfa1f77f057499a84018"
+  },
+  {
+   "path": "tests/sample_data/link_extractor/linkextractor_noenc.html",
+   "kind": "test",
+   "lines": 18,
+   "chars": 383,
+   "estTokens": 127,
+   "sha256": "5b68b4ba8ba1e17d0ad1b7176f7b5c3ac096d800955267f0e2f48662e790a7fa"
+  },
+  {
+   "path": "tests/sample_data/test_site/index.html",
+   "kind": "test",
+   "lines": 15,
+   "chars": 311,
+   "estTokens": 106,
+   "sha256": "7208f180dcaf5cbcc9d746f8976601981310bdc8b8debb2332e37926868e32e5"
+  },
+  {
+   "path": "tests/sample_data/test_site/item1.html",
+   "kind": "test",
+   "lines": 15,
+   "chars": 225,
+   "estTokens": 81,
+   "sha256": "810bad21b123816217314eed6c8f7fa38698354f803f3ff3c95d3fc363cef82c"
+  },
+  {
+   "path": "tests/sample_data/test_site/item2.html",
+   "kind": "test",
+   "lines": 14,
+   "chars": 209,
+   "estTokens": 76,
+   "sha256": "d491097b9444fcce15fa2a83dd9d49356f803c2836f9a286c608ebf3b8bf0ad3"
+  },
+  {
+   "path": "tests/sample_data/test_site/sitemap-comments/robots.txt",
+   "kind": "test",
+   "lines": 4,
+   "chars": 65,
+   "estTokens": 34,
+   "sha256": "d85da9fe3a7625b2d3a7d2947cbfe59078a1b95ca304117c1ea023c8cf53c249"
+  },
+  {
+   "path": "tests/sample_data/test_site/sitemap-comments/sitemap.xml",
+   "kind": "test",
+   "lines": 5,
+   "chars": 140,
+   "estTokens": 56,
+   "sha256": "97fcfe86d3365a0b12fefcb31a5a43ec7408a016d2b228a02ca28609e617a859"
+  },
+  {
+   "path": "tests/spiders.py",
+   "kind": "test",
+   "lines": 789,
+   "chars": 25845,
+   "estTokens": 7616,
+   "sha256": "def57b63b798a5b75ab97f5a6c43a425258bdd4050836bd71c87d9d1511f7fe3"
+  },
+  {
+   "path": "tests/test_addons.py",
+   "kind": "test",
+   "lines": 244,
+   "chars": 8780,
+   "estTokens": 2597,
+   "sha256": "110b22d91cba3a35e48e9282478bca0491d41bb733264e630e77d6e13fc18cdb"
+  },
+  {
+   "path": "tests/test_closespider.py",
+   "kind": "test",
+   "lines": 115,
+   "chars": 4309,
+   "estTokens": 1282,
+   "sha256": "3e3ba5890a7d2990c81e416027aa177d1ea4125f4514fa5872c524a75104d61b"
+  },
+  {
+   "path": "tests/test_cmdline/__init__.py",
+   "kind": "test",
+   "lines": 73,
+   "chars": 2145,
+   "estTokens": 645,
+   "sha256": "f7526e42bfa14b46d7de96f6147fea2223365f9592e537982068c6a7a7b13bbc"
+  },
+  {
+   "path": "tests/test_cmdline/extensions.py",
+   "kind": "test",
+   "lines": 3,
+   "chars": 31,
+   "estTokens": 24,
+   "sha256": "d496b70607994181ce8626ee11b0ee2723f60aea02bca4be97d510e3402889b0"
+  },
+  {
+   "path": "tests/test_cmdline/settings.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 224,
+   "estTokens": 80,
+   "sha256": "49592358c32384e230fe9d121b7b9dd61f325d771a71a4dd5fbb9e700f65d5da"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/__init__.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 672,
+   "estTokens": 212,
+   "sha256": "11f7a8be5e0dfa4c32e9dcde2983d7bc48be4b2e7fe190f3af89427ee7c85e1c"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/scrapy.cfg",
+   "kind": "test",
+   "lines": 3,
+   "chars": 42,
+   "estTokens": 27,
+   "sha256": "7273b4cfc0e2336eb7cbb1c4f021ad7d3888056edf6ca2d2370cc431312a7987"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/pipelines.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 296,
+   "estTokens": 102,
+   "sha256": "25448ef115a76c3927ab14a4d82706e0a88fee66f5d89b7b09f9782f2a25866a"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/settings.py",
+   "kind": "test",
+   "lines": 3,
+   "chars": 66,
+   "estTokens": 34,
+   "sha256": "90ebfdb412f2c54735e89889994055aca6493a35571a665061053c62264ec3d8"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/spiders/exception.py",
+   "kind": "test",
+   "lines": 13,
+   "chars": 238,
+   "estTokens": 84,
+   "sha256": "7a41a9f9c5b433ab9129bee4c10554aa09f88596d3a2a062e5ffda7b2d4c12b6"
+  },
+  {
+   "path": "tests/test_cmdline_crawl_with_pipeline/test_spider/spiders/normal.py",
+   "kind": "test",
+   "lines": 13,
+   "chars": 223,
+   "estTokens": 80,
+   "sha256": "0b7e8f9d95bacb593cc370caa9b906339fff4651bd6139e0229f0a346066cf4c"
+  },
+  {
+   "path": "tests/test_command_check.py",
+   "kind": "test",
+   "lines": 355,
+   "chars": 12046,
+   "estTokens": 3557,
+   "sha256": "8dd9f31dffadea71873c4c9a5beb41fe3bd59736aca737f4f131ecab40104598"
+  },
+  {
+   "path": "tests/test_command_complete.py",
+   "kind": "test",
+   "lines": 226,
+   "chars": 7737,
+   "estTokens": 2290,
+   "sha256": "dbc59d8a1121fca8874e2780eb3003fc50a47db8eeb3d1c8e05070374dbdf264"
+  },
+  {
+   "path": "tests/test_command_crawl.py",
+   "kind": "test",
+   "lines": 226,
+   "chars": 6644,
+   "estTokens": 1969,
+   "sha256": "64aa9c8ae41b0f3cc886cd129758376bda7be643c42440b47de386512e74d53d"
+  },
+  {
+   "path": "tests/test_command_fetch.py",
+   "kind": "test",
+   "lines": 132,
+   "chars": 4673,
+   "estTokens": 1389,
+   "sha256": "6456ac60bdf27585123f6d8c91d46e587a4c38a6783756f1ffffc762431f7043"
+  },
+  {
+   "path": "tests/test_command_genrequest.py",
+   "kind": "test",
+   "lines": 106,
+   "chars": 3646,
+   "estTokens": 1087,
+   "sha256": "d07107983f04fce7074e9663ab2e3f18060e56c6abcad0c145747a847b621db5"
+  },
+  {
+   "path": "tests/test_command_genspider.py",
+   "kind": "test",
+   "lines": 293,
+   "chars": 12375,
+   "estTokens": 3654,
+   "sha256": "9adcc71a4bf8920112112b817646ccc7d31d00cd284b25dbbaeea84628fe5e46"
+  },
+  {
+   "path": "tests/test_command_parse.py",
+   "kind": "test",
+   "lines": 797,
+   "chars": 23707,
+   "estTokens": 6987,
+   "sha256": "bc1e27bd16a5477af9be80db1e22ab94f6b68c9a03a044245786bb157bfada06"
+  },
+  {
+   "path": "tests/test_command_runspider.py",
+   "kind": "test",
+   "lines": 545,
+   "chars": 16631,
+   "estTokens": 4906,
+   "sha256": "b99b840b048ec0499fc4405fef55d999ecbb6f64c9611dd79cbbd758fafe15bd"
+  },
+  {
+   "path": "tests/test_command_shell.py",
+   "kind": "test",
+   "lines": 484,
+   "chars": 18059,
+   "estTokens": 5326,
+   "sha256": "5cf91f7b71dcb98d04259279e7436af635ccecd84a5bedc2ec809f1f319e57db"
+  },
+  {
+   "path": "tests/test_command_startproject.py",
+   "kind": "test",
+   "lines": 293,
+   "chars": 10292,
+   "estTokens": 3042,
+   "sha256": "a84e73074a724d44b894016dabf39219845a587978a941f738597f7f99723702"
+  },
+  {
+   "path": "tests/test_command_version.py",
+   "kind": "test",
+   "lines": 26,
+   "chars": 569,
+   "estTokens": 182,
+   "sha256": "3f4f4ebd3a2c27ea61de629415f29c0190e37560cb2e5e30464245cfd8a91504"
+  },
+  {
+   "path": "tests/test_commands.py",
+   "kind": "test",
+   "lines": 984,
+   "chars": 35233,
+   "estTokens": 10377,
+   "sha256": "98884c47d8ed6c4476307f6edad5d563c0258920a8189391f4f18e9cca1e0c61"
+  },
+  {
+   "path": "tests/test_contracts.py",
+   "kind": "test",
+   "lines": 1025,
+   "chars": 32905,
+   "estTokens": 9692,
+   "sha256": "bae3b024a789531b0f135779773a9975a9ff59eb3d996166c043f455c320a022"
+  },
+  {
+   "path": "tests/test_core_downloader.py",
+   "kind": "test",
+   "lines": 971,
+   "chars": 36926,
+   "estTokens": 10875,
+   "sha256": "4c2354d90f5f96ac889f1d15c7335201de25613dd35113feb699516223e1304f"
+  },
+  {
+   "path": "tests/test_core_scraper.py",
+   "kind": "test",
+   "lines": 171,
+   "chars": 5682,
+   "estTokens": 1686,
+   "sha256": "c1680dab641b0f3980f861814d6baf811858b39716821b456c1022a9db46510a"
+  },
+  {
+   "path": "tests/test_crash.py",
+   "kind": "test",
+   "lines": 98,
+   "chars": 3233,
+   "estTokens": 965,
+   "sha256": "81b93161dbb42d0c2c581b535e427ac7ee79372f21cb307b81bafe06a70c3a7d"
+  },
+  {
+   "path": "tests/test_crawl.py",
+   "kind": "test",
+   "lines": 1222,
+   "chars": 47728,
+   "estTokens": 14052,
+   "sha256": "3fcc067f0985a5d48e496f0130ac22608edb0aeec0b4f3b6ef41c8c8f6d62de5"
+  },
+  {
+   "path": "tests/test_crawler.py",
+   "kind": "test",
+   "lines": 1195,
+   "chars": 41674,
+   "estTokens": 12272,
+   "sha256": "70843995cf8737b712e92800df3ad8dde1ccc61210f9525baf87e32b2cc21632"
+  },
+  {
+   "path": "tests/test_crawler_runners.py",
+   "kind": "test",
+   "lines": 271,
+   "chars": 9051,
+   "estTokens": 2677,
+   "sha256": "bc58cb23a7a7faf933d57f1ab4a90c49d456d3eed4a9e14aedd6441fe1f82048"
+  },
+  {
+   "path": "tests/test_crawler_subprocess.py",
+   "kind": "test",
+   "lines": 777,
+   "chars": 31746,
+   "estTokens": 9352,
+   "sha256": "c597bbe5d317f8ca93dd92d8886af92d46e4eb04484a3d1c62a1419218f0dbf7"
+  },
+  {
+   "path": "tests/test_dependencies.py",
+   "kind": "test",
+   "lines": 31,
+   "chars": 927,
+   "estTokens": 287,
+   "sha256": "9d52c1c060dd7907d34f8920dcc71cfccae65602ec0bdd6e1ede005ab5e211de"
+  },
+  {
+   "path": "tests/test_downloader.py",
+   "kind": "test",
+   "lines": 1169,
+   "chars": 41483,
+   "estTokens": 12215,
+   "sha256": "ef3d9f5537c108db50a9a9321b11c6e81056b0e92640e91055c424945231bd19"
+  },
+  {
+   "path": "tests/test_downloader_handler_aioftp.py",
+   "kind": "test",
+   "lines": 470,
+   "chars": 15442,
+   "estTokens": 4556,
+   "sha256": "7b0daef0175120ba360ff53a636842294737bc8405694f937fe1c0bef255fd09"
+  },
+  {
+   "path": "tests/test_downloader_handler_aiohttp.py",
+   "kind": "test",
+   "lines": 145,
+   "chars": 4375,
+   "estTokens": 1301,
+   "sha256": "80e0bc8b729adc9c34b8e2f21e2a685c42febbe53a26a2d2a4daeb98914029c1"
+  },
+  {
+   "path": "tests/test_downloader_handler_httpx.py",
+   "kind": "test",
+   "lines": 312,
+   "chars": 10335,
+   "estTokens": 3054,
+   "sha256": "80061352d4c2d16ab7de439fb019468f85bcf5183ca829782359c8eaf7e34c4b"
+  },
+  {
+   "path": "tests/test_downloader_handler_twisted_ftp.py",
+   "kind": "test",
+   "lines": 321,
+   "chars": 11939,
+   "estTokens": 3526,
+   "sha256": "b2a11486ae08c1b060e0b563cc4de5bc5ec4a661f28258980c66534d0059e902"
+  },
+  {
+   "path": "tests/test_downloader_handler_twisted_http11.py",
+   "kind": "test",
+   "lines": 745,
+   "chars": 25266,
+   "estTokens": 7446,
+   "sha256": "7b248118d764e5062ccdc2630aca00b7ec6536764286b9877f4984f5558da03a"
+  },
+  {
+   "path": "tests/test_downloader_handler_twisted_http2.py",
+   "kind": "test",
+   "lines": 235,
+   "chars": 8462,
+   "estTokens": 2503,
+   "sha256": "91372ae2ca6debde874f8b41ff38d6ab749a62100bf8cc8ddbe67476df3549ee"
+  },
+  {
+   "path": "tests/test_downloader_handlers.py",
+   "kind": "test",
+   "lines": 653,
+   "chars": 23908,
+   "estTokens": 7046,
+   "sha256": "631c1f6cb0f50c992686e72cc6e6072d078b9ba9f49a976cf1372beef59de125"
+  },
+  {
+   "path": "tests/test_downloadermiddleware.py",
+   "kind": "test",
+   "lines": 599,
+   "chars": 21469,
+   "estTokens": 6329,
+   "sha256": "5be8385523df11afc4448e1426923fa30e10e0070dc6edcaa8265350af73488e"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_cookies.py",
+   "kind": "test",
+   "lines": 1234,
+   "chars": 46126,
+   "estTokens": 13581,
+   "sha256": "4720b0dfe0da01f11b8d08b6ef7aa7d6f4546131e85e5298a2639a15703c4e4c"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_defaultheaders.py",
+   "kind": "test",
+   "lines": 36,
+   "chars": 1191,
+   "estTokens": 365,
+   "sha256": "29633e61d5d5b6b4253c86804571c7a0eb35da631ae9ca025393cf20c090c214"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_downloadtimeout.py",
+   "kind": "test",
+   "lines": 53,
+   "chars": 1763,
+   "estTokens": 533,
+   "sha256": "8998a5d0e4fdd70543ea36c288bfd149559b21aab840ee2ed9f91679ea05c2e8"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_httpauth.py",
+   "kind": "test",
+   "lines": 293,
+   "chars": 10376,
+   "estTokens": 3066,
+   "sha256": "1df002c8b6e00d8869211cbe18080d155df81796f18e69b48ec38324897d3745"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_httpcache.py",
+   "kind": "test",
+   "lines": 1334,
+   "chars": 57355,
+   "estTokens": 16884,
+   "sha256": "18e6c6e2615178ec4c67d44dc642815140be232ed2cb91654dd4ed6da079c266"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_httpcompression.py",
+   "kind": "test",
+   "lines": 963,
+   "chars": 39039,
+   "estTokens": 11497,
+   "sha256": "01aada8a8af1b9bd669aecb492e19fa89e0e680daa0795ac6ecd222de363d0eb"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_httpproxy.py",
+   "kind": "test",
+   "lines": 459,
+   "chars": 19532,
+   "estTokens": 5759,
+   "sha256": "90f701095955b6b53a336ce09a10dd47b4948d1bc4e3a1def1c258bed6048288"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_jsonvalidation.py",
+   "kind": "test",
+   "lines": 85,
+   "chars": 2731,
+   "estTokens": 818,
+   "sha256": "615fbf30c052e1e075cd68064c05bb9b4587361a87662ec2db0c70f392646218"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_offsite.py",
+   "kind": "test",
+   "lines": 317,
+   "chars": 11281,
+   "estTokens": 3332,
+   "sha256": "016fb6a922deca5cea0476556bd505fb68f13f8dfd68842116dd389d9cb74b49"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_redirect.py",
+   "kind": "test",
+   "lines": 739,
+   "chars": 29281,
+   "estTokens": 8627,
+   "sha256": "f7032587ea14c78136e624d140514a2cad14404715076d2d9e31a791e36327b7"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_redirect_metarefresh.py",
+   "kind": "test",
+   "lines": 248,
+   "chars": 8909,
+   "estTokens": 2635,
+   "sha256": "868d168fa78ba0cc469ac3b6157b33153b6310300fa73c9181f2afcff69820fa"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_retry.py",
+   "kind": "test",
+   "lines": 832,
+   "chars": 29955,
+   "estTokens": 8825,
+   "sha256": "0c5318fd113d8b12cad340f7858c901cebaad71276dd512c5ae5d8cbd5989e79"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_robotstxt.py",
+   "kind": "test",
+   "lines": 517,
+   "chars": 21222,
+   "estTokens": 6256,
+   "sha256": "acc4332246e047197d12139da939d31b04236df25901952adc52b99cdb1bf1da"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_stats.py",
+   "kind": "test",
+   "lines": 102,
+   "chars": 3629,
+   "estTokens": 1082,
+   "sha256": "9bba8336968d447a039fb53bf19134a5b22d61e90c6474f5e805457933f5337a"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_uriuserinfo.py",
+   "kind": "test",
+   "lines": 74,
+   "chars": 2635,
+   "estTokens": 789,
+   "sha256": "9eb6f207b2c2ccec9da963379a37435639b7922eaa82c695305fd381754306cd"
+  },
+  {
+   "path": "tests/test_downloadermiddleware_useragent.py",
+   "kind": "test",
+   "lines": 39,
+   "chars": 1298,
+   "estTokens": 396,
+   "sha256": "bc00254ce702b7a7412bc36aaa9dda5cca1c3e14768b26c7400c44403db2c0c5"
+  },
+  {
+   "path": "tests/test_downloaderslotssettings.py",
+   "kind": "test",
+   "lines": 208,
+   "chars": 7243,
+   "estTokens": 2145,
+   "sha256": "76e81b5f77944a876480dee8ae8d0fea02717864e3cfa0cc802868fc8ef00a97"
+  },
+  {
+   "path": "tests/test_dupefilters.py",
+   "kind": "test",
+   "lines": 308,
+   "chars": 10498,
+   "estTokens": 3102,
+   "sha256": "a7841dc3cbd62207871b2cbdd5f62e091a016c0bc8679dcbef7e759bd19bcccb"
+  },
+  {
+   "path": "tests/test_engine.py",
+   "kind": "test",
+   "lines": 701,
+   "chars": 23842,
+   "estTokens": 7027,
+   "sha256": "41e5fe969a76f82a5317131b08675892794b86854a936eb2953ed51af709bea0"
+  },
+  {
+   "path": "tests/test_engine_close_spider.py",
+   "kind": "test",
+   "lines": 212,
+   "chars": 6245,
+   "estTokens": 1851,
+   "sha256": "26c8e2eb424ff334f1ab937551ad5bd8c3e815c579a6a12e25e97957b527653d"
+  },
+  {
+   "path": "tests/test_engine_download.py",
+   "kind": "test",
+   "lines": 140,
+   "chars": 5595,
+   "estTokens": 1660,
+   "sha256": "7ec1550be1d4d967444923d0e76fe4acc7b235e99dabc4d27b9bbbf8b4dac714"
+  },
+  {
+   "path": "tests/test_engine_lifecycle.py",
+   "kind": "test",
+   "lines": 1072,
+   "chars": 42786,
+   "estTokens": 12599,
+   "sha256": "d70c6a2306b5ef0e9744f8ad20b3180418dbb77633b03f127e528cf194ff1977"
+  },
+  {
+   "path": "tests/test_engine_loop.py",
+   "kind": "test",
+   "lines": 515,
+   "chars": 17114,
+   "estTokens": 5048,
+   "sha256": "cb2d4ad9074a7fccaca9ffa4dd3d1a66be97f7e3576b15d11fe0e6e5909d2c70"
+  },
+  {
+   "path": "tests/test_engine_stop_download_bytes.py",
+   "kind": "test",
+   "lines": 66,
+   "chars": 2333,
+   "estTokens": 701,
+   "sha256": "183b43fecef3b2404a9f892c7d329b584b8ff41f606402dd6947b9065110d5e7"
+  },
+  {
+   "path": "tests/test_engine_stop_download_headers.py",
+   "kind": "test",
+   "lines": 65,
+   "chars": 2125,
+   "estTokens": 639,
+   "sha256": "ab817e0713ee931cbf01f410b14ba2c93f8db1bfd9890667c4e7f46f3868b5d0"
+  },
+  {
+   "path": "tests/test_exporters.py",
+   "kind": "test",
+   "lines": 777,
+   "chars": 27671,
+   "estTokens": 8153,
+   "sha256": "6c4cbcc512a217047a9437abca7099f525651921f6386445f1a039c38059bcf5"
+  },
+  {
+   "path": "tests/test_extension_debug.py",
+   "kind": "test",
+   "lines": 139,
+   "chars": 4842,
+   "estTokens": 1439,
+   "sha256": "583fe6ed054689bfcc7359745acc6d84b2ff35479316a6548eed7c1b6ca27666"
+  },
+  {
+   "path": "tests/test_extension_event_loop_lag.py",
+   "kind": "test",
+   "lines": 59,
+   "chars": 1672,
+   "estTokens": 506,
+   "sha256": "4fe40e6f31f0855bda34e925d1a7eeee293e6efd185571072e77744ed16d01af"
+  },
+  {
+   "path": "tests/test_extension_memdebug.py",
+   "kind": "test",
+   "lines": 51,
+   "chars": 1648,
+   "estTokens": 499,
+   "sha256": "e597e52ba2b3716508f843967784f2ca97cb87ae23be16d32c152206d738d595"
+  },
+  {
+   "path": "tests/test_extension_memusage.py",
+   "kind": "test",
+   "lines": 209,
+   "chars": 7404,
+   "estTokens": 2192,
+   "sha256": "06516087e40b801b2c462e66b0beaec83aa320ff488942c371d99c2772f2d157"
+  },
+  {
+   "path": "tests/test_extension_periodic_log.py",
+   "kind": "test",
+   "lines": 267,
+   "chars": 8599,
+   "estTokens": 2544,
+   "sha256": "f1530f3f0e7a4836e40ced3b53349ca24781e0acca15ac795fd82f93245159ef"
+  },
+  {
+   "path": "tests/test_extension_remote_control.py",
+   "kind": "test",
+   "lines": 648,
+   "chars": 21677,
+   "estTokens": 6390,
+   "sha256": "a5b6a079cb2610994c8335eace728f89d99be7b72e0ba15087969e7624c391e1"
+  },
+  {
+   "path": "tests/test_extension_statsmailer.py",
+   "kind": "test",
+   "lines": 98,
+   "chars": 3087,
+   "estTokens": 922,
+   "sha256": "ad8d6f6ef4cd24b42b96d7f900a425ae6674aa45168d8ae86eb12dbca64f4ab1"
+  },
+  {
+   "path": "tests/test_extension_telnet.py",
+   "kind": "test",
+   "lines": 164,
+   "chars": 5483,
+   "estTokens": 1627,
+   "sha256": "b40eb860d4f5b6f763ae6f0b476b7df17d5ea5beeb8b66f421de5b683e7416b4"
+  },
+  {
+   "path": "tests/test_extension_throttle.py",
+   "kind": "test",
+   "lines": 324,
+   "chars": 9904,
+   "estTokens": 2927,
+   "sha256": "4634a307188860c99aaa37cb354924c16fc80d0a5a3f5aa0f9fe6286510120b9"
+  },
+  {
+   "path": "tests/test_feedexport.py",
+   "kind": "test",
+   "lines": 239,
+   "chars": 7862,
+   "estTokens": 2327,
+   "sha256": "eab3c615e669d05c104d0f948338cd7ab7985a7730035b3fba5cbd8c87ac24d9"
+  },
+  {
+   "path": "tests/test_feedexport_async.py",
+   "kind": "test",
+   "lines": 265,
+   "chars": 8580,
+   "estTokens": 2538,
+   "sha256": "57b32ddaa41fbc36167ba430a99f86693c61e13a1c504f7d6a5ad5168a3feb9f"
+  },
+  {
+   "path": "tests/test_feedexport_batch.py",
+   "kind": "test",
+   "lines": 534,
+   "chars": 19290,
+   "estTokens": 5688,
+   "sha256": "45e54532a5058647c0718c478fc05e3d65cd84af79ce0c4f2fe306723d40c25e"
+  },
+  {
+   "path": "tests/test_feedexport_empty.py",
+   "kind": "test",
+   "lines": 100,
+   "chars": 2740,
+   "estTokens": 820,
+   "sha256": "5918de0bef7fc6f8c3b1434d989ab6030486f3f30eb77415aebb61e9789565e5"
+  },
+  {
+   "path": "tests/test_feedexport_fields.py",
+   "kind": "test",
+   "lines": 238,
+   "chars": 7046,
+   "estTokens": 2087,
+   "sha256": "309072a27a470ab383816127ac1050b925514aa004723bdd553cb5d68fd6018e"
+  },
+  {
+   "path": "tests/test_feedexport_filters_processors.py",
+   "kind": "test",
+   "lines": 207,
+   "chars": 5962,
+   "estTokens": 1768,
+   "sha256": "36b9b95f9f6e5d701f4fa716002a698526b41fe309e7af72dfabad9ad41236d5"
+  },
+  {
+   "path": "tests/test_feedexport_formats.py",
+   "kind": "test",
+   "lines": 328,
+   "chars": 7681,
+   "estTokens": 2274,
+   "sha256": "7063a3ac90e26025c157d2f2c8242a3592f571691e5219fb254c6dd2b69acc09"
+  },
+  {
+   "path": "tests/test_feedexport_lifecycle.py",
+   "kind": "test",
+   "lines": 172,
+   "chars": 5260,
+   "estTokens": 1562,
+   "sha256": "23f45b24c3cf1b72316c31dcc6dfef1f03c8ba319630d2dcf84ed6cb4b5179a2"
+  },
+  {
+   "path": "tests/test_feedexport_mode.py",
+   "kind": "test",
+   "lines": 332,
+   "chars": 13533,
+   "estTokens": 3995,
+   "sha256": "bb45381b6d2027d35cbc64eedb7f46db86f21bc3c0d21caed0d0362e122f4c36"
+  },
+  {
+   "path": "tests/test_feedexport_postprocess.py",
+   "kind": "test",
+   "lines": 589,
+   "chars": 19723,
+   "estTokens": 5815,
+   "sha256": "2bb352b35a6e1a3d71d3cbfa2a7c67819c9a5bcd4e42b043b939ea98743ba8d5"
+  },
+  {
+   "path": "tests/test_feedexport_reporting.py",
+   "kind": "test",
+   "lines": 150,
+   "chars": 4742,
+   "estTokens": 1409,
+   "sha256": "e02248e73bb192ba7625086b03d3f7db767971857098391f0f55eba80beb0b00"
+  },
+  {
+   "path": "tests/test_feedexport_storages.py",
+   "kind": "test",
+   "lines": 1081,
+   "chars": 40780,
+   "estTokens": 12009,
+   "sha256": "1dee2097a27e73c63ea22b0fb39b5331ff07dccbfb34362f2c85500116ee1f46"
+  },
+  {
+   "path": "tests/test_feedexport_uri_params.py",
+   "kind": "test",
+   "lines": 291,
+   "chars": 9694,
+   "estTokens": 2866,
+   "sha256": "6d387fbf865e692a5946db91a2179e78de89e08c086cdbb6f0f960742ab7f139"
+  },
+  {
+   "path": "tests/test_http2_client_protocol.py",
+   "kind": "test",
+   "lines": 823,
+   "chars": 29285,
+   "estTokens": 8628,
+   "sha256": "ff00a62079dbaceeedb3d60d806ecb4f17dd80aa81e599cef8949d8de7cc3c84"
+  },
+  {
+   "path": "tests/test_http_cookies.py",
+   "kind": "test",
+   "lines": 190,
+   "chars": 6879,
+   "estTokens": 2038,
+   "sha256": "0eacd7f9050fe41cd60aa31ebe80bdd81fc85db88a5f965e664f66bb70eb7b85"
+  },
+  {
+   "path": "tests/test_http_headers.py",
+   "kind": "test",
+   "lines": 295,
+   "chars": 9030,
+   "estTokens": 2670,
+   "sha256": "e500d71e94673135b5933468ec7434e0458e751dc4b43d910be4ca1f20ad6294"
+  },
+  {
+   "path": "tests/test_http_request.py",
+   "kind": "test",
+   "lines": 92,
+   "chars": 2736,
+   "estTokens": 819,
+   "sha256": "376a4db36bf1ffc84577d2ad6bb52e440dfe19f8206c749a23db422af62e7d3e"
+  },
+  {
+   "path": "tests/test_http_request_form.py",
+   "kind": "test",
+   "lines": 1071,
+   "chars": 43178,
+   "estTokens": 12714,
+   "sha256": "008c0282785595e0416b6b438073805987af582bdafe4aba119d14cbe1a8450d"
+  },
+  {
+   "path": "tests/test_http_request_json.py",
+   "kind": "test",
+   "lines": 189,
+   "chars": 6342,
+   "estTokens": 1880,
+   "sha256": "2f74c1e73be1c70922022961db8d1090a675df1e0bd54b4dd4b23347c1626ca0"
+  },
+  {
+   "path": "tests/test_http_response.py",
+   "kind": "test",
+   "lines": 9,
+   "chars": 200,
+   "estTokens": 73,
+   "sha256": "8c8a55bf5b9cac1ce9be74751aa1529c78856779f6aa046f29d57b1af9d46339"
+  },
+  {
+   "path": "tests/test_http_response_body_file.py",
+   "kind": "test",
+   "lines": 22,
+   "chars": 672,
+   "estTokens": 212,
+   "sha256": "8db34c914be77064545086628d3b54eb2d0a3d399d6d05ab2e2a684e9c8cebda"
+  },
+  {
+   "path": "tests/test_http_response_text.py",
+   "kind": "test",
+   "lines": 853,
+   "chars": 33327,
+   "estTokens": 9817,
+   "sha256": "fc53746cbd3e053b8bce613f17d6d3dfdc299cb0f54cbaf2a1b0126f9844dc15"
+  },
+  {
+   "path": "tests/test_item.py",
+   "kind": "test",
+   "lines": 346,
+   "chars": 10172,
+   "estTokens": 3006,
+   "sha256": "6c38037f13e4e879b402294132844e2882f9229e6a1b8e8d8c6297cf5a30cefb"
+  },
+  {
+   "path": "tests/test_link.py",
+   "kind": "test",
+   "lines": 66,
+   "chars": 1780,
+   "estTokens": 538,
+   "sha256": "2e860675edb08f264bb03e998f019d5110908e2fd4ccca024b2cfa9f0a38a186"
+  },
+  {
+   "path": "tests/test_linkextractors.py",
+   "kind": "test",
+   "lines": 971,
+   "chars": 36442,
+   "estTokens": 10733,
+   "sha256": "48d379568e4af8fc22de65ff87ab13276288e22c66ac34ce4ff80ef373c4bba3"
+  },
+  {
+   "path": "tests/test_loader.py",
+   "kind": "test",
+   "lines": 570,
+   "chars": 19861,
+   "estTokens": 5856,
+   "sha256": "25f676d1f21d82198a4d0fb8eda06953a52c4d96b495055b8f25571c8df35be3"
+  },
+  {
+   "path": "tests/test_logformatter.py",
+   "kind": "test",
+   "lines": 310,
+   "chars": 12107,
+   "estTokens": 3575,
+   "sha256": "86dfa7209fd8086e457999659f96880383e147c376805726a62de129fad5ca12"
+  },
+  {
+   "path": "tests/test_logstats.py",
+   "kind": "test",
+   "lines": 97,
+   "chars": 3337,
+   "estTokens": 996,
+   "sha256": "deecb7d8dd499a9f637c1b08065c2f2b10bdd1e2bb06c9478606f239f13ef73e"
+  },
+  {
+   "path": "tests/test_mail.py",
+   "kind": "test",
+   "lines": 165,
+   "chars": 5283,
+   "estTokens": 1568,
+   "sha256": "a7b00138ab206c094a3b1a6cc97dcc08c86076b2c08f5c407ca68b0d92f87085"
+  },
+  {
+   "path": "tests/test_middleware.py",
+   "kind": "test",
+   "lines": 111,
+   "chars": 3097,
+   "estTokens": 925,
+   "sha256": "b212303f529a282b9fd2c46b27194adae82f279c9072a8c0e532328efac01484"
+  },
+  {
+   "path": "tests/test_pipeline_crawl.py",
+   "kind": "test",
+   "lines": 354,
+   "chars": 13154,
+   "estTokens": 3883,
+   "sha256": "95d2b2cba53fee7ea3fd114df0ca990087e5a3bc5f12d5a5b77c0076a17c44c4"
+  },
+  {
+   "path": "tests/test_pipeline_files.py",
+   "kind": "test",
+   "lines": 1934,
+   "chars": 72714,
+   "estTokens": 21401,
+   "sha256": "c4e4c62c315a0ec08b93374a31c38299e31dd14ac1c9f07032154a0f20cb1abe"
+  },
+  {
+   "path": "tests/test_pipeline_images.py",
+   "kind": "test",
+   "lines": 801,
+   "chars": 31604,
+   "estTokens": 9310,
+   "sha256": "60e33e47839a457c2714f7c88a386a00c04b690ab5c0edf97cb9c1fff3e69e2a"
+  },
+  {
+   "path": "tests/test_pipeline_media.py",
+   "kind": "test",
+   "lines": 673,
+   "chars": 24322,
+   "estTokens": 7168,
+   "sha256": "03c09d24403fefcb9fef8747259d8ec94d425235d8271df5e05d80af2b0aafe1"
+  },
+  {
+   "path": "tests/test_pipelines.py",
+   "kind": "test",
+   "lines": 561,
+   "chars": 19862,
+   "estTokens": 5856,
+   "sha256": "c086b3a3160f1b8dbcefa7a7d8a48af2c501c039c85fa87a0f404954a0174529"
+  },
+  {
+   "path": "tests/test_poet.py",
+   "kind": "test",
+   "lines": 31,
+   "chars": 774,
+   "estTokens": 242,
+   "sha256": "66b5ba858d97290e72cce38b213106aa0538073521ecdb3b99ae775a1b5ccebf"
+  },
+  {
+   "path": "tests/test_pqueues.py",
+   "kind": "test",
+   "lines": 533,
+   "chars": 19592,
+   "estTokens": 5777,
+   "sha256": "ddf05b4e4020e88df5524899093dee559a96ba379136cdbcc3fcfb773447c9df"
+  },
+  {
+   "path": "tests/test_request_attribute_binding.py",
+   "kind": "test",
+   "lines": 234,
+   "chars": 8200,
+   "estTokens": 2426,
+   "sha256": "af8002d4aa5f9db7a6e64e7844f18fdac8fd6efb28b0f21fe3addac4fc0a0aa3"
+  },
+  {
+   "path": "tests/test_request_cb_kwargs.py",
+   "kind": "test",
+   "lines": 191,
+   "chars": 6975,
+   "estTokens": 2066,
+   "sha256": "3925fa5706d65ca69a079fce5320c41a7322fdedd0c6706dc1730c393636b96c"
+  },
+  {
+   "path": "tests/test_request_dict.py",
+   "kind": "test",
+   "lines": 264,
+   "chars": 7980,
+   "estTokens": 2362,
+   "sha256": "93d90c31868f775f6c7644e30e7d14796d5e6a24dad5ed9915dfb3b12e7ad06a"
+  },
+  {
+   "path": "tests/test_request_left.py",
+   "kind": "test",
+   "lines": 65,
+   "chars": 2162,
+   "estTokens": 650,
+   "sha256": "3fbaca377d7c74ac94636ea716522c3af05f08a4637baf06f0dad3e834a90e5a"
+  },
+  {
+   "path": "tests/test_request_lineage.py",
+   "kind": "test",
+   "lines": 67,
+   "chars": 2237,
+   "estTokens": 672,
+   "sha256": "77e423ebaec7d52bef2123b97d2957cd48dda60e2984f1aba74da52d1a878370"
+  },
+  {
+   "path": "tests/test_resolver.py",
+   "kind": "test",
+   "lines": 142,
+   "chars": 4693,
+   "estTokens": 1395,
+   "sha256": "159d6ec2abf6c559ff902516a0daa7316f88444d01699f2f4a373e463506c557"
+  },
+  {
+   "path": "tests/test_response_dict.py",
+   "kind": "test",
+   "lines": 113,
+   "chars": 3763,
+   "estTokens": 1121,
+   "sha256": "d59794f5b5914160e5182737ff78c235c1aad1e1fbca94e6142291af913e42cd"
+  },
+  {
+   "path": "tests/test_responsetypes.py",
+   "kind": "test",
+   "lines": 164,
+   "chars": 5250,
+   "estTokens": 1559,
+   "sha256": "f60e937e7c280e3695719005925e51eaad6d0bea85d4ccbd12fb3ad8d7760ea3"
+  },
+  {
+   "path": "tests/test_robotstxt_interface.py",
+   "kind": "test",
+   "lines": 235,
+   "chars": 9370,
+   "estTokens": 2770,
+   "sha256": "b2ac2f36a3bee821bdb3421b2b3c59b6cd639aa97439779625a33462d2e4ab70"
+  },
+  {
+   "path": "tests/test_scheduler.py",
+   "kind": "test",
+   "lines": 484,
+   "chars": 17155,
+   "estTokens": 5060,
+   "sha256": "fad6105d5e782c6a6ac13ed7beb9dae0036a4c9df05f32b31fb29ddfd6bc5ffe"
+  },
+  {
+   "path": "tests/test_scheduler_base.py",
+   "kind": "test",
+   "lines": 285,
+   "chars": 8990,
+   "estTokens": 2659,
+   "sha256": "68f6a229f22988784d9e0bbc564cb949292d6b0650f9e642485de6394a203a77"
+  },
+  {
+   "path": "tests/test_scrapy__getattr__.py",
+   "kind": "test",
+   "lines": 17,
+   "chars": 548,
+   "estTokens": 176,
+   "sha256": "8106475de5a09bb633c70ff45799842ff8d3ba59b3d88d8969a6b8196507706e"
+  },
+  {
+   "path": "tests/test_selector.py",
+   "kind": "test",
+   "lines": 289,
+   "chars": 10149,
+   "estTokens": 2999,
+   "sha256": "53db9e1fb5b4dab89cfd9fa5e69e2ba1bf2698901ef0e9e7ba3d7dc6e7e809ac"
+  },
+  {
+   "path": "tests/test_settings/__init__.py",
+   "kind": "test",
+   "lines": 1382,
+   "chars": 47863,
+   "estTokens": 14092,
+   "sha256": "b276fc247c471d07da4878cde1eaf1d3f1d7bc945e3bfa4acdf08133b45392d1"
+  },
+  {
+   "path": "tests/test_settings/default_settings.py",
+   "kind": "test",
+   "lines": 4,
+   "chars": 54,
+   "estTokens": 30,
+   "sha256": "7f31ae84a77473a9e6578ca7401f05ae3e1bd0be42a5abf124b6055bf6a6e52b"
+  },
+  {
+   "path": "tests/test_settings/test_secrets.py",
+   "kind": "test",
+   "lines": 137,
+   "chars": 4077,
+   "estTokens": 1214,
+   "sha256": "aadb2dbd482d6a146f31f7dc5fe7d2075c145c03021d6b3e34711f3f69414b70"
+  },
+  {
+   "path": "tests/test_signalmanager.py",
+   "kind": "test",
+   "lines": 70,
+   "chars": 2056,
+   "estTokens": 619,
+   "sha256": "d74d3d3e3a495ebd0cd4123d7e4ad3c93c015096126bb05f5d0b7875da48581f"
+  },
+  {
+   "path": "tests/test_signals.py",
+   "kind": "test",
+   "lines": 57,
+   "chars": 1477,
+   "estTokens": 449,
+   "sha256": "86307d95acacaca1ed83c371d4f363eff46c3906eee151004c6f677b0b8e4596"
+  },
+  {
+   "path": "tests/test_spider.py",
+   "kind": "test",
+   "lines": 289,
+   "chars": 10349,
+   "estTokens": 3058,
+   "sha256": "3dcdb6c8b8f07c4024f83c0a250fd04dfc7920cab401496df1021751e6286ee5"
+  },
+  {
+   "path": "tests/test_spider_crawl.py",
+   "kind": "test",
+   "lines": 394,
+   "chars": 14297,
+   "estTokens": 4219,
+   "sha256": "aba405a5210e7a69cd2ed6df9a3a8bf5a963c9369705d0305615af533f4fd0b0"
+  },
+  {
+   "path": "tests/test_spider_sitemap.py",
+   "kind": "test",
+   "lines": 1113,
+   "chars": 44481,
+   "estTokens": 13097,
+   "sha256": "1fdeb8f662e368dcf3d331056a3304549d8dfc17ad055cd6a62126bef30f73eb"
+  },
+  {
+   "path": "tests/test_spider_start.py",
+   "kind": "test",
+   "lines": 135,
+   "chars": 3234,
+   "estTokens": 966,
+   "sha256": "1ae61fb01423d897c365beb21572616a0240ca16ebf1a7703cb5fbc63748ee91"
+  },
+  {
+   "path": "tests/test_spiderloader/__init__.py",
+   "kind": "test",
+   "lines": 231,
+   "chars": 8268,
+   "estTokens": 2446,
+   "sha256": "8befb423e21e5889b388e24f0b938c30ad4c8df86ceaf42dc088a55a2c7d0395"
+  },
+  {
+   "path": "tests/test_spiderloader/spiders_from_addons/spider0.py",
+   "kind": "test",
+   "lines": 7,
+   "chars": 151,
+   "estTokens": 59,
+   "sha256": "80c082e49473ef590a21e3af47db7d925f67dd018fdeee43dd524a63a2603e2d"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/nested/spider4.py",
+   "kind": "test",
+   "lines": 11,
+   "chars": 235,
+   "estTokens": 84,
+   "sha256": "3ece1a2004b7731d7dbc61a369735b3edea40f26aa0c6dbd311db4fdb8ce919f"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/spider0.py",
+   "kind": "test",
+   "lines": 6,
+   "chars": 112,
+   "estTokens": 47,
+   "sha256": "4c52f02fa708f47e06753d4aafec394c13b16b460833e7108dfadf525990ff0c"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/spider1.py",
+   "kind": "test",
+   "lines": 7,
+   "chars": 133,
+   "estTokens": 54,
+   "sha256": "adb94e6193c138be3914caaaad458c33fb809b0f80eaa43bf70b46e6004f228f"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/spider2.py",
+   "kind": "test",
+   "lines": 7,
+   "chars": 133,
+   "estTokens": 54,
+   "sha256": "a30c6f0290c2d8d3acbfffde90192384b219413f5bacfc3c11030550f033a4ae"
+  },
+  {
+   "path": "tests/test_spiderloader/test_spiders/spider3.py",
+   "kind": "test",
+   "lines": 11,
+   "chars": 235,
+   "estTokens": 84,
+   "sha256": "540f5e3b9ad96631405fd096f84b9d437979d1828ec3d3fca9e0fdf2478ad87c"
+  },
+  {
+   "path": "tests/test_spidermiddleware.py",
+   "kind": "test",
+   "lines": 538,
+   "chars": 19062,
+   "estTokens": 5621,
+   "sha256": "b5c93ebc93cdd6e4c139dd05f60cdcf0e4e4d64671ccaf07d6faed007739a854"
+  },
+  {
+   "path": "tests/test_spidermiddleware_base.py",
+   "kind": "test",
+   "lines": 154,
+   "chars": 5203,
+   "estTokens": 1545,
+   "sha256": "3edaf535224c535dfb802f2e62d793e221136c885db6bc5a677a5689732e6096"
+  },
+  {
+   "path": "tests/test_spidermiddleware_depth.py",
+   "kind": "test",
+   "lines": 138,
+   "chars": 4387,
+   "estTokens": 1305,
+   "sha256": "276c9c00c2e4bc140735873c49b26be0b40a2644d45be80e1d7d02b108291c9b"
+  },
+  {
+   "path": "tests/test_spidermiddleware_httperror.py",
+   "kind": "test",
+   "lines": 481,
+   "chars": 18739,
+   "estTokens": 5526,
+   "sha256": "0afebd1fdefb76494be2d16355eee89bc565836410a0f38ca7f44d85f9b9c270"
+  },
+  {
+   "path": "tests/test_spidermiddleware_metacopy.py",
+   "kind": "test",
+   "lines": 227,
+   "chars": 7502,
+   "estTokens": 2221,
+   "sha256": "1b792681cd1be833cb18f68ee3e2c43f312aba6cf3f8ad1a682a113ed232b2e7"
+  },
+  {
+   "path": "tests/test_spidermiddleware_output_chain.py",
+   "kind": "test",
+   "lines": 567,
+   "chars": 20835,
+   "estTokens": 6142,
+   "sha256": "286d91cc6ec63b2cc72efa65e19cb0f3e44003ddd002710455f9132b92a040ce"
+  },
+  {
+   "path": "tests/test_spidermiddleware_process_start.py",
+   "kind": "test",
+   "lines": 135,
+   "chars": 3750,
+   "estTokens": 1117,
+   "sha256": "59a290eda8ca57ea9abf3c6256e9f196e507d71808b27ed7115838b73d3c48c3"
+  },
+  {
+   "path": "tests/test_spidermiddleware_referer.py",
+   "kind": "test",
+   "lines": 1147,
+   "chars": 37246,
+   "estTokens": 10969,
+   "sha256": "267c474afce5cffa2e9adffd0de9191b8cfe472ced2c5ea776b56c85d4726513"
+  },
+  {
+   "path": "tests/test_spidermiddleware_start.py",
+   "kind": "test",
+   "lines": 42,
+   "chars": 1423,
+   "estTokens": 433,
+   "sha256": "4b1bf3c9376bcbec6c1ae886c85e1e0219b916dfef600d5aeb1f462e65e50f2a"
+  },
+  {
+   "path": "tests/test_spidermiddleware_stickymeta.py",
+   "kind": "test",
+   "lines": 93,
+   "chars": 3399,
+   "estTokens": 1014,
+   "sha256": "e4d5a3ef21c1f741c43ec84a46a7b3ed20f141b74d504a45175bdc09f799cf5e"
+  },
+  {
+   "path": "tests/test_spidermiddleware_urllength.py",
+   "kind": "test",
+   "lines": 64,
+   "chars": 1840,
+   "estTokens": 556,
+   "sha256": "fdc7a9f990f9c1bbf8b327262bfb3d817f53fb969ec3fc1f9d25881b9988771b"
+  },
+  {
+   "path": "tests/test_spiderstate.py",
+   "kind": "test",
+   "lines": 96,
+   "chars": 2976,
+   "estTokens": 890,
+   "sha256": "3395cc129ba609f89a29d14ce10a4c94a051b917d93d7ee1d86f3c2b9274490a"
+  },
+  {
+   "path": "tests/test_squeues.py",
+   "kind": "test",
+   "lines": 156,
+   "chars": 4609,
+   "estTokens": 1370,
+   "sha256": "cd83c9d30d597ebd4ae214a4d76012af136f6484baf13ad0b170b2deee2a0718"
+  },
+  {
+   "path": "tests/test_squeues_request.py",
+   "kind": "test",
+   "lines": 307,
+   "chars": 8400,
+   "estTokens": 2485,
+   "sha256": "02910135f423699d7f63903dc4069fdd4df8769f661c5b9abed49ea0da9ec059"
+  },
+  {
+   "path": "tests/test_stats.py",
+   "kind": "test",
+   "lines": 248,
+   "chars": 9421,
+   "estTokens": 2785,
+   "sha256": "6c94b5e45d92c1a8ba352520711e7185b8332e31a25aa93e1e2adf64584b6817"
+  },
+  {
+   "path": "tests/test_toplevel.py",
+   "kind": "test",
+   "lines": 36,
+   "chars": 741,
+   "estTokens": 232,
+   "sha256": "80754599d4dc01bf084ff68ef5a3875fb10c059612d02a8192d84c73a2da94c4"
+  },
+  {
+   "path": "tests/test_utils_asyncio.py",
+   "kind": "test",
+   "lines": 358,
+   "chars": 11899,
+   "estTokens": 3514,
+   "sha256": "4dfed2d5fa48c0cd08818042e627ac46eab73d395202f6b6184957698eacca3f"
+  },
+  {
+   "path": "tests/test_utils_benchserver.py",
+   "kind": "test",
+   "lines": 41,
+   "chars": 1284,
+   "estTokens": 392,
+   "sha256": "17882ab58f6ce76e7b84e9dce6a3dc0cbe31e38ac9a4ef7cf8979d9683d89de0"
+  },
+  {
+   "path": "tests/test_utils_compression.py",
+   "kind": "test",
+   "lines": 64,
+   "chars": 1709,
+   "estTokens": 517,
+   "sha256": "f9a90c454fcc6ba1ce1bd01e3057111d9b1a0ff6603f18d36f34fac7e3f09a71"
+  },
+  {
+   "path": "tests/test_utils_conf.py",
+   "kind": "test",
+   "lines": 270,
+   "chars": 9462,
+   "estTokens": 2797,
+   "sha256": "288751398c222393a98e4a79124677a3f2d03545a18435b6fa7a803472a82d9c"
+  },
+  {
+   "path": "tests/test_utils_curl.py",
+   "kind": "test",
+   "lines": 423,
+   "chars": 17638,
+   "estTokens": 5202,
+   "sha256": "be34917374fcf87542abf6faea1888980bf8d282a867e34f28aa5668733e2eef"
+  },
+  {
+   "path": "tests/test_utils_datatypes.py",
+   "kind": "test",
+   "lines": 404,
+   "chars": 12020,
+   "estTokens": 3550,
+   "sha256": "ac4a3c762ef3992e6cad31173e505638b98bdcf0f5f0a7f7b201a04beee20502"
+  },
+  {
+   "path": "tests/test_utils_decorators.py",
+   "kind": "test",
+   "lines": 172,
+   "chars": 5631,
+   "estTokens": 1671,
+   "sha256": "6d7775eec44b95d1b7f021bf0771fe3e2f3e2aceb90061471056af52f57145a5"
+  },
+  {
+   "path": "tests/test_utils_defer.py",
+   "kind": "test",
+   "lines": 542,
+   "chars": 17498,
+   "estTokens": 5161,
+   "sha256": "b820200d80d2e484bfe1bcff2814dce78d6f62d26796d73aa48aae5542042b90"
+  },
+  {
+   "path": "tests/test_utils_deprecate.py",
+   "kind": "test",
+   "lines": 107,
+   "chars": 3620,
+   "estTokens": 1079,
+   "sha256": "5720a31d7ce881e6636d48db9183d1c81bbbb0df94ea1727c162cd984d41269f"
+  },
+  {
+   "path": "tests/test_utils_display.py",
+   "kind": "test",
+   "lines": 121,
+   "chars": 3668,
+   "estTokens": 1093,
+   "sha256": "f58212870d0394cc5f796b38c6d995d5dfb6ddfe629737b5679802e6acaec1e3"
+  },
+  {
+   "path": "tests/test_utils_httpobj.py",
+   "kind": "test",
+   "lines": 68,
+   "chars": 2292,
+   "estTokens": 689,
+   "sha256": "0024feb06a2d8f5cac957bacbdb74c830602a75b5e3b6e67562ce9e3760a4446"
+  },
+  {
+   "path": "tests/test_utils_iterators.py",
+   "kind": "test",
+   "lines": 524,
+   "chars": 20367,
+   "estTokens": 6005,
+   "sha256": "aea941067d73ed93cba25fc99e2dc3c91532d459ea263f576d5ade0668560c94"
+  },
+  {
+   "path": "tests/test_utils_log.py",
+   "kind": "test",
+   "lines": 577,
+   "chars": 20956,
+   "estTokens": 6178,
+   "sha256": "550c0b67d86cf9579346db1b445b1b353a1c22b1ff6748ddf559c9461423e13a"
+  },
+  {
+   "path": "tests/test_utils_misc/__init__.py",
+   "kind": "test",
+   "lines": 177,
+   "chars": 5944,
+   "estTokens": 1763,
+   "sha256": "ea7833624debb69723a2c85255dd4633d5bbf7272a0d4e6baad30962bc81d160"
+  },
+  {
+   "path": "tests/test_utils_misc/test_return_with_argument_inside_generator.py",
+   "kind": "test",
+   "lines": 315,
+   "chars": 8273,
+   "estTokens": 2448,
+   "sha256": "06a2b585facba7cf9e88d3de52ccea54a8d6bb0af374a6695e3812b3c114fa70"
+  },
+  {
+   "path": "tests/test_utils_ossignal.py",
+   "kind": "test",
+   "lines": 55,
+   "chars": 1451,
+   "estTokens": 441,
+   "sha256": "ac7ddf016ecd4301857827641f2208cc18cca2072a07affe9b464780e7d27ddd"
+  },
+  {
+   "path": "tests/test_utils_project.py",
+   "kind": "test",
+   "lines": 189,
+   "chars": 6052,
+   "estTokens": 1794,
+   "sha256": "cb65942fa4c83afd27cf270ecc18c3e6f1ea706a68522d59b7120c18b6705653"
+  },
+  {
+   "path": "tests/test_utils_python.py",
+   "kind": "test",
+   "lines": 282,
+   "chars": 8016,
+   "estTokens": 2372,
+   "sha256": "d1ceab5d7a90be884f1cb18527a2e89b49c09235ba49e2be1303422938dadd37"
+  },
+  {
+   "path": "tests/test_utils_reactor.py",
+   "kind": "test",
+   "lines": 127,
+   "chars": 4554,
+   "estTokens": 1354,
+   "sha256": "ce29ab2a6a46dabfe107ea14907887d2297ba403f8cce5e1c745a43ad98290e1"
+  },
+  {
+   "path": "tests/test_utils_reactorless.py",
+   "kind": "test",
+   "lines": 77,
+   "chars": 2640,
+   "estTokens": 791,
+   "sha256": "44084c1886dd4bf203f17e0d30a6f9233ecc338bed2088f78c259bff4de6dbd8"
+  },
+  {
+   "path": "tests/test_utils_remote_control.py",
+   "kind": "test",
+   "lines": 116,
+   "chars": 3749,
+   "estTokens": 1117,
+   "sha256": "3fd8e38b25ee4befd10307783e2a30714aeddbed8fb0bb39aaea3465d2843a73"
+  },
+  {
+   "path": "tests/test_utils_request.py",
+   "kind": "test",
+   "lines": 556,
+   "chars": 20567,
+   "estTokens": 6064,
+   "sha256": "d5a796e5a79e85e870fe8e0d27974af034d9ffce1175d37be81970f622edd7d2"
+  },
+  {
+   "path": "tests/test_utils_response.py",
+   "kind": "test",
+   "lines": 328,
+   "chars": 10278,
+   "estTokens": 3037,
+   "sha256": "4031543fde721af6b189d67a6d04c3e91a1c5c5d2fd8268a477f790b25df89a5"
+  },
+  {
+   "path": "tests/test_utils_serialize.py",
+   "kind": "test",
+   "lines": 96,
+   "chars": 3299,
+   "estTokens": 985,
+   "sha256": "1d4636acf324ab15a67023c980aa76ba256ad5a340207083ca581d0f3162d8c2"
+  },
+  {
+   "path": "tests/test_utils_shell.py",
+   "kind": "test",
+   "lines": 224,
+   "chars": 7389,
+   "estTokens": 2188,
+   "sha256": "f2b3feed16633946cc6c85bcab95c9534499e1b01697ed9e3ce83e5b0efcd5c7"
+  },
+  {
+   "path": "tests/test_utils_signal.py",
+   "kind": "test",
+   "lines": 174,
+   "chars": 5800,
+   "estTokens": 1720,
+   "sha256": "5f19c3853af8984380eb0594b90d789b42ba2ba8d1a712c94dbb72ddb150d6b5"
+  },
+  {
+   "path": "tests/test_utils_sitemap.py",
+   "kind": "test",
+   "lines": 358,
+   "chars": 9720,
+   "estTokens": 2873,
+   "sha256": "196a64c50488305d42466b8cb2497a4fa39241a07f26f02d429ce6558712593b"
+  },
+  {
+   "path": "tests/test_utils_spider.py",
+   "kind": "test",
+   "lines": 105,
+   "chars": 3566,
+   "estTokens": 1063,
+   "sha256": "5829cbf292a1424d8ac9e82cbbf30276df6dd4a8652515e6e2d11754d1523136"
+  },
+  {
+   "path": "tests/test_utils_ssl.py",
+   "kind": "test",
+   "lines": 27,
+   "chars": 867,
+   "estTokens": 269,
+   "sha256": "0fd404b698a949017c2c987afe1b4abc3ee193d9d5d9226e5c4292e969207b42"
+  },
+  {
+   "path": "tests/test_utils_template.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 879,
+   "estTokens": 273,
+   "sha256": "48a69c00d758d6fa9a13d218825502512898fbdc0b9a95b5538a4eeb8ca3fd94"
+  },
+  {
+   "path": "tests/test_utils_trackref.py",
+   "kind": "test",
+   "lines": 101,
+   "chars": 2295,
+   "estTokens": 689,
+   "sha256": "9ba007988d2f4fea36fefe548f161afcbdd96f4cd76786e767b91faf08abb217"
+  },
+  {
+   "path": "tests/test_utils_url.py",
+   "kind": "test",
+   "lines": 427,
+   "chars": 16070,
+   "estTokens": 4741,
+   "sha256": "085a947ed7e340b515c7f4e726d80893de453f39ad82bfcadf546666b43fbf70"
+  },
+  {
+   "path": "tests/test_utils_versions.py",
+   "kind": "test",
+   "lines": 6,
+   "chars": 145,
+   "estTokens": 57,
+   "sha256": "edf31b68c8cb49525787bd356e5d264608503d3698d1fd41bd0abe45a7de4820"
+  },
+  {
+   "path": "tests/test_zz_resources.py",
+   "kind": "test",
+   "lines": 62,
+   "chars": 1978,
+   "estTokens": 596,
+   "sha256": "84309a6ff2ab837e149d70e58931af1de48fe7a6927463d40f22c08295eda9ed"
+  },
+  {
+   "path": "tests/utils/__init__.py",
+   "kind": "test",
+   "lines": 77,
+   "chars": 2101,
+   "estTokens": 632,
+   "sha256": "9edb6c38bca13c842c112477546e67f71bbf538fd0957d80d3e05d5fb00c7f15"
+  },
+  {
+   "path": "tests/utils/bases/commands.py",
+   "kind": "test",
+   "lines": 60,
+   "chars": 1840,
+   "estTokens": 556,
+   "sha256": "71073fe036f2bf839e4d124eda47fcd00761cf9929162cf75faf6fed1f836d5e"
+  },
+  {
+   "path": "tests/utils/bases/download_handlers_http.py",
+   "kind": "test",
+   "lines": 2440,
+   "chars": 103607,
+   "estTokens": 30487,
+   "sha256": "6c0fb012fd29f72afca61dd192cb5824bba4f6ea709508f5f014a0589e062c26"
+  },
+  {
+   "path": "tests/utils/bases/engine.py",
+   "kind": "test",
+   "lines": 163,
+   "chars": 6446,
+   "estTokens": 1910,
+   "sha256": "f5c6e10d7f25a135583a3d04ea747fd048bb25a85e5d206ddf183764abcebf0e"
+  },
+  {
+   "path": "tests/utils/bases/http_request.py",
+   "kind": "test",
+   "lines": 571,
+   "chars": 22534,
+   "estTokens": 6642,
+   "sha256": "1dec5e8a127cc8a18dbb99852e38d1c920d5a78d225edb0d024acba0521dcc32"
+  },
+  {
+   "path": "tests/utils/bases/http_response.py",
+   "kind": "test",
+   "lines": 451,
+   "chars": 17062,
+   "estTokens": 5033,
+   "sha256": "71a4976a6894090bfd77e5728bf67a3180c575e503504d9d1c13e5daf175e13b"
+  },
+  {
+   "path": "tests/utils/bases/redirect.py",
+   "kind": "test",
+   "lines": 465,
+   "chars": 18039,
+   "estTokens": 5320,
+   "sha256": "40ab643c4651e674185dae37327b1439d08e3416c504c0136c40116184677181"
+  },
+  {
+   "path": "tests/utils/bases/spider.py",
+   "kind": "test",
+   "lines": 132,
+   "chars": 4994,
+   "estTokens": 1483,
+   "sha256": "f550270ee12218fe9d1e64093457c33df04a7df282858af1c5eed3a2a26bf144"
+  },
+  {
+   "path": "tests/utils/cloud.py",
+   "kind": "test",
+   "lines": 29,
+   "chars": 845,
+   "estTokens": 263,
+   "sha256": "a6d7635ed85b09dd8483acb75a990992477d115d6a4e5848b8f65e1a16dcc7eb"
+  },
+  {
+   "path": "tests/utils/cmdline.py",
+   "kind": "test",
+   "lines": 76,
+   "chars": 2183,
+   "estTokens": 657,
+   "sha256": "712e6a6b2ebf60be23707baecf318a3f54e78a09a1452af328f88e5f7f95dd68"
+  },
+  {
+   "path": "tests/utils/crawl.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 845,
+   "estTokens": 263,
+   "sha256": "82b9ae059dff12320f8a638decc0f387e983d90c985affba098006eb8440e887"
+  },
+  {
+   "path": "tests/utils/decorators.py",
+   "kind": "test",
+   "lines": 74,
+   "chars": 2301,
+   "estTokens": 691,
+   "sha256": "d6b06491f82c5d91c4670a3117ecc9c3208f560fa6947bfa0a851136a716ec09"
+  },
+  {
+   "path": "tests/utils/downloader.py",
+   "kind": "test",
+   "lines": 36,
+   "chars": 931,
+   "estTokens": 288,
+   "sha256": "e9cf053953b1745f690c7856efd46aeb91030eefb73d70e6c0646c05f3f89b36"
+  },
+  {
+   "path": "tests/utils/engine.py",
+   "kind": "test",
+   "lines": 185,
+   "chars": 6078,
+   "estTokens": 1802,
+   "sha256": "2017696b2e9841213c69ba52dff0103fb13824aa4d667167d3a1f9a92dfc0ac6"
+  },
+  {
+   "path": "tests/utils/feedexport.py",
+   "kind": "test",
+   "lines": 164,
+   "chars": 4638,
+   "estTokens": 1379,
+   "sha256": "bfccd46bc2ccfcae79cc924e20392d365cb33a79ae93c64a03a0e72377c33d62"
+  },
+  {
+   "path": "tests/utils/media_pipelines.py",
+   "kind": "test",
+   "lines": 22,
+   "chars": 707,
+   "estTokens": 222,
+   "sha256": "4c9f3fab11c2e34f3dbcd2974d1f9ee7113ec96b806227a29af845b8d4033491"
+  },
+  {
+   "path": "tests/utils/redirect.py",
+   "kind": "test",
+   "lines": 41,
+   "chars": 1221,
+   "estTokens": 374,
+   "sha256": "a480b26e5ac3497ef577a5fbf3616d708321783d3028b8b25fbc1ff9e8e6c074"
+  },
+  {
+   "path": "tests/utils/robotstxt.py",
+   "kind": "test",
+   "lines": 8,
+   "chars": 167,
+   "estTokens": 64,
+   "sha256": "3b0e378d97ccdc0f4a37a9497a8cc06c79b5b3cf7e56852536f45898d6d87f04"
+  },
+  {
+   "path": ".git-blame-ignore-revs",
+   "kind": "other",
+   "lines": 8,
+   "chars": 322,
+   "estTokens": 109,
+   "sha256": "3efc248e8753b3537e344e34ea382d75c6e456d33b1e6e22201b439391a53c1a"
+  },
+  {
+   "path": ".gitattributes",
+   "kind": "other",
+   "lines": 2,
+   "chars": 28,
+   "estTokens": 23,
+   "sha256": "fd5cf476d67ad11b60cbb81df0e59ec17f19525d9e05ef677198def730baeea8"
+  },
+  {
+   "path": "AUTHORS",
+   "kind": "other",
+   "lines": 59,
+   "chars": 1263,
+   "estTokens": 386,
+   "sha256": "9d048436b1f4c9d256ead05d9f3805557ad19a48352ce2682998ef21b878cd8b"
+  },
+  {
+   "path": "CITATION.cff",
+   "kind": "other",
+   "lines": 7,
+   "chars": 171,
+   "estTokens": 65,
+   "sha256": "1167f247b67175ba8c914ea4e22e44919c0bab88c1a57b8d9c39c57bbe7ea423"
+  },
+  {
+   "path": "LICENSE",
+   "kind": "other",
+   "lines": 28,
+   "chars": 1517,
+   "estTokens": 461,
+   "sha256": "fd331af3ccb8776bbe7f317821e5e0b91c2ab7c73464e77425d52204f7b5d980"
+  },
+  {
+   "path": "extras/scrapy.1",
+   "kind": "other",
+   "lines": 75,
+   "chars": 2010,
+   "estTokens": 606,
+   "sha256": "10b342747f387a041e4496f2ee9893db264584cdff38d3ed091fa837b9ea8b4b"
+  },
+  {
+   "path": "scrapy/VERSION",
+   "kind": "other",
+   "lines": 2,
+   "chars": 7,
+   "estTokens": 17,
+   "sha256": "f9390af682526565a4ea8d3299bd45f738940035311ee197eb2eeede78178119"
+  },
+  {
+   "path": "scrapy/mime.types",
+   "kind": "other",
+   "lines": 751,
+   "chars": 20392,
+   "estTokens": 6012,
+   "sha256": "eeabc6232a0f4b3be0f72694a4643c0eedbd3021968b8126fd6df43549d7f2a4"
+  },
+  {
+   "path": "tests_typing/test_http_request.mypy-testing",
+   "kind": "other",
+   "lines": 81,
+   "chars": 2638,
+   "estTokens": 790,
+   "sha256": "30474fb56d5c81eb8958446a000d1bd5aeda22a9811be9169440ee216253d266"
+  },
+  {
+   "path": "tests_typing/test_http_response.mypy-testing",
+   "kind": "other",
+   "lines": 60,
+   "chars": 2229,
+   "estTokens": 670,
+   "sha256": "c8660134509d3843d4da801406193b3f98f9271fa61d198df2516dc445d2bb99"
+  },
+  {
+   "path": "tests_typing/test_spiders.mypy-testing",
+   "kind": "other",
+   "lines": 69,
+   "chars": 1990,
+   "estTokens": 600,
+   "sha256": "cfdaa5afbe510b8f9e4cf2e98e05255bfe9dee308dae3a9b719216de63732bc3"
+  }
+ ],
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:scrapy:ba03c9eeddf95a5e42b5ec7b",
+  "prompt_tokens": 1451034,
+  "completion_tokens": 58825,
+  "reasoning_tokens": 49625,
+  "cached_tokens": 0,
+  "total_tokens": 1509859,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 946186,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4",
+  "prompt_sha256": "82076efd4d3f3faa144b35695b1380f40df278ee29ac7bacd66140c5b4f2217c",
+  "system_sha256": "4610a719c1a0078e288aac32ce8cec4f6d077a95fc6d1cd0d7e4a81d7c31cc7c"
+ }
+}

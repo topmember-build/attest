@@ -7,7 +7,14 @@ import type { Claim, Ledger, ReportSummary } from "@/lib/types";
 function pickFindings(ledger: Ledger): Claim[] {
   const withEvidence = ledger.claims.filter((c) => c.verdict === "contradicted" && c.source === "model" && c.evidence.length > 0 && c.evidence[0].quote.length >= 12);
   const rank = { critical: 0, major: 1, minor: 2 };
-  withEvidence.sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9) || a.doc_path.localeCompare(b.doc_path));
+  // Among equal severity, prefer concrete numeric/config/API disagreements over prose-style meta remarks.
+  const classRank: Record<string, number> = { quant: 0, config: 1, cli: 2, api: 3, behavior: 4, meta: 5 };
+  withEvidence.sort(
+    (a, b) =>
+      (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9) ||
+      (classRank[a.class] ?? 9) - (classRank[b.class] ?? 9) ||
+      a.doc_path.localeCompare(b.doc_path),
+  );
   // one finding per doc file for variety
   const seen = new Set<string>();
   const out: Claim[] = [];
@@ -374,12 +381,19 @@ export default function Home() {
                 <span>terminal</span>
               </div>
               <pre className="overflow-x-auto bg-[#13120d] p-4 font-mono text-[12.5px] leading-relaxed text-[#e9e3d3]">
-{`[ingest] 797 files, 204,301 lines, ~2,042,010 tokens
-[pack]   797/797 files included, 1 request
-[savant] model=subq-savant-1.4 effort=max
-[ground] claims kept, evidence quotes re-checked
-[verify] broken relative links checked
-[score]  Truth Score ${ledger ? pct(ledger.score.truth_score) : "—"} · coverage ${ledger ? pct(ledger.score.coverage) : "—"} · 1 request`}
+{ledger
+  ? `[ingest] ${fmtInt(ledger.corpus.files_total)} files, ${fmtInt(ledger.corpus.lines_included)} lines, ~${fmtInt(ledger.corpus.est_input_tokens)} tokens
+[pack]   ${fmtInt(ledger.corpus.files_included)}/${fmtInt(ledger.corpus.files_total)} files included, 1 request
+[savant] model=${ledger.model} effort=${ledger.effort}
+[ground] ${fmtInt(ledger.grounding.input)} claims returned, ${fmtInt(ledger.grounding.kept)} kept after quote checks
+[verify] deterministic links: ${fmtInt(ledger.deterministic.brokenLinks)} broken relative links found
+[score]  Truth Score ${pct(ledger.score.truth_score)} · coverage ${pct(ledger.score.coverage)} · 1 request`
+  : `[ingest] walk, classify, estimate tokens
+[pack]   docs, config, source, tests -> one request
+[savant] model=subq-savant-1.4
+[ground] every quote re-checked against the file
+[verify] broken relative links checked deterministically
+[score]  Truth Score = supported / (supported + contradicted)`}
               </pre>
             </div>
             <div className="rounded-sm border border-line bg-panel p-5">

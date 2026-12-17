@@ -1,0 +1,1259 @@
+{
+  "claims": [
+    {
+      "doc_path": "README.rst",
+      "claim_quote": "RabbitMQ_, Redis_, Amazon SQS, Google Pub/Sub",
+      "claim": "Celery supports RabbitMQ, Redis, Amazon SQS and Google Pub/Sub as message transports.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "requirements/extras/sqs.txt", "quote": "kombu[sqs]>=5.5.0"},
+        {"path": "requirements/extras/gcpubsub.txt", "quote": "kombu[gcpubsub]>=5.5.0"},
+        {"path": "celery/worker/consumer/mingle.py", "quote": "compatible_transports = {'amqp', 'redis', 'gcpubsub'}"}
+      ]
+    ,
+      "rationale": "The SQS and Pub/Sub extras exist, and Celery's own code treats amqp, redis and gcpubsub as broker transports."
+    },
+    {
+      "doc_path": "README.rst",
+      "claim_quote": "Prefork, Eventlet_, gevent_, single threaded (``solo``)",
+      "claim": "The supported concurrency pools are prefork, eventlet, gevent and solo.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/concurrency/__init__.py", "quote": "ALIASES = {\n    'prefork': 'celery.concurrency.prefork:TaskPool',\n    'eventlet': 'celery.concurrency.eventlet:TaskPool',\n    'gevent': 'celery.concurrency.gevent:TaskPool',\n    'solo': 'celery.concurrency.solo:TaskPool',"}
+      ],
+      "rationale": "All four names are registered pool aliases."
+    },
+    {
+      "doc_path": "docs/django/first-steps-with-django.rst",
+      "claim_quote": "Celery 5.5.x supports Django 2.2 LTS or newer versions.",
+      "claim": "Celery 5.5.x supports Django 2.2 LTS or newer.",
+      "class": "meta",
+      "verdict": "contradicted",
+      "severity": "major",
+      "confidence": "high",
+      "evidence": [
+        {"path": "requirements/extras/django.txt", "quote": "Django>=3.2.1"}
+      ],
+      "rationale": "The Django extra requires Django 3.2.1 or newer, not 2.2."
+    },
+    {
+      "doc_path": "docs/django/first-steps-with-django.rst",
+      "claim_quote": "One key difference compared to the ``delay`` method, is that ``delay_on_commit``\nwill NOT return the task ID back to the caller.",
+      "claim": "delay_on_commit does not return the task ID to the caller.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/contrib/django/task.py", "quote": "def delay_on_commit(self, *args, **kwargs) -> None:"}
+      ],
+      "rationale": "The method is annotated to return None."
+    },
+    {
+      "doc_path": "docs/django/first-steps-with-django.rst",
+      "claim_quote": "Celery will automatically\nhandle connection pool closing in worker processes via ``close_pool``\ndatabase backend method",
+      "claim": "Celery closes Django's database connection pool in worker processes through the close_pool method.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/fixups/django.py", "quote": "if pool_enabled and is_prefork and hasattr(conn, \"close_pool\"):"},
+        {"path": "celery/fixups/django.py", "quote": "conn.close_pool()"}
+      ],
+      "rationale": "The Django fixup closes the pool when pooling is enabled and the worker uses prefork."
+    },
+    {
+      "doc_path": "docs/faq.rst",
+      "claim_quote": "The default serialization support used to be pickle, but since 4.0 the default\nis now JSON.",
+      "claim": "JSON is the default serializer since 4.0.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "serializer=Option('json', old={'celery_task_serializer'}),"}
+      ],
+      "rationale": "The task serializer default is json."
+    },
+    {
+      "doc_path": "docs/faq.rst",
+      "claim_quote": "Results expire after 1 day by default.",
+      "claim": "Stored results expire after one day by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "expires=Option(\n            timedelta(days=1),\n            type='float', old={'celery_task_result_expires'},\n        ),"}
+      ],
+      "rationale": "result_expires defaults to one day."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+      "claim_quote": "Celery supports `Quorum Queues`_ by setting the ``x-queue-type`` header to ``quorum`` like so:",
+      "claim": "Celery supports RabbitMQ quorum queues selected with the x-queue-type argument.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/utils/quorum_queues.py", "quote": "if qarguments.get(\"x-queue-type\") == \"quorum\":"}
+      ],
+      "rationale": "Quorum queue detection keys on x-queue-type == quorum."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+      "claim_quote": "If you'd like to change the type of the default queue, set the :setting:`task_default_queue_type` setting to ``quorum``.",
+      "claim": "task_default_queue_type='quorum' makes the default queue a quorum queue.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/amqp.py", "quote": "if conf.task_default_queue_type == 'quorum':"},
+        {"path": "celery/app/amqp.py", "quote": "queue_arguments = {'x-queue-type': 'quorum'}"}
+      ],
+      "rationale": "The AMQP queue constructor applies the quorum argument from that setting."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+      "claim_quote": "Native Delayed Delivery is automatically enabled when quorum queues are detected.",
+      "claim": "Native delayed delivery is enabled automatically when quorum queues are detected.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/consumer/delayed_delivery.py", "quote": "return detect_quorum_queues(c.app, c.app.connection_for_write().transport.driver_type)[0]"}
+      ],
+      "rationale": "The DelayedDelivery bootstep is only included when quorum queues are detected."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/rabbitmq.rst",
+      "claim_quote": "By default the Native Delayed Delivery queues are quorum queues.",
+      "claim": "Native delayed delivery queues are quorum queues by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "native_delayed_delivery_queue_type=Option(default='quorum', type='string'),"}
+      ],
+      "rationale": "broker_native_delayed_delivery_queue_type defaults to quorum."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+      "claim_quote": "all fields after the scheme are optional, and will default to ``localhost``\non port 6379, using database 0.",
+      "claim": "A Redis backend URL defaults to localhost, port 6379 and database 0.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/redis.py", "quote": "'host': _get('redis_host') or 'localhost',"},
+        {"path": "celery/backends/redis.py", "quote": "'port': _get('redis_port') or 6379,"},
+        {"path": "celery/backends/redis.py", "quote": "'db': _get('redis_db') or 0,"}
+      ],
+      "rationale": "The connection parameters use those defaults."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+      "claim_quote": "It saves header results with a Lua script.",
+      "claim": "Chord header results are saved by a Lua script in the Redis backend.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/redis.py", "quote": "self.client.register_script(CHORD_PART_RETURN_LUA)"},
+        {"path": "celery/backends/redis.py", "quote": "redis.call('SISMEMBER', dkey, member)"},
+        {"path": "celery/backends/redis.py", "quote": "redis.call('SADD', dkey, member)"}
+      ],
+      "rationale": "CHORD_PART_RETURN_LUA is registered and run, using SISMEMBER/SADD."
+    },
+    {
+      "doc_path": "docs/getting-started/backends-and-brokers/redis.rst",
+      "claim_quote": "The global key prefix will be prepended to all keys used for the result backend",
+      "claim": "global_keyprefix is prepended to every result-backend key.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/base.py", "quote": "self.task_keyprefix = f\"{global_keyprefix}{self.task_keyprefix}\""}
+      ],
+      "rationale": "The base KV backend prepends the configured prefix to every key prefix."
+    },
+    {
+      "doc_path": "docs/getting-started/first-steps-with-celery.rst",
+      "claim_quote": "Results are not enabled by default.",
+      "claim": "The result backend is disabled by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "backend=Option(type='string'),"}
+      ],
+      "rationale": "result_backend has no default value."
+    },
+    {
+      "doc_path": "docs/getting-started/next-steps.rst",
+      "claim_quote": "The default concurrency number is the number of CPU's on that machine\n(including cores).",
+      "claim": "Worker concurrency defaults to the machine's CPU count.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/worker.py", "quote": "self.concurrency = cpu_count()"}
+      ],
+      "rationale": "WorkController falls back to billiard.cpu_count()."
+    },
+    {
+      "doc_path": "docs/getting-started/next-steps.rst",
+      "claim_quote": "By default it'll create pid and log files in the current directory.",
+      "claim": "celery multi creates its pid and log files in the current directory by default.",
+      "class": "meta",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/apps/multi.py", "quote": "self._setdefaultopt(options, ['--pidfile', '-p'], '/var/run/celery/%n.pid')"},
+        {"path": "celery/apps/multi.py", "quote": "self._setdefaultopt(options, ['--logfile', '-f'], '/var/log/celery/%n%I.log')"}
+      ],
+      "rationale": "Node defaults to absolute /var/run/celery and /var/log/celery paths."
+    },
+    {
+      "doc_path": "docs/glossary.rst",
+      "claim_quote": "by the number of pool slots (threads/processes/greenthreads).",
+      "claim": "The prefetch count is the prefetch multiplier times the number of pool slots.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/components.py", "quote": "prefetch_count = w.concurrency * w.prefetch_multiplier"}
+      ],
+      "rationale": "The consumer's initial prefetch count multiplies concurrency by the multiplier."
+    },
+    {
+      "doc_path": "docs/history/whatsnew-5.7.rst",
+      "claim_quote": "This version is officially supported on CPython 3.10, 3.11, 3.12, 3.13 and 3.14, and is also supported on PyPy3.11+.",
+      "claim": "Celery 5.7 supports CPython 3.10 through 3.14.",
+      "class": "meta",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "setup.py", "quote": "python_requires=\">=3.10\","},
+        {"path": "setup.py", "quote": "\"Programming Language :: Python :: 3.14\","}
+      ],
+      "rationale": "Packaging requires >=3.10 and advertises 3.14."
+    },
+    {
+      "doc_path": "docs/history/whatsnew-5.7.rst",
+      "claim_quote": "Starting from Celery v5.7, the minimum required version is Kombu 5.7.",
+      "claim": "Celery 5.7 requires Kombu 5.7 or newer.",
+      "class": "meta",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "requirements/default.txt", "quote": "kombu>=5.7.0"}
+      ],
+      "rationale": "The default requirements pin Kombu to >=5.7.0."
+    },
+    {
+      "doc_path": "docs/history/whatsnew-5.7.rst",
+      "claim_quote": "Minimum django version is bumped to Django>=3.2.1.",
+      "claim": "Celery 5.7 requires Django 3.2.1 or newer.",
+      "class": "meta",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "requirements/extras/django.txt", "quote": "Django>=3.2.1"}
+      ],
+      "rationale": "The Django extra requires >=3.2.1."
+    },
+    {
+      "doc_path": "docs/history/whatsnew-5.7.rst",
+      "claim_quote": "New pymemcache backend: A result backend using ``pymemcache`` is now available.",
+      "claim": "The cache result backend can use pymemcache.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "requirements/extras/memcache.txt", "quote": "pymemcache>=4.0.0"},
+        {"path": "celery/backends/cache.py", "quote": "from pymemcache.client.base import Client"}
+      ],
+      "rationale": "The cache backend uses the pymemcache client."
+    },
+    {
+      "doc_path": "docs/includes/introduction.txt",
+      "claim_quote": "Python 3.11 or newer versions",
+      "claim": "Celery 5.7 runs on Python 3.11 or newer.",
+      "class": "meta",
+      "verdict": "contradicted",
+      "severity": "major",
+      "confidence": "high",
+      "evidence": [
+        {"path": "setup.py", "quote": "python_requires=\">=3.10\","}
+      ],
+      "rationale": "Packaging still allows Python 3.10, and the 5.7 what's-new doc lists 3.10 as supported."
+    },
+    {
+      "doc_path": "docs/includes/resources.txt",
+      "claim_quote": "This software is licensed under the `New BSD License`.",
+      "claim": "Celery is licensed under the new BSD license.",
+      "class": "meta",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "LICENSE", "quote": "Celery is licensed under The BSD License (3 Clause, also known as\nthe new BSD license)."}
+      ],
+      "rationale": "The LICENSE file states the same license."
+    },
+    {
+      "doc_path": "docs/internals/deprecation.rst",
+      "claim_quote": "are deprecated and must be set by :setting:`task_routes` instead.",
+      "claim": "Task routing attributes such as queue and exchange are deprecated in favor of task_routes.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/task.py", "quote": "for attr in ('queue', 'exchange', 'exchange_type',"},
+        {"path": "celery/app/task.py", "quote": "alternative='Use the task_routes setting instead.',"}
+      ],
+      "rationale": "bind() warns about exactly those attributes and points to task_routes."
+    },
+    {
+      "doc_path": "docs/internals/protocol.rst",
+      "claim_quote": "Support for multiple languages via the ``lang`` header.",
+      "claim": "Task messages carry a lang header for language interoperability.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/amqp.py", "quote": "'lang': 'py',"}
+      ],
+      "rationale": "Protocol v2 messages include the lang header."
+    },
+    {
+      "doc_path": "docs/internals/protocol.rst",
+      "claim_quote": "``correlation_id`` replaces ``task_id`` field.",
+      "claim": "Protocol v2 uses correlation_id instead of task_id.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/amqp.py", "quote": "'correlation_id': task_id,"}
+      ],
+      "rationale": "as_task_v2 puts the task id in the correlation_id property."
+    },
+    {
+      "doc_path": "docs/internals/protocol.rst",
+      "claim_quote": "Event messages are always JSON serialized and can contain arbitrary message body fields.",
+      "claim": "Event messages are always JSON serialized.",
+      "class": "behavior",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "medium",
+      "evidence": [
+        {"path": "celery/events/dispatcher.py", "quote": "self.serializer = serializer or self.app.conf.event_serializer"},
+        {"path": "celery/app/defaults.py", "quote": "serializer=Option('json'),"}
+      ],
+      "rationale": "JSON is only the default: event_serializer is configurable (the security guide even shows setting it to auth)."
+    },
+    {
+      "doc_path": "docs/internals/worker.rst",
+      "claim_quote": "The worker consists of 4 main components: the consumer, the scheduler,\nthe mediator and the task pool.",
+      "claim": "The worker is made of a consumer, a scheduler, a mediator and a task pool.",
+      "class": "behavior",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "medium",
+      "evidence": [
+        {"path": "celery/worker/components.py", "quote": "default_steps = {\n            'celery.worker.components:Hub',\n            'celery.worker.components:Pool',"}
+      ],
+      "rationale": "The current worker blueprints have no mediator or scheduler component; this page predates the thread-less worker."
+    },
+    {
+      "doc_path": "docs/userguide/application.rst",
+      "claim_quote": "The configuration object consists of multiple dictionaries\nthat are consulted in order:",
+      "claim": "Configuration is looked up in run-time changes, then the configuration module, then defaults.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/utils.py", "quote": "preconf, [conf, defaults],"}
+      ],
+      "rationale": "detect_settings builds the view with pre-config changes first, then the config module, then defaults."
+    },
+    {
+      "doc_path": "docs/userguide/application.rst",
+      "claim_quote": "A configuration setting will be censored if the name contains any of\nthese sub-strings:",
+      "claim": "Settings whose names contain API, TOKEN, KEY, SECRET, PASS, SIGNATURE or DATABASE are censored.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/utils.py", "quote": "HIDDEN_SETTINGS = re.compile(\n    'API|TOKEN|KEY|SECRET|PASS|PROFANITIES_LIST|SIGNATURE|DATABASE|BEAT_DBURI',\n    re.IGNORECASE,\n)"}
+      ],
+      "rationale": "The censor regex contains every listed substring, plus two more."
+    },
+    {
+      "doc_path": "docs/userguide/calling.rst",
+      "claim_quote": "By default, only JSON is accepted",
+      "claim": "Only JSON-serialized task messages are accepted by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "DEFAULT_ACCEPT_CONTENT = ('json',)"}
+      ],
+      "rationale": "accept_content defaults to ('json',)."
+    },
+    {
+      "doc_path": "docs/userguide/calling.rst",
+      "claim_quote": "The default is to retry 3 times.",
+      "claim": "Task publishing retries three times by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "{'max_retries': 3,\n             'interval_start': 0,\n             'interval_max': 1,\n             'interval_step': 0.2},"}
+      ],
+      "rationale": "The default publish retry policy sets max_retries to 3."
+    },
+    {
+      "doc_path": "docs/userguide/calling.rst",
+      "claim_quote": "``countdown`` and numeric ``expires`` values use elapsed seconds across\ndaylight saving time (DST) changes. A value of ``86400`` means 24 hours.",
+      "claim": "countdown and numeric expires are elapsed seconds across DST changes, so 86400 is 24 hours.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/utils/time.py", "quote": "return (dt.astimezone(datetime_timezone.utc) + delta).astimezone(dt.tzinfo)"}
+      ],
+      "rationale": "add_seconds_to_datetime does the arithmetic in UTC before converting back, so it is elapsed time."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "A group with a single signature will be unrolled to a single signature when chained.",
+      "claim": "A one-task group is unrolled into that task when chained.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/canvas.py", "quote": "return group.tasks[0] if size == 1 else group"},
+        {"path": "celery/canvas.py", "quote": "other = maybe_unroll_group(other)"}
+      ],
+      "rationale": "maybe_unroll_group and _chain.__or__ implement exactly that."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "Tasks used within a chord must *not* ignore their results.",
+      "claim": "Chord header tasks must store their results.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/base.py", "quote": "'ignores its result: header tasks must store it')"}
+      ],
+      "rationale": "The chord bookkeeping fails a chord whose header task ignored its result."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "Chords are not currently supported with the RPC result backend.",
+      "claim": "The RPC result backend does not support chords.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/rpc.py", "quote": "raise NotImplementedError(E_NO_CHORD_SUPPORT.strip())"}
+      ],
+      "rationale": "RPCBackend.ensure_chords_allowed raises NotImplementedError."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "a result backend attribute,\n60 seconds by default",
+      "claim": "The chord_unlock claim lease defaults to 60 seconds.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/base.py", "quote": "chord_unlock_claim_lease = 60.0"}
+      ],
+      "rationale": "The backend attribute is 60.0 seconds."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "The database backend decides claims and lease takeovers atomically.",
+      "claim": "The database backend decides chord_unlock claims atomically.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/backends/database/__init__.py", "quote": "def try_claim_chord_unlock(self, group_id):"},
+        {"path": "celery/backends/database/__init__.py", "quote": "taken = session.query(self.task_cls).filter("},
+        {"path": "celery/backends/database/__init__.py", "quote": "if taken == 1:"}
+      ],
+      "rationale": "It inserts against the unique task_id and takes a lease over with a conditional UPDATE."
+    },
+    {
+      "doc_path": "docs/userguide/canvas.rst",
+      "claim_quote": "This is used by all result backends except Redis, Memcached and DynamoDB",
+      "claim": "Only Redis, Memcached and DynamoDB use counter-based chord completion rather than chord_unlock.",
+      "class": "behavior",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "medium",
+      "evidence": [
+        {"path": "celery/backends/gcs.py", "quote": "implements_incr = True"},
+        {"path": "celery/backends/gcs.py", "quote": "implements_add = True"}
+      ],
+      "rationale": "The GCS backend also implements incr/add chord completion, so the list is incomplete."
+    },
+    {
+      "doc_path": "docs/userguide/concurrency/eventlet.rst",
+      "claim_quote": "You can enable the Eventlet pool by using the :option:`celery worker -P`\nworker option.",
+      "claim": "The eventlet pool is selected with the -P/--pool worker option.",
+      "class": "cli",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/bin/worker.py", "quote": "@click.option('-P',\n              '--pool',"}
+      ],
+      "rationale": "The worker command defines -P/--pool."
+    },
+    {
+      "doc_path": "docs/userguide/concurrency/index.rst",
+      "claim_quote": "threads: Utilizes threading for concurrency, available if the\n  `concurrent.futures` module is present.",
+      "claim": "The threads pool is only registered when concurrent.futures imports.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/concurrency/__init__.py", "quote": "import concurrent.futures  # noqa"},
+        {"path": "celery/concurrency/__init__.py", "quote": "ALIASES['threads'] = 'celery.concurrency.thread:TaskPool'"}
+      ],
+      "rationale": "The threads alias is added in the else branch of that import."
+    },
+    {
+      "doc_path": "docs/userguide/concurrency/index.rst",
+      "claim_quote": "custom: Enables specifying a custom worker pool implementation through\n  environment variables.",
+      "claim": "A custom pool implementation can be selected through an environment variable.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/concurrency/__init__.py", "quote": "custom = os.environ.get('CELERY_CUSTOM_WORKER_POOL')"},
+        {"path": "celery/concurrency/__init__.py", "quote": "ALIASES['custom'] = custom"}
+      ],
+      "rationale": "CELERY_CUSTOM_WORKER_POOL is read and registered as the 'custom' pool."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``{'json'}``  (set, list, or tuple).",
+      "claim": "accept_content defaults to json.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "accept_content=Option(DEFAULT_ACCEPT_CONTENT, type='list', old=OLD_NS),"},
+        {"path": "celery/app/defaults.py", "quote": "DEFAULT_ACCEPT_CONTENT = ('json',)"}
+      ],
+      "rationale": "The default option is the ('json',) tuple."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"json\"`` (since 4.0, earlier: pickle).",
+      "claim": "task_serializer defaults to json.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "serializer=Option('json', old={'celery_task_serializer'}),"}
+      ],
+      "rationale": "The task serializer option defaults to json."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: 2 (since 4.0).",
+      "claim": "task_protocol defaults to 2.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "protocol=Option(2, type='int', old={'celery_task_protocol'}),"}
+      ],
+      "rationale": "The protocol option defaults to 2."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``120.0`` (negotiated by server).",
+      "claim": "broker_heartbeat defaults to 120 seconds.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "heartbeat=Option(120, type='int'),"}
+      ],
+      "rationale": "The heartbeat setting defaults to 120."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: 10.\n\nThe maximum number of connections that can be open in the connection pool.",
+      "claim": "broker_pool_limit defaults to 10 connections.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "pool_limit=Option(10, type='int'),"}
+      ],
+      "rationale": "The connection pool limit defaults to 10."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: 4.\n\nHow many messages to prefetch at a time multiplied by the number of\nconcurrent processes.",
+      "claim": "worker_prefetch_multiplier defaults to 4.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "prefetch_multiplier=Option(4, type='int'),"}
+      ],
+      "rationale": "The prefetch multiplier defaults to 4."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: Number of CPU cores.",
+      "claim": "worker_concurrency defaults to the number of CPU cores.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/worker.py", "quote": "self.concurrency = cpu_count()"}
+      ],
+      "rationale": "When unset, the worker uses cpu_count()."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: 3.0.\n\nThe timeout in seconds (int/float) when joining a group's results within a chord.",
+      "claim": "result_chord_join_timeout defaults to 3 seconds.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "chord_join_timeout=Option(3.0, type='float'),"}
+      ],
+      "rationale": "The chord join timeout defaults to 3.0."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "The default for this value is scheduler specific.\nFor the default Celery beat scheduler the value is 300 (5 minutes)",
+      "claim": "The default beat scheduler sleeps at most 300 seconds between checks.",
+      "class": "quant",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/beat.py", "quote": "DEFAULT_MAX_INTERVAL = 300  # 5 minutes"}
+      ],
+      "rationale": "The default scheduler's max interval is 300 seconds."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"prefork\"`` (``celery.concurrency.prefork:TaskPool``).",
+      "claim": "worker_pool defaults to prefork.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "DEFAULT_POOL = 'prefork'"},
+        {"path": "celery/app/defaults.py", "quote": "pool=Option(DEFAULT_POOL),"}
+      ],
+      "rationale": "The pool option defaults to the prefork constant."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"fork\"``.\n\nStart method used to create the child processes of the prefork pool.",
+      "claim": "worker_pool_start_method defaults to fork.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "pool_start_method=Option('fork', type='string'),"}
+      ],
+      "rationale": "The start method option defaults to fork."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: No limit (None).\n\nThe maximum number of ETA/countdown tasks that a worker can hold in memory at once.",
+      "claim": "worker_eta_task_limit has no limit by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "eta_task_limit=Option(None, type='int'),"}
+      ],
+      "rationale": "The option defaults to None."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: Enabled.\n\nAutomatically detect if any of the queues in",
+      "claim": "worker_detect_quorum_queues is enabled by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "detect_quorum_queues=Option(True, type='bool'),"}
+      ],
+      "rationale": "The detection option defaults to True."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"celery\"``.\n\nThe name of the default queue used by .apply_async if the message has",
+      "claim": "The default task queue is named celery.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "default_queue=Option('celery'),"}
+      ],
+      "rationale": "task_default_queue defaults to 'celery'."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"direct\"``.\n\nDefault exchange type used when no custom exchange type is specified",
+      "claim": "The default exchange type is direct.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "default_exchange_type=Option('direct'),"}
+      ],
+      "rationale": "task_default_exchange_type defaults to 'direct'."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: Enabled.\n\nIf enabled (default), any queues specified that aren't defined in",
+      "claim": "Missing task queues are created automatically by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "create_missing_queues=Option(True, type='bool'),"}
+      ],
+      "rationale": "task_create_missing_queues defaults to True."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: ``\"quorum\"``.",
+      "claim": "Native delayed delivery queues are quorum queues by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "native_delayed_delivery_queue_type=Option(default='quorum', type='string'),"}
+      ],
+      "rationale": "The setting defaults to quorum."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: Enabled\n\nWhen enabled messages for all tasks will be acknowledged even if they\nfail or time out.",
+      "claim": "task_acks_on_failure_or_timeout is enabled by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "acks_on_failure_or_timeout=Option(\n            True, type='bool',"}
+      ],
+      "rationale": "The option defaults to True."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: True by default.\n\n- If `True`, Celery will create the tables in the database during setup.",
+      "claim": "Database result tables are created during backend setup by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "create_tables_at_setup=Option(True, type='bool'),"}
+      ],
+      "rationale": "database_create_tables_at_setup defaults to True."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "Default: 120.0 seconds.\n\nSocket timeout for reading/writing operations to the Redis server",
+      "claim": "redis_socket_timeout defaults to 120 seconds.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "socket_timeout=Option(120.0, type='float'),"}
+      ],
+      "rationale": "The Redis socket timeout defaults to 120.0."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "The queue name for each worker is automatically generated based on\nthe worker hostname and a ``.dq`` suffix, using the ``C.dq2`` exchange.",
+      "claim": "A worker's direct queue is named <hostname>.dq.",
+      "class": "meta",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/utils/nodenames.py", "quote": "WORKER_DIRECT_QUEUE_FORMAT = '{hostname}.dq2'"}
+      ],
+      "rationale": "The code names the queue <hostname>.dq2, not .dq."
+    },
+    {
+      "doc_path": "docs/userguide/configuration.rst",
+      "claim_quote": "If not set the UTC timezone is used.",
+      "claim": "The timezone is UTC when none is configured.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/base.py", "quote": "if not conf.timezone:\n            if conf.enable_utc:\n                return timezone.utc"}
+      ],
+      "rationale": "With enable_utc on (the default) the app falls back to UTC."
+    },
+    {
+      "doc_path": "docs/userguide/daemonizing.rst",
+      "claim_quote": "By default Celery won't run workers as root.",
+      "claim": "Workers refuse to run as root by default.",
+      "class": "behavior",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "medium",
+      "evidence": [
+        {"path": "celery/platforms.py", "quote": "if pickle_or_serialize and not c_force_root:"},
+        {"path": "celery/platforms.py", "quote": "warnings.warn(SecurityWarning(ROOT_DISCOURAGED.format("}
+      ],
+      "rationale": "Running as root is only refused when pickle (or the group-python serializer) is accepted; with the default JSON content it merely warns."
+    },
+    {
+      "doc_path": "docs/userguide/debugging.rst",
+      "claim_quote": "starting from the base port (6900 by default).",
+      "claim": "The remote debugger starts looking for a port at 6900.",
+      "class": "quant",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/contrib/rdb.py", "quote": "DEFAULT_PORT = 6899"}
+      ],
+      "rationale": "The base port in the code is 6899."
+    },
+    {
+      "doc_path": "docs/userguide/extending.rst",
+      "claim_quote": "Celery caches the result of this scan for the lifetime\n    of the process",
+      "claim": "Entry-point discovery results are cached for the life of the process.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/utils/imports.py", "quote": "@lru_cache(maxsize=None)"},
+        {"path": "celery/utils/imports.py", "quote": "def load_extension_class_names(namespace):"}
+      ],
+      "rationale": "load_extension_class_names is lru_cached without a size limit."
+    },
+    {
+      "doc_path": "docs/userguide/monitoring.rst",
+      "claim_quote": ":program:`celery events -d` runs dump mode again",
+      "claim": "celery events -d runs dump mode.",
+      "class": "cli",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/bin/events.py", "quote": "@click.option('-d',\n              '--dump',"},
+        {"path": "celery/bin/events.py", "quote": "@click.option('-D',\n              '--detach',"}
+      ],
+      "rationale": "The short options are now -d for dump and -D for detach."
+    },
+    {
+      "doc_path": "docs/userguide/monitoring.rst",
+      "claim_quote": "Sent every minute, if the worker hasn't sent a heartbeat in 2 minutes,\nit is considered to be offline.",
+      "claim": "Worker heartbeats are sent every minute and expire after two.",
+      "class": "behavior",
+      "verdict": "contradicted",
+      "severity": "minor",
+      "confidence": "medium",
+      "evidence": [
+        {"path": "celery/worker/heartbeat.py", "quote": "self.interval = float(interval or 2.0)"}
+      ],
+      "rationale": "The worker's heartbeat interval defaults to 2 seconds, and the event expiry is derived from the freq field it sends."
+    },
+    {
+      "doc_path": "docs/userguide/monitoring.rst",
+      "claim_quote": "This command will remove all messages from queues configured in\nthe :setting:`CELERY_QUEUES` setting",
+      "claim": "celery purge removes messages from the configured task queues.",
+      "class": "cli",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/bin/purge.py", "quote": "queues = set(queues or app.amqp.queues.keys())"}
+      ],
+      "rationale": "Without -Q it purges every configured queue."
+    },
+    {
+      "doc_path": "docs/userguide/periodic-tasks.rst",
+      "claim_quote": "By default the entries are taken from the :setting:`beat_schedule` setting",
+      "claim": "Beat reads its schedule from beat_schedule by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/beat.py", "quote": "self.merge_inplace(self.app.conf.beat_schedule)"}
+      ],
+      "rationale": "The scheduler merges the beat_schedule configuration into its entries."
+    },
+    {
+      "doc_path": "docs/userguide/periodic-tasks.rst",
+      "claim_quote": "A crontab whose ``day_of_month`` never occurs in its ``month_of_year``\n    (e.g., ``crontab(0, 0, day_of_month='30', month_of_year='2')``) now raises\n    :exc:`ValueError` when created.",
+      "claim": "Crontabs with a day that never occurs in the given month raise ValueError.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/schedules.py", "quote": "if not any(day <= CRON_DAYS_IN_MONTH[month]\n                   for month in self.month_of_year\n                   for day in self.day_of_month):"},
+        {"path": "celery/schedules.py", "quote": "raise ValueError(CRON_INVALID_DATE.format("}
+      ],
+      "rationale": "The constructor validates day/month combinations and raises."
+    },
+    {
+      "doc_path": "docs/userguide/periodic-tasks.rst",
+      "claim_quote": "If an entry's ``is_due()`` raises an exception, :program:`celery beat`\n    now logs the error with its traceback and tries that entry again after\n    ``max_interval``",
+      "claim": "A failing schedule entry is logged and retried after max_interval without stopping beat.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/beat.py", "quote": "return False, self.max_interval"}
+      ],
+      "rationale": "_is_due_failed returns a retry delay of max_interval."
+    },
+    {
+      "doc_path": "docs/userguide/routing.rst",
+      "claim_quote": "The default is a queue/exchange/binding key of ``celery``, with exchange type ``direct``.",
+      "claim": "The default queue, exchange and binding key are celery, with a direct exchange.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "default_queue=Option('celery'),"},
+        {"path": "celery/app/defaults.py", "quote": "default_exchange_type=Option('direct'),"}
+      ],
+      "rationale": "Those are the defaults; the exchange and routing key fall back to the queue name."
+    },
+    {
+      "doc_path": "docs/userguide/routing.rst",
+      "claim_quote": "{'exchange': 'video',\n     'exchange_type': 'direct',\n     'routing_key': 'video'}",
+      "claim": "A missing queue named video is declared on exchange video with direct routing and routing key video.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/amqp.py", "quote": "exchange = self.autoexchange(name)"},
+        {"path": "celery/app/amqp.py", "quote": "return Queue(name, exchange, name, queue_arguments=queue_arguments)"},
+        {"path": "celery/app/defaults.py", "quote": "default_exchange_type=Option('direct'),"}
+      ],
+      "rationale": "new_missing binds the queue to an exchange of its own name with its name as routing key, and the default exchange type is direct."
+    },
+    {
+      "doc_path": "docs/userguide/routing.rst",
+      "claim_quote": "Values defined in :setting:`task_routes` have precedence over values defined in :setting:`task_queues` when merging the two.",
+      "claim": "task_routes values win over task_queues values.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/routes.py", "quote": "return lpmerge(self.expand_destination(route), options)"}
+      ],
+      "rationale": "lpmerge keeps the left (route) values when both define a key."
+    },
+    {
+      "doc_path": "docs/userguide/routing.rst",
+      "claim_quote": "The routers will then be traversed in order, it will stop at the first router returning a true value, and use that as the final route for the task.",
+      "claim": "The first router that returns a non-None value decides the task's route.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/routes.py", "quote": "for router in self.routes:\n            route = query(router, name, args, kwargs, options, task_type)\n            if route is not None:\n                return route"}
+      ],
+      "rationale": "lookup_route returns the first non-None route."
+    },
+    {
+      "doc_path": "docs/userguide/security.rst",
+      "claim_quote": "Celery also comes with a special `auth` serializer that validates\ncommunication between Celery clients and workers",
+      "claim": "The auth serializer validates messages between clients and workers.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/security/serialization.py", "quote": "registry.register('auth', s.serialize, s.deserialize,"}
+      ],
+      "rationale": "The auth serializer is registered with Kombu, signing on serialize and verifying on deserialize."
+    },
+    {
+      "doc_path": "docs/userguide/security.rst",
+      "claim_quote": "Enforcing the workers to only accept signed messages, you should set ``accept_content`` to ``['auth']``.",
+      "claim": "accept_content must be ['auth'] to enforce signed messages.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/security/__init__.py", "quote": "if conf.task_serializer != 'auth' or conf.accept_content != ['auth']:"},
+        {"path": "celery/security/__init__.py", "quote": "raise ImproperlyConfigured(SETTING_MISSING)"}
+      ],
+      "rationale": "setup_security refuses to run unless the task serializer and accepted content are exactly auth."
+    },
+    {
+      "doc_path": "docs/userguide/signals.rst",
+      "claim_quote": "Time in seconds the task took, measured from the start of tracing until\n    the return value has been stored in the result backend",
+      "claim": "The task_success runtime is measured from tracing start until the result is stored.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/trace.py", "quote": "T = monotonic() - time_start"},
+        {"path": "celery/app/trace.py", "quote": "send_success(sender=task, result=retval, runtime=T)"}
+      ],
+      "rationale": "time_start is taken at the top of the trace, and T is computed after the result is stored, then sent with the signal."
+    },
+    {
+      "doc_path": "docs/userguide/signals.rst",
+      "claim_quote": "The sender is the host name (node name) of the worker the process belongs\nto",
+      "claim": "worker_process_init's sender is the worker's host name.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/concurrency/prefork.py", "quote": "signals.worker_process_init.send(sender=hostname)"}
+      ],
+      "rationale": "The prefork initializer sends the signal with the worker hostname as sender."
+    },
+    {
+      "doc_path": "docs/userguide/tasks.rst",
+      "claim_quote": "Default is a three minute delay.",
+      "claim": "default_retry_delay is three minutes.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/task.py", "quote": "default_retry_delay = 3 * 60"}
+      ],
+      "rationale": "The Task attribute is 180 seconds."
+    },
+    {
+      "doc_path": "docs/userguide/testing.rst",
+      "claim_quote": "Note that eagerly executed tasks don't write results to backend by default.",
+      "claim": "Eager tasks don't store a result unless task_store_eager_result is enabled.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/trace.py", "quote": "if eager and not ignore_result and task.store_eager_result:\n                publish_result = True\n            else:\n                publish_result = not eager and not ignore_result"}
+      ],
+      "rationale": "publish_result is False for eager runs unless store_eager_result is set."
+    },
+    {
+      "doc_path": "docs/userguide/testing.rst",
+      "claim_quote": "By default the fixture will wait up to 10 seconds for the worker to complete\noutstanding tasks",
+      "claim": "The pytest worker fixture waits up to 10 seconds at shutdown.",
+      "class": "quant",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/contrib/testing/worker.py", "quote": "shutdown_timeout=10.0,"}
+      ],
+      "rationale": "start_worker's shutdown timeout defaults to 10 seconds."
+    },
+    {
+      "doc_path": "docs/userguide/testing.rst",
+      "claim_quote": "Heartbeats are disabled by default",
+      "claim": "The embedded test worker has heartbeats disabled by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/contrib/testing/worker.py", "quote": "without_heartbeat=kwargs.pop(\"without_heartbeat\", True),"}
+      ],
+      "rationale": "The worker is started with without_heartbeat=True unless overridden."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "When the worker receives the :sig:`TERM` signal, it will initiate a warm shutdown.",
+      "claim": "SIGTERM starts a warm shutdown.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/apps/worker.py", "quote": "_shutdown_handler, sig='SIGTERM', how='Warm',"}
+      ],
+      "rationale": "The SIGTERM handler is installed for a warm shutdown."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "Cold shutdown is initiated when the worker receives the :sig:`QUIT` signal.",
+      "claim": "SIGQUIT starts a cold shutdown.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/apps/worker.py", "quote": "_shutdown_handler, sig='SIGQUIT', how='Cold', callback=on_cold_shutdown, exitcode=EX_FAILURE,"}
+      ],
+      "rationale": "The SIGQUIT handler is installed for a cold shutdown."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "If the environment variable ``REMAP_SIGTERM`` is set to ``SIGQUIT``, the worker will also initiate\n    a cold shutdown when it receives the :sig:`TERM` signal instead of a warm shutdown.",
+      "claim": "REMAP_SIGTERM=SIGQUIT makes SIGTERM trigger a cold shutdown.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/apps/worker.py", "quote": "if REMAP_SIGTERM == \"SIGQUIT\":"},
+        {"path": "celery/apps/worker.py", "quote": "_shutdown_handler, sig='SIGTERM', how='Cold', callback=on_cold_shutdown, exitcode=EX_FAILURE,"}
+      ],
+      "rationale": "The SIGTERM handler is rebound to cold shutdown when that variable is set."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "The soft shutdown is disabled by default to maintain backward compatibility with the :ref:`worker-cold-shutdown`\nbehavior.",
+      "claim": "Soft shutdown is off by default.",
+      "class": "config",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/app/defaults.py", "quote": "soft_shutdown_timeout=Option(0.0, type='float'),"},
+        {"path": "celery/worker/worker.py", "quote": "if app.conf.worker_soft_shutdown_timeout > 0 and requests:"}
+      ],
+      "rationale": "The default timeout is 0, and the wait only happens for a positive timeout."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "The worker will stop all currently executing tasks and\nterminate immediately by raising a :exc:`@WorkerTerminate` exception in the MainProcess.",
+      "claim": "A hard shutdown terminates the worker by raising WorkerTerminate in the main process.",
+      "class": "behavior",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/apps/worker.py", "quote": "raise WorkerTerminate(EX_FAILURE)"}
+      ],
+      "rationale": "on_hard_shutdown raises WorkerTerminate."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "``%I``:  Prefork pool process index with separator.",
+      "claim": "%I expands to the pool process index with a separator.",
+      "class": "api",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/utils/nodenames.py", "quote": "_fmt_process_index_with_prefix = partial(_fmt_process_index, '-', '')"}
+      ],
+      "rationale": "%I is the index prefixed by '-'."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "Before removing processes, it waits for the keepalive period (30 seconds\nby default) to pass since the last task was accepted for immediate execution\nor the pool was grown.",
+      "claim": "The autoscaler keepalive is 30 seconds by default.",
+      "class": "quant",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/autoscale.py", "quote": "AUTOSCALE_KEEPALIVE = float(os.environ.get('AUTOSCALE_KEEPALIVE', 30))"}
+      ],
+      "rationale": "The keepalive defaults to 30 seconds."
+    },
+    {
+      "doc_path": "docs/userguide/workers.rst",
+      "claim_quote": "The maximum number of revoked tasks to keep in memory can be\nspecified using the ``CELERY_WORKER_REVOKES_MAX`` environment\nvariable, which defaults to 50000.",
+      "claim": "The in-memory revoke set holds at most 50000 ids by default.",
+      "class": "quant",
+      "verdict": "supported",
+      "severity": "minor",
+      "confidence": "high",
+      "evidence": [
+        {"path": "celery/worker/state.py", "quote": "REVOKES_MAX = _int_env('CELERY_WORKER_REVOKES_MAX', 50000)"}
+      ],
+      "rationale": "The LimitedSet for revoked ids defaults to 50000."
+    }
+  ]
+}

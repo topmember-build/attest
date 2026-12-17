@@ -83,7 +83,7 @@ export async function scanRepo(opts) {
     maxTokens,
     promptCacheKey,
     onAttempt: (info) => log(`[savant] ${JSON.stringify(info)}`),
-    onProgress: (info) => log(`[savant] streaming: ${info.chunks} chunks after ${(info.elapsedMs / 1000).toFixed(0)}s`)
+    onProgress: (info) => log(`[savant] streaming: ${info.events} events, content=${info.contentChars} chars, reasoning=${info.reasoningChars} chars after ${(info.elapsedMs / 1000).toFixed(0)}s`)
   });
   log(`[savant] done in ${(res.ms / 1000).toFixed(1)}s, finish_reason=${res.finishReason}, content=${res.content.length} chars, reasoning=${res.reasoning.length} chars, usage=${JSON.stringify(res.usage)}`);
 
