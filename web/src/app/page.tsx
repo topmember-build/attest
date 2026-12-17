@@ -33,7 +33,9 @@ function pickFindings(ledger: Ledger): Claim[] {
 
 export default function Home() {
   const reports = listReports();
-  const featured: ReportSummary | undefined = reports.find((r) => r.hasAblation) ?? reports[0];
+  // Celery is the flagship audit (most findings, richest ablation); fall back to the first report with an ablation.
+  const featured: ReportSummary | undefined =
+    reports.find((r) => r.slug === "celery") ?? reports.find((r) => r.hasAblation) ?? reports[0];
   const featuredReport = featured ? getReport(featured.slug) : null;
   const ledger = featuredReport?.ledger ?? null;
   const findings = ledger ? pickFindings(ledger) : [];
@@ -63,14 +65,14 @@ export default function Home() {
             </p>
             <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3">
               {featured && (
-                <Link
+                <Link prefetch={false}
                   href={`/r/${featured.slug}/`}
                   className="rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-bad"
                 >
                   Read the {featured.name} audit →
                 </Link>
               )}
-              <Link
+              <Link prefetch={false}
                 href="/method/"
                 className="rounded-sm border border-ink px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
               >
@@ -174,7 +176,7 @@ export default function Home() {
                 <span className="text-right">Files</span>
               </div>
               {reports.map((r, i) => (
-                <Link
+                <Link prefetch={false}
                   key={r.slug}
                   href={`/r/${r.slug}/`}
                   className="grid grid-cols-2 items-center gap-x-3 gap-y-2 border-b border-line px-4 py-4 transition-colors last:border-b-0 hover:bg-paper/70 md:grid-cols-[2.5rem_1.3fr_9rem_5.5rem_5.5rem_5.5rem_6rem_5rem]"
@@ -273,7 +275,7 @@ export default function Home() {
                 <div className="eyebrow">Receipts · {ledger.name}</div>
                 <h2 className="display mt-2 text-4xl sm:text-5xl">Documentation says one thing. The code says another.</h2>
               </div>
-              <Link href={`/r/${ledger.slug}/`} className="rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
+              <Link prefetch={false} href={`/r/${ledger.slug}/`} className="rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
                 All {fmtInt(ledger.score.counts.contradicted)} contradicted claims →
               </Link>
             </div>
@@ -281,24 +283,24 @@ export default function Home() {
               {findings.map((c) => {
                 const ev = c.evidence[0];
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={c.id}
                     href={`/r/${ledger.slug}/#ledger`}
-                    className="panel-shadow group flex flex-col rounded-sm border border-line2 bg-panel transition-transform hover:-translate-y-0.5"
+                    className="panel-shadow group flex min-w-0 flex-col rounded-sm border border-line2 bg-panel transition-transform hover:-translate-y-0.5"
                   >
                     <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
                       <span className="stamp rounded-sm bg-bad px-1.5 py-0.5 text-paper">{c.severity}</span>
                       <span className="font-mono text-[11px] text-faint">{c.class}</span>
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <div className="eyebrow text-[10px]">Documentation · {c.doc_path}:{c.doc_line_start}</div>
+                      <div className="eyebrow break-all text-[10px]">Documentation · {c.doc_path}:{c.doc_line_start}</div>
                       <p className="mt-1.5 font-mono text-[12.5px] leading-relaxed text-ink">&ldquo;{c.claim_quote}&rdquo;</p>
                       <div className="my-4 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-faint">
                         <span className="h-px flex-1 bg-line" />
                         vs code
                         <span className="h-px flex-1 bg-line" />
                       </div>
-                      <div className="eyebrow text-[10px] text-bad">{ev.path}:{ev.line_start}</div>
+                      <div className="eyebrow break-all text-[10px] text-bad">{ev.path}:{ev.line_start}</div>
                       <pre className="mt-1.5 overflow-hidden rounded-sm bg-ink p-2.5 font-mono text-[11.5px] leading-relaxed text-[#efe9da] whitespace-pre-wrap break-words">{ev.quote}</pre>
                       <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-muted">{c.rationale}</p>
                     </div>
@@ -322,7 +324,7 @@ export default function Home() {
                 search results for each one (top {featured.ablation ? "8" : ""} code chunks, docs and tests excluded from the
                 index). Then it compares verdicts against the full-context ledger.
               </p>
-              <Link href={`/r/${featured.slug}/#ablation`} className="mt-5 inline-block rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
+              <Link prefetch={false} href={`/r/${featured.slug}/#ablation`} className="mt-5 inline-block rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
                 See the {featured.name} ablation →
               </Link>
             </div>
@@ -330,14 +332,14 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-6">
                 <div>
                   <div className="eyebrow text-[10px]">Full context · 1 request</div>
-                  <div className="mt-1 font-display text-6xl leading-none text-good">100%</div>
+                  <div className="mt-1 font-display text-5xl leading-none text-good sm:text-6xl">100%</div>
                   <div className="mt-2 font-mono text-[11.5px] text-muted">
                     {featured.ablation.sampled_contradicted} of {featured.ablation.sampled_contradicted} contradictions found
                   </div>
                 </div>
                 <div>
                   <div className="eyebrow text-[10px]">BM25 retrieval · top 8</div>
-                  <div className="mt-1 font-display text-6xl leading-none text-bad">{pct(featured.ablation.contradiction_recall, 0)}</div>
+                  <div className="mt-1 font-display text-5xl leading-none text-bad sm:text-6xl">{pct(featured.ablation.contradiction_recall, 0)}</div>
                   <div className="mt-2 font-mono text-[11.5px] text-muted">
                     {featured.ablation.contradictions_found_by_baseline} of {featured.ablation.sampled_contradicted} found · called {featured.ablation.contradictions_called_supported} &ldquo;supported&rdquo;
                   </div>
@@ -375,7 +377,7 @@ export default function Home() {
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="overflow-hidden rounded-sm border border-ink">
+            <div className="min-w-0 overflow-hidden rounded-sm border border-ink">
               <div className="flex items-center justify-between border-b border-ink bg-ink px-4 py-2 font-mono text-[11px] text-[#b9b09d]">
                 <span>attest scan ./your-repo</span>
                 <span>terminal</span>
@@ -396,7 +398,7 @@ export default function Home() {
 [score]  Truth Score = supported / (supported + contradicted)`}
               </pre>
             </div>
-            <div className="rounded-sm border border-line bg-panel p-5">
+            <div className="min-w-0 rounded-sm border border-line bg-panel p-5">
               <div className="eyebrow">Run it on your repo</div>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Clone the repo, set <code className="font-mono text-ink">SUBQ_API_KEY</code>, and run one command. A scan
@@ -407,7 +409,7 @@ export default function Home() {
 {`git clone https://github.com/topmember-build/attest
 cd attest && npm install
 export SUBQ_API_KEY=sk-...
-node src/cli.mjs scan /path/to/repo --effort max
+node src/cli.mjs scan /path/to/repo --effort high --max-tokens 200000
 node src/cli.mjs baseline out/<slug>`}
               </pre>
               <div className="mt-3 font-mono text-[11px] text-faint">

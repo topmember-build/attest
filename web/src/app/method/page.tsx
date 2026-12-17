@@ -187,7 +187,7 @@ export default function MethodPage() {
                 <span className="hidden text-right sm:block">Support agree</span>
               </div>
               {withAblation.map((r) => (
-                <Link key={r.slug} href={`/r/${r.slug}/#ablation`} className="grid grid-cols-[1.2fr_4.5rem_4.5rem_6rem_5rem] items-center gap-2 border-b border-line px-4 py-3 font-mono text-[12.5px] last:border-b-0 hover:bg-paper/70 sm:grid-cols-[1.6fr_5rem_5rem_7rem_5.5rem_5.5rem]">
+                <Link prefetch={false} key={r.slug} href={`/r/${r.slug}/#ablation`} className="grid grid-cols-[1.2fr_4.5rem_4.5rem_6rem_5rem] items-center gap-2 border-b border-line px-4 py-3 font-mono text-[12.5px] last:border-b-0 hover:bg-paper/70 sm:grid-cols-[1.6fr_5rem_5rem_7rem_5.5rem_5.5rem]">
                   <span className="truncate text-[14px] lowercase text-ink">{r.name}</span>
                   <span className="text-right tabular-nums text-muted">{r.ablation?.sample}</span>
                   <span className="text-right tabular-nums text-muted">{r.ablation?.sampled_contradicted}</span>
@@ -258,7 +258,7 @@ node src/cli.mjs report out/my-repo`}
             audit links its raw JSON so every number on this site can be recomputed from the ledger.
           </div>
           <div className="mt-6">
-            <Link href="/" className="rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-bad">
+            <Link prefetch={false} href="/" className="rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-bad">
               ← Back to the leaderboard
             </Link>
           </div>

@@ -15,8 +15,8 @@ export function Footer() {
         <div className="text-sm">
           <div className="eyebrow mb-3">Pages</div>
           <ul className="space-y-2 text-muted">
-            <li><Link className="hover:text-ink" href="/">Leaderboard</Link></li>
-            <li><Link className="hover:text-ink" href="/method/">Method and evidence</Link></li>
+            <li><Link prefetch={false} className="hover:text-ink" href="/">Leaderboard</Link></li>
+            <li><Link prefetch={false} className="hover:text-ink" href="/method/">Method and evidence</Link></li>
           </ul>
         </div>
         <div className="text-sm">

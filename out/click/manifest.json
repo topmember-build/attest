@@ -1,0 +1,1360 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "click",
+ "slug": "click",
+ "generated_at": "2026-12-17T10:28:20.606Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "source_url": "https://github.com/pallets/click",
+ "corpus": {
+  "hash": "a88577291e3ee8c563ec8db080f05c45effa530972415e0e2cbe6c17b536861f",
+  "files_total": 155,
+  "files_included": 155,
+  "lines_included": 40488,
+  "est_input_tokens": 384287,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "other": {
+    "files": 3,
+    "chars": 1794,
+    "tokens": 571,
+    "lines": 51
+   },
+   "config": {
+    "files": 16,
+    "chars": 10089,
+    "tokens": 3197,
+    "lines": 481
+   },
+   "doc": {
+    "files": 50,
+    "chars": 317568,
+    "tokens": 80111,
+    "lines": 9158
+   },
+   "source": {
+    "files": 30,
+    "chars": 474053,
+    "tokens": 139863,
+    "lines": 13690
+   },
+   "test": {
+    "files": 56,
+    "chars": 543097,
+    "tokens": 160545,
+    "lines": 17108
+   }
+  },
+  "requested_paths": null
+ },
+ "excluded": [
+  {
+   "path": "docs/_static/click-icon.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/_static/click-logo.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "docs/_static/click-name.svg",
+   "reason": "binary"
+  },
+  {
+   "path": "examples/complex/complex/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/complex/complex/commands/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "examples/imagepipe/example01.jpg",
+   "reason": "binary"
+  },
+  {
+   "path": "examples/imagepipe/example02.jpg",
+   "reason": "binary"
+  },
+  {
+   "path": "src/click/py.typed",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_exceptions/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_types/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "tests/test_utils/__init__.py",
+   "reason": "empty"
+  },
+  {
+   "path": "uv.lock",
+   "reason": "lockfile"
+  }
+ ],
+ "included": [
+  {
+   "path": "README.md",
+   "kind": "doc",
+   "lines": 63,
+   "chars": 1778,
+   "estTokens": 459,
+   "sha256": "4c3de4aa0918deac2f712facacd1dc30a8cc4627d0118dd290292ab0af65ca0b"
+  },
+  {
+   "path": "docs/index.md",
+   "kind": "doc",
+   "lines": 155,
+   "chars": 2611,
+   "estTokens": 667,
+   "sha256": "cc55e1720ebb30666ff525af4741c26a6da303b015303653e7cd19737431532e"
+  },
+  {
+   "path": "docs/advanced.md",
+   "kind": "doc",
+   "lines": 422,
+   "chars": 14172,
+   "estTokens": 3557,
+   "sha256": "d612344be039fd087598aafe911de85c779b6147c357c710014ccbade323cc51"
+  },
+  {
+   "path": "docs/api.md",
+   "kind": "doc",
+   "lines": 344,
+   "chars": 4083,
+   "estTokens": 1035,
+   "sha256": "14e698f04b917406ad901d3e2cdb8568ec10b1e02b745d3cf82247ae6f651a6b"
+  },
+  {
+   "path": "docs/arguments.md",
+   "kind": "doc",
+   "lines": 197,
+   "chars": 5329,
+   "estTokens": 1347,
+   "sha256": "564d4c4b5fcad39e01a7315476cacca01ad033fc49d411e50559fa1c6e82f050"
+  },
+  {
+   "path": "docs/changes.md",
+   "kind": "doc",
+   "lines": 5,
+   "chars": 42,
+   "estTokens": 25,
+   "sha256": "8f159bbf660b0168199f13a8fcbcb6c61446560fa938c4626e3acfd1ffee0225"
+  },
+  {
+   "path": "docs/click-concepts.md",
+   "kind": "doc",
+   "lines": 69,
+   "chars": 2866,
+   "estTokens": 731,
+   "sha256": "e2343798eff45f60cccb621fe61808a5f04c297cfb7d52e76e07193c268dea65"
+  },
+  {
+   "path": "docs/command-line-reference.md",
+   "kind": "doc",
+   "lines": 51,
+   "chars": 1192,
+   "estTokens": 312,
+   "sha256": "2dae95cf440164461ce224dd3571da48e6619655b866aa993a17619cc73f3988"
+  },
+  {
+   "path": "docs/commands-and-groups.md",
+   "kind": "doc",
+   "lines": 427,
+   "chars": 11635,
+   "estTokens": 2923,
+   "sha256": "4a40e68a392572cf62f2eb677e3c4229d2b3b2577f7b2cb9f065d3f9f6ed5eaa"
+  },
+  {
+   "path": "docs/commands.md",
+   "kind": "doc",
+   "lines": 468,
+   "chars": 14697,
+   "estTokens": 3689,
+   "sha256": "63d4a95a1ca6f6f2d9976a9cf8f8a55b0697115526a2c1e98af8151cebe922e1"
+  },
+  {
+   "path": "docs/complex.md",
+   "kind": "doc",
+   "lines": 387,
+   "chars": 12896,
+   "estTokens": 3238,
+   "sha256": "050c11e56a78b5145f97baf4e00f6551a7450da907626a052689086cda496e20"
+  },
+  {
+   "path": "docs/contrib.md",
+   "kind": "doc",
+   "lines": 65,
+   "chars": 9234,
+   "estTokens": 2323,
+   "sha256": "043d054254bc7d2d54dd7ae17d7aac11ec3edb6bc6896ae2ea3e5dc6abaa097e"
+  },
+  {
+   "path": "docs/contributing.md",
+   "kind": "doc",
+   "lines": 46,
+   "chars": 1195,
+   "estTokens": 313,
+   "sha256": "1d9c25130401b3a20c33f36261a2f8742ee61876e05adea7b116eae7a58fadd6"
+  },
+  {
+   "path": "docs/design-opinions.md",
+   "kind": "doc",
+   "lines": 20,
+   "chars": 906,
+   "estTokens": 241,
+   "sha256": "1336bbec4e0d5e29a2b0e67d8662e7a5bb35c325f8c739d3c287f65bf44547ed"
+  },
+  {
+   "path": "docs/documentation.md",
+   "kind": "doc",
+   "lines": 350,
+   "chars": 10460,
+   "estTokens": 2629,
+   "sha256": "b142f452bf169a1aa395cddee7c3ba4b25e8eb3c354ca49897488b6240788f12"
+  },
+  {
+   "path": "docs/entry-points.md",
+   "kind": "doc",
+   "lines": 89,
+   "chars": 2214,
+   "estTokens": 568,
+   "sha256": "4d044227e4073d6f94e28f24a6d3cfdadb167a83be50e5fb22a3bf9a846b7cd1"
+  },
+  {
+   "path": "docs/exceptions.md",
+   "kind": "doc",
+   "lines": 163,
+   "chars": 5690,
+   "estTokens": 1437,
+   "sha256": "c5a5ed2c072aaaa65478be015b42804a7898246ef1a6be7219014b2d1d806f0f"
+  },
+  {
+   "path": "docs/extending-click.md",
+   "kind": "doc",
+   "lines": 133,
+   "chars": 3752,
+   "estTokens": 952,
+   "sha256": "e3723877d1805d4785e736c86a05b330beda91be442bd93f1abea109786aa12f"
+  },
+  {
+   "path": "docs/faqs.md",
+   "kind": "doc",
+   "lines": 275,
+   "chars": 12083,
+   "estTokens": 3035,
+   "sha256": "9d2ac134da8f815d50822de2e908b0c70230c5639eb70d40d8c63fab06fa2ddb"
+  },
+  {
+   "path": "docs/handling-files.md",
+   "kind": "doc",
+   "lines": 109,
+   "chars": 3866,
+   "estTokens": 981,
+   "sha256": "d403361670a517b9af590891d38f50c0295316e64df6700437f39c0c5ad555e1"
+  },
+  {
+   "path": "docs/option-decorators.md",
+   "kind": "doc",
+   "lines": 89,
+   "chars": 2424,
+   "estTokens": 620,
+   "sha256": "5c719c04b4a17bee3c4dc59bcb06e26def026f2f38d69309dc070512332beae6"
+  },
+  {
+   "path": "docs/options.md",
+   "kind": "doc",
+   "lines": 801,
+   "chars": 25711,
+   "estTokens": 6442,
+   "sha256": "59b68f20f2c6eb85530c6f45cefd0fb28ae9e6292fe388f96b381f9e87b848a5"
+  },
+  {
+   "path": "docs/parameter-types.md",
+   "kind": "doc",
+   "lines": 258,
+   "chars": 9408,
+   "estTokens": 2366,
+   "sha256": "877103da442254e54c85d63dd5a284c5b6c46e76978ec981d147627d4fcac0af"
+  },
+  {
+   "path": "docs/parameters.md",
+   "kind": "doc",
+   "lines": 78,
+   "chars": 3970,
+   "estTokens": 1007,
+   "sha256": "cf58f6593041032076dc5421cbd59e9e5c1b5af9156ec95e7a295589741613af"
+  },
+  {
+   "path": "docs/prompts.md",
+   "kind": "doc",
+   "lines": 169,
+   "chars": 4575,
+   "estTokens": 1158,
+   "sha256": "409509e5aba1fb846c24ba716e89fe44ec4e064be5adadbe9d254f227a1a0bf8"
+  },
+  {
+   "path": "docs/quickstart.md",
+   "kind": "doc",
+   "lines": 196,
+   "chars": 6818,
+   "estTokens": 1719,
+   "sha256": "4918f3664f0c2f13654200c03537745fbd0cefcff0c87cc7452ee4ed14586a37"
+  },
+  {
+   "path": "docs/setuptools.md",
+   "kind": "doc",
+   "lines": 8,
+   "chars": 78,
+   "estTokens": 34,
+   "sha256": "52397a6999ed2be086a807068c691f9c55b6897e578c405c05911860f1aed55f"
+  },
+  {
+   "path": "docs/shell-completion.md",
+   "kind": "doc",
+   "lines": 278,
+   "chars": 10297,
+   "estTokens": 2589,
+   "sha256": "20136f99127352a4f1e5efaa0805c670589de9c293df64c74a504ed1558f5166"
+  },
+  {
+   "path": "docs/standalone-apps-briefcase.md",
+   "kind": "doc",
+   "lines": 149,
+   "chars": 3876,
+   "estTokens": 983,
+   "sha256": "26cdd2f4309db956aa34f771497c39de920ba6564552130fa275618a1cb03c57"
+  },
+  {
+   "path": "docs/standalone-apps-nuitka.md",
+   "kind": "doc",
+   "lines": 209,
+   "chars": 6613,
+   "estTokens": 1668,
+   "sha256": "7a6dbc24a4c5cbc52b03908d633d0c70da64ad81eb89f36b5ad8c4612dfee763"
+  },
+  {
+   "path": "docs/support-multiple-versions.md",
+   "kind": "doc",
+   "lines": 63,
+   "chars": 2122,
+   "estTokens": 545,
+   "sha256": "25df76413aced1b34ec6592888553ab0143ba03a2a2388ef154ac28e1ef8b8fe"
+  },
+  {
+   "path": "docs/testing.md",
+   "kind": "doc",
+   "lines": 348,
+   "chars": 9640,
+   "estTokens": 2424,
+   "sha256": "a445bcd22918ccdd58bb90bbd531050b71f5da0b9d688a0363c68490e1cee459"
+  },
+  {
+   "path": "docs/unicode-support.md",
+   "kind": "doc",
+   "lines": 101,
+   "chars": 4281,
+   "estTokens": 1085,
+   "sha256": "063f0a6127bdb220994780093454942cdae90cb350c8d5ad3ddc93b36435adf8"
+  },
+  {
+   "path": "docs/upgrade-guides.md",
+   "kind": "doc",
+   "lines": 42,
+   "chars": 4392,
+   "estTokens": 1112,
+   "sha256": "babfbaab9bd35d2d35ea38ada94a8020613a87a9e4c96d0f7c4f70ad552993fb"
+  },
+  {
+   "path": "docs/utils.md",
+   "kind": "doc",
+   "lines": 390,
+   "chars": 11989,
+   "estTokens": 3012,
+   "sha256": "b88afb744193f6bfb639b250192bd11e8cd1e3e332dfc1762b8eab6d12e27a5a"
+  },
+  {
+   "path": "docs/virtualenv.md",
+   "kind": "doc",
+   "lines": 59,
+   "chars": 1251,
+   "estTokens": 327,
+   "sha256": "cfa6bf88dc769b65a4cdd8a697ac96e062692c3d741d52bb6f74d7a95a194f0c"
+  },
+  {
+   "path": "docs/why.md",
+   "kind": "doc",
+   "lines": 107,
+   "chars": 6948,
+   "estTokens": 1751,
+   "sha256": "f351b5d4dc3c81145bec405c9c8353c6ed239af28e8315dc7b356b4e920ccad6"
+  },
+  {
+   "path": "docs/wincmd.md",
+   "kind": "doc",
+   "lines": 50,
+   "chars": 2993,
+   "estTokens": 763,
+   "sha256": "e24feb4f9816ac3c2e19e53fe30d74efdb7e9ee7784ecb247d355bb231d53f7c"
+  },
+  {
+   "path": "examples/README",
+   "kind": "doc",
+   "lines": 6,
+   "chars": 165,
+   "estTokens": 56,
+   "sha256": "8643885584197d9d76dc8332f9c6f5cca2af59584dbf53ca600cf3ebf8278e58"
+  },
+  {
+   "path": "examples/aliases/README",
+   "kind": "doc",
+   "lines": 18,
+   "chars": 445,
+   "estTokens": 126,
+   "sha256": "20ac19ee5fe14683191cc25f20f9c161c37b53ae3bea31637ba6f25d91488242"
+  },
+  {
+   "path": "examples/colors/README",
+   "kind": "doc",
+   "lines": 10,
+   "chars": 129,
+   "estTokens": 47,
+   "sha256": "7e4290dfbc2ad61264bd825f916a793bead2d6123f1f0ce35d2d182da1e03e05"
+  },
+  {
+   "path": "examples/completion/README",
+   "kind": "doc",
+   "lines": 34,
+   "chars": 558,
+   "estTokens": 154,
+   "sha256": "cfa5f48113e8838e249639c9a458ac70b6e933fced0a808267934f707f8f9b0e"
+  },
+  {
+   "path": "examples/complex/README",
+   "kind": "doc",
+   "lines": 17,
+   "chars": 452,
+   "estTokens": 127,
+   "sha256": "7ab227ec7de296ea1a6d4e9b3ee6b74c72e05ff696115dbc8033460dca9c36ba"
+  },
+  {
+   "path": "examples/imagepipe/README",
+   "kind": "doc",
+   "lines": 14,
+   "chars": 304,
+   "estTokens": 90,
+   "sha256": "896408521c4395a488727fb857d42d4d9821ac047b56110aabdaa9ff1f24066e"
+  },
+  {
+   "path": "examples/inout/README",
+   "kind": "doc",
+   "lines": 11,
+   "chars": 236,
+   "estTokens": 73,
+   "sha256": "fcafee766484f079ed5d2e4a36143f23074d3842fb47ce88b5e018e9da08fa78"
+  },
+  {
+   "path": "examples/naval/README",
+   "kind": "doc",
+   "lines": 15,
+   "chars": 354,
+   "estTokens": 103,
+   "sha256": "4a9876e6f33247905e0a714dd4f34e07fc9dd21ae297aa920269b3b00fbbf284"
+  },
+  {
+   "path": "examples/repo/README",
+   "kind": "doc",
+   "lines": 10,
+   "chars": 153,
+   "estTokens": 53,
+   "sha256": "1bd41a77284420eb92fee285705a2189232148f383825e9768e5ade7263cd647"
+  },
+  {
+   "path": "examples/termui/README",
+   "kind": "doc",
+   "lines": 10,
+   "chars": 143,
+   "estTokens": 50,
+   "sha256": "06b845269de7a573eaae8196667e3de11b684f2875b602df0d13ff13b2052611"
+  },
+  {
+   "path": "examples/validation/README",
+   "kind": "doc",
+   "lines": 13,
+   "chars": 241,
+   "estTokens": 75,
+   "sha256": "bfe27c7db860a086b52b1f8c23844755da14b088add3be709f309e9cb32fa676"
+  },
+  {
+   "path": "CHANGES.md",
+   "kind": "doc",
+   "lines": 1767,
+   "chars": 76301,
+   "estTokens": 19090,
+   "sha256": "6ee43db435585a6830114c38f568ebc36759a83c85d7d7b8ba211e6fe4644769"
+  },
+  {
+   "path": ".gitignore",
+   "kind": "config",
+   "lines": 10,
+   "chars": 81,
+   "estTokens": 38,
+   "sha256": "720cab9a19b491829ec512b17a4e134e193e622e56f5d0271ae0895e8224eb40"
+  },
+  {
+   "path": ".pre-commit-config.yaml",
+   "kind": "config",
+   "lines": 25,
+   "chars": 925,
+   "estTokens": 287,
+   "sha256": "32f781c5f5555301804f5d42916c7d8afb62871ca362b93dbe80033eb5e78dc4"
+  },
+  {
+   "path": ".readthedocs.yaml",
+   "kind": "config",
+   "lines": 18,
+   "chars": 504,
+   "estTokens": 163,
+   "sha256": "0a21349ad847b7ea4975c46804314daf5a45dc57d40a3c61a42129ea476b9d4b"
+  },
+  {
+   "path": "examples/aliases/aliases.ini",
+   "kind": "config",
+   "lines": 3,
+   "chars": 20,
+   "estTokens": 20,
+   "sha256": "64369c475fbf5404b40fa74e05147003c746b4ef51017cf115623a04bbcb45ab"
+  },
+  {
+   "path": "examples/aliases/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 321,
+   "estTokens": 109,
+   "sha256": "f745a04539bf98be4d12166d8967d32c6f4a7e218834c7294086f07ef1b17fa0"
+  },
+  {
+   "path": "examples/colors/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 316,
+   "estTokens": 107,
+   "sha256": "eb97d933ffce6bf6f241c76f58bfcf5d3e0ceb233e048b323085d02356cc534d"
+  },
+  {
+   "path": "examples/completion/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 336,
+   "estTokens": 113,
+   "sha256": "46b3c6744707756b5e34d2a9214d0d78fe89fbfe0020a2840ca1ecbfbe61400e"
+  },
+  {
+   "path": "examples/complex/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 325,
+   "estTokens": 110,
+   "sha256": "85dd8265275fc4f103bb3489616c1866d039d77fd8f19f008d452652737ccdda"
+  },
+  {
+   "path": "examples/imagepipe/.gitignore",
+   "kind": "config",
+   "lines": 2,
+   "chars": 12,
+   "estTokens": 18,
+   "sha256": "2259ebafe9b7fccd958fc09608b02d2d630fa69be9348454a88076583464c439"
+  },
+  {
+   "path": "examples/imagepipe/pyproject.toml",
+   "kind": "config",
+   "lines": 20,
+   "chars": 345,
+   "estTokens": 116,
+   "sha256": "16d9b737b431e45fb0bad3640078dd03bd292b6ba5e3a0065880ab086e856edc"
+  },
+  {
+   "path": "examples/inout/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 311,
+   "estTokens": 106,
+   "sha256": "d9fff0940ec304460eb8eb294d5eb9d915f3d48983c37a465fe6fd43f6ae95ec"
+  },
+  {
+   "path": "examples/naval/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 311,
+   "estTokens": 106,
+   "sha256": "74d7c31be1c5027f3406d0ccd61af9351e08f95a53f32a056dd1d0a6cf264994"
+  },
+  {
+   "path": "examples/repo/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 306,
+   "estTokens": 104,
+   "sha256": "80b733835c9ae918e96cf396fdcca5b5b57e344eb413857b36757602af683be1"
+  },
+  {
+   "path": "examples/termui/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 316,
+   "estTokens": 107,
+   "sha256": "26267ebd8ed4c46f1ced143404d04f209232e4144abdaead634d2072a26f4cf5"
+  },
+  {
+   "path": "examples/validation/pyproject.toml",
+   "kind": "config",
+   "lines": 19,
+   "chars": 336,
+   "estTokens": 113,
+   "sha256": "d983ada5090259a7b0df138ced2982e413d88ad4d0607b537bb81c8a478cb235"
+  },
+  {
+   "path": "pyproject.toml",
+   "kind": "config",
+   "lines": 232,
+   "chars": 5324,
+   "estTokens": 1580,
+   "sha256": "28a3fbc2c4daa98084433780790c2b0223eb95593036c0a41784eaefa5370a30"
+  },
+  {
+   "path": "docs/conf.py",
+   "kind": "source",
+   "lines": 75,
+   "chars": 2451,
+   "estTokens": 735,
+   "sha256": "73dfe948532081b63fb11a1ce77e981a79043fe64a06bf7cf681d5129322a6e0"
+  },
+  {
+   "path": "examples/aliases/aliases.py",
+   "kind": "source",
+   "lines": 144,
+   "chars": 4062,
+   "estTokens": 1209,
+   "sha256": "ce8e75f58d7a61c9390c5e8734b24caa83e37447d283ce121dc07a61f4801340"
+  },
+  {
+   "path": "examples/colors/colors.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 926,
+   "estTokens": 287,
+   "sha256": "674b6442b8cd39319a9448fe67c9badbcbe512da7280985065aa51b8839e9614"
+  },
+  {
+   "path": "examples/completion/completion.py",
+   "kind": "source",
+   "lines": 57,
+   "chars": 1388,
+   "estTokens": 423,
+   "sha256": "ceeb4f35fa92d4abcc537e0759624cb404e5b1600690467a099c8552a4b7bff2"
+  },
+  {
+   "path": "examples/complex/complex/cli.py",
+   "kind": "source",
+   "lines": 61,
+   "chars": 1608,
+   "estTokens": 487,
+   "sha256": "2042ffdb1e77f0f937036f3f0a33c67bacbad90477873d7576cc297674a55de7"
+  },
+  {
+   "path": "examples/complex/complex/commands/cmd_init.py",
+   "kind": "source",
+   "lines": 14,
+   "chars": 385,
+   "estTokens": 128,
+   "sha256": "6068f21b5874685d6e4d467f24bc45ddf2cc28457cd27b1b2dc2aadef24ddde4"
+  },
+  {
+   "path": "examples/complex/complex/commands/cmd_status.py",
+   "kind": "source",
+   "lines": 12,
+   "chars": 286,
+   "estTokens": 99,
+   "sha256": "22bbe1f58b41c89b12ce6b74a3b95932bf607c73cdec9d0ef82e9f948a06803d"
+  },
+  {
+   "path": "examples/imagepipe/imagepipe.py",
+   "kind": "source",
+   "lines": 289,
+   "chars": 8257,
+   "estTokens": 2443,
+   "sha256": "eaf679fc90b988c938b2a32ff4d716d25127fe63a8c3804222628ffe8ec46dc2"
+  },
+  {
+   "path": "examples/inout/inout.py",
+   "kind": "source",
+   "lines": 31,
+   "chars": 722,
+   "estTokens": 227,
+   "sha256": "f0a15c4c3d331111841605298951dd281f5b8df116119e331094880704159e35"
+  },
+  {
+   "path": "examples/naval/naval.py",
+   "kind": "source",
+   "lines": 73,
+   "chars": 1697,
+   "estTokens": 514,
+   "sha256": "a8d3748eeaa204012b1794ea77be6dd23dfdb141c2d5940332c06c73b266a0c1"
+  },
+  {
+   "path": "examples/repo/repo.py",
+   "kind": "source",
+   "lines": 167,
+   "chars": 4714,
+   "estTokens": 1401,
+   "sha256": "cef5766bc59330ff9342f7c6a7eabfe89716ab46a7f719d84a7b97d3b12f5f09"
+  },
+  {
+   "path": "examples/termui/termui.py",
+   "kind": "source",
+   "lines": 170,
+   "chars": 4146,
+   "estTokens": 1234,
+   "sha256": "cc79721d0e7250c9aa23cfafb4f897cd1fd25711371ae58aab616760be47381d"
+  },
+  {
+   "path": "examples/validation/validation.py",
+   "kind": "source",
+   "lines": 49,
+   "chars": 1453,
+   "estTokens": 442,
+   "sha256": "246c4962fff19bbf12cf620e141a904ac9059698f0002c11833bb882f492786f"
+  },
+  {
+   "path": "src/click/__init__.py",
+   "kind": "source",
+   "lines": 93,
+   "chars": 3693,
+   "estTokens": 1101,
+   "sha256": "9cf6f0305ea9ced4528691a89633de625c9a1e521f2dc8228c2a68236091c7bc"
+  },
+  {
+   "path": "src/click/_base_utils.py",
+   "kind": "source",
+   "lines": 15,
+   "chars": 527,
+   "estTokens": 169,
+   "sha256": "089111b49b0ee449eba1291b5a45e24fb77c45869561b9ed080328aebb4cb4aa"
+  },
+  {
+   "path": "src/click/_compat.py",
+   "kind": "source",
+   "lines": 591,
+   "chars": 17934,
+   "estTokens": 5289,
+   "sha256": "43e898c7291c1c37f91484f838d8d474081754d83726d0444d06ae7ca68a6a69"
+  },
+  {
+   "path": "src/click/_termui_impl.py",
+   "kind": "source",
+   "lines": 971,
+   "chars": 32689,
+   "estTokens": 9629,
+   "sha256": "90145b0d068e9a0f595e2c212aa162a185c7de24738bca854cf523f54c1a1687"
+  },
+  {
+   "path": "src/click/_textwrap.py",
+   "kind": "source",
+   "lines": 103,
+   "chars": 3234,
+   "estTokens": 966,
+   "sha256": "c526ca64bbe24d08f054b164fb2b37f6f65c62ca4e05848d51bc68d8e00e86d9"
+  },
+  {
+   "path": "src/click/_utils.py",
+   "kind": "source",
+   "lines": 40,
+   "chars": 1118,
+   "estTokens": 343,
+   "sha256": "9868da5eaa6e7038ac5eae00d428f77aee9daf883e100eb5a918aa7181b7e673"
+  },
+  {
+   "path": "src/click/_winconsole.py",
+   "kind": "source",
+   "lines": 293,
+   "chars": 8412,
+   "estTokens": 2489,
+   "sha256": "a6f0d49ef0be806a9730bd64a2e5b373a95d49de91fd7728595ff31d773f2db7"
+  },
+  {
+   "path": "src/click/core.py",
+   "kind": "source",
+   "lines": 4362,
+   "chars": 172109,
+   "estTokens": 50635,
+   "sha256": "90b450ee5a7a2ce87ac69fb7edef9d66eb931483c5e0dc7e0e857665305e58b9"
+  },
+  {
+   "path": "src/click/decorators.py",
+   "kind": "source",
+   "lines": 622,
+   "chars": 21676,
+   "estTokens": 6390,
+   "sha256": "f4d01d31413df715c3573d4879ab82fd280ef048fc4ffdacf093c6c506ee6965"
+  },
+  {
+   "path": "src/click/exceptions.py",
+   "kind": "source",
+   "lines": 379,
+   "chars": 11862,
+   "estTokens": 3503,
+   "sha256": "1ef498df81b86ae8ff6d8451f3e4fc094f09c2aff5f8e72c454e1ecdfa337849"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "kind": "source",
+   "lines": 330,
+   "chars": 10901,
+   "estTokens": 3221,
+   "sha256": "499a626c8abfbd34ff0dda0114c42f9d2e6a379775a9240e109e0edd81c604cc"
+  },
+  {
+   "path": "src/click/globals.py",
+   "kind": "source",
+   "lines": 68,
+   "chars": 1923,
+   "estTokens": 580,
+   "sha256": "80cf8d87a0383341c1fd2824685e4ce2770618c0c773f7e51d7bbdfe88781845"
+  },
+  {
+   "path": "src/click/shell_completion.py",
+   "kind": "source",
+   "lines": 804,
+   "chars": 26236,
+   "estTokens": 7731,
+   "sha256": "10396cbb49fe6f9dc1919b84df6c605f694e5b12389cf6ac83a0ea5dce847308"
+  },
+  {
+   "path": "src/click/termui.py",
+   "kind": "source",
+   "lines": 1025,
+   "chars": 35883,
+   "estTokens": 10568,
+   "sha256": "16f6546b36d647d191788fc912e32d93e8b64289517f004e6d9604f4896ad1ca"
+  },
+  {
+   "path": "src/click/testing.py",
+   "kind": "source",
+   "lines": 783,
+   "chars": 27268,
+   "estTokens": 8034,
+   "sha256": "5f4d068032b8258d3485d47a6f9e62f2f73d3df50446df3865ac2ec56e4b8b68"
+  },
+  {
+   "path": "src/click/types.py",
+   "kind": "source",
+   "lines": 1409,
+   "chars": 46667,
+   "estTokens": 13740,
+   "sha256": "896fe567765a5e978ee0930513049c8b6d008b67a87ac0e53f656f8b560ed434"
+  },
+  {
+   "path": "src/click/utils.py",
+   "kind": "source",
+   "lines": 620,
+   "chars": 19826,
+   "estTokens": 5846,
+   "sha256": "6042767d60270e3c1b69c2b37b0b338850fd935cefb24d02dfc1f006389f6a6a"
+  },
+  {
+   "path": "tests/conftest.py",
+   "kind": "test",
+   "lines": 9,
+   "chars": 131,
+   "estTokens": 53,
+   "sha256": "192be82444d6048fd222e2d73cd5c3bec768d65c6e10c0ffc230f307f363590b"
+  },
+  {
+   "path": "tests/test_abort_interrupt.py",
+   "kind": "test",
+   "lines": 176,
+   "chars": 5202,
+   "estTokens": 1544,
+   "sha256": "4c3028bc1853a51590d632a068491485df8aab8fce373a99d3407dd2ad1fd8a2"
+  },
+  {
+   "path": "tests/test_arguments.py",
+   "kind": "test",
+   "lines": 1367,
+   "chars": 43436,
+   "estTokens": 12790,
+   "sha256": "1ca2d5e58c6b92d7b6ec613f59ec3b2b8c4abda4c053cd724c5857679ab56cb1"
+  },
+  {
+   "path": "tests/test_basic.py",
+   "kind": "test",
+   "lines": 1030,
+   "chars": 30003,
+   "estTokens": 8839,
+   "sha256": "d53bcfb34524ebadbe45ed406b9a4c46b0f9a93c4cf3ced6370a41590ba28de5"
+  },
+  {
+   "path": "tests/test_chain.py",
+   "kind": "test",
+   "lines": 246,
+   "chars": 5786,
+   "estTokens": 1716,
+   "sha256": "32247d8a208c84e571a89e87cbce389cc9aac08e98ece741c7d53fca0c63d881"
+  },
+  {
+   "path": "tests/test_command_decorators.py",
+   "kind": "test",
+   "lines": 93,
+   "chars": 1880,
+   "estTokens": 567,
+   "sha256": "234ede359da2839923af2436056680bab68bdba622bf596452bbfbe1e1cfd6fa"
+  },
+  {
+   "path": "tests/test_commands.py",
+   "kind": "test",
+   "lines": 797,
+   "chars": 25576,
+   "estTokens": 7537,
+   "sha256": "5a03886971db76d0862df9b8702c3a790f5a5f255d88bcc94251b284a687a7fe"
+  },
+  {
+   "path": "tests/test_compat.py",
+   "kind": "test",
+   "lines": 248,
+   "chars": 7589,
+   "estTokens": 2247,
+   "sha256": "3ea55084e914970c85abb9306e7bed9374e7c4ec27a382fc00c1a0b6191fbced"
+  },
+  {
+   "path": "tests/test_context.py",
+   "kind": "test",
+   "lines": 781,
+   "chars": 22981,
+   "estTokens": 6774,
+   "sha256": "4d381781fe658fc99f3f04e083a01b51868171cb5b99436e1235281e0b518736"
+  },
+  {
+   "path": "tests/test_custom_classes.py",
+   "kind": "test",
+   "lines": 142,
+   "chars": 3884,
+   "estTokens": 1157,
+   "sha256": "59d4e2c0422270de8cd7ed796ae03bcd7494ad12d208bca67e99c18f37994860"
+  },
+  {
+   "path": "tests/test_defaults.py",
+   "kind": "test",
+   "lines": 549,
+   "chars": 18835,
+   "estTokens": 5554,
+   "sha256": "c02b88eefe0730b57738348be673db3623158807836b9c2454a7eb79d302e9d0"
+  },
+  {
+   "path": "tests/test_deprecations.py",
+   "kind": "test",
+   "lines": 240,
+   "chars": 8200,
+   "estTokens": 2426,
+   "sha256": "4418fafb39e54588a87a04d0936676385cb3a6be8f9f1dfe73f8f4ac26376c41"
+  },
+  {
+   "path": "tests/test_exceptions/test_FileError.py",
+   "kind": "test",
+   "lines": 7,
+   "chars": 178,
+   "estTokens": 67,
+   "sha256": "e7f41a4a972295091744c34d6a8696bf5418d328b9577f0ccc6aee73d4bb1864"
+  },
+  {
+   "path": "tests/test_formatting.py",
+   "kind": "test",
+   "lines": 759,
+   "chars": 23233,
+   "estTokens": 6848,
+   "sha256": "0cf8ac7d2d3d8b4e6949f41baf2d09cb380a1292624b47ca0a9285e925ab5fe7"
+  },
+  {
+   "path": "tests/test_imports.py",
+   "kind": "test",
+   "lines": 82,
+   "chars": 1579,
+   "estTokens": 479,
+   "sha256": "32312bed2264ad83f2d7def5ad56ae645e967543da083480d23dbff6677d72aa"
+  },
+  {
+   "path": "tests/test_info_dict.py",
+   "kind": "test",
+   "lines": 346,
+   "chars": 10390,
+   "estTokens": 3070,
+   "sha256": "11cf88b0a4e6989dab1e1c1101266ba48f281f56f1062a6e38189b47e1fa1b21"
+  },
+  {
+   "path": "tests/test_normalization.py",
+   "kind": "test",
+   "lines": 90,
+   "chars": 2570,
+   "estTokens": 770,
+   "sha256": "f15b5466697afaf3f5c408ffbf35fe0827e89e2c37a64d173c75b034704d75bd"
+  },
+  {
+   "path": "tests/test_options.py",
+   "kind": "test",
+   "lines": 4150,
+   "chars": 140532,
+   "estTokens": 41347,
+   "sha256": "e11cafbbbd65ab881d930a9381cd6f3cd387cbc866e4dac7155ea91d8a8e59ea"
+  },
+  {
+   "path": "tests/test_parser.py",
+   "kind": "test",
+   "lines": 35,
+   "chars": 859,
+   "estTokens": 267,
+   "sha256": "bf6ed6ec2a5a7a1728533adbaae8d8e404912fd853b7f873e20503ad04696fcb"
+  },
+  {
+   "path": "tests/test_shell_completion.py",
+   "kind": "test",
+   "lines": 642,
+   "chars": 21233,
+   "estTokens": 6259,
+   "sha256": "4fad58011ae14d1777b0a8a30d9e4b91b23e15e2f1e6c0d6f117cee1e7b93435"
+  },
+  {
+   "path": "tests/test_stream_lifecycle.py",
+   "kind": "test",
+   "lines": 552,
+   "chars": 16595,
+   "estTokens": 4895,
+   "sha256": "c36fbe184f4bff7e6c1ce2fdd10f750a1eb2e5c1f5287084c04cf4a8d2d4b935"
+  },
+  {
+   "path": "tests/test_termui.py",
+   "kind": "test",
+   "lines": 1977,
+   "chars": 69524,
+   "estTokens": 20463,
+   "sha256": "52071b435cf2dfbeb14952a5665df59878b14c0c8bb7ac88d5185c9dffb3b521"
+  },
+  {
+   "path": "tests/test_testing.py",
+   "kind": "test",
+   "lines": 951,
+   "chars": 27970,
+   "estTokens": 8241,
+   "sha256": "3ba26ed438ca05ae3921e9a926d918d26b43b65eb6a46774522f31f205abfd42"
+  },
+  {
+   "path": "tests/test_types/test_Choice.py",
+   "kind": "test",
+   "lines": 8,
+   "chars": 224,
+   "estTokens": 80,
+   "sha256": "00398174bd05739ea5feff67cec1c87d7cabe77368d0c9c79a88289bfc60a435"
+  },
+  {
+   "path": "tests/test_types/test_File.py",
+   "kind": "test",
+   "lines": 33,
+   "chars": 990,
+   "estTokens": 306,
+   "sha256": "b443f6b8709a6e3901a80f18b9b68d2ae8733f1fda0802d43b5e435b3c972422"
+  },
+  {
+   "path": "tests/test_types/test_FloatRange.py",
+   "kind": "test",
+   "lines": 43,
+   "chars": 1168,
+   "estTokens": 358,
+   "sha256": "b2744a9ada9809ae7331e7d203b21917b313073968ada6d5cb71f04bdc3a4bfe"
+  },
+  {
+   "path": "tests/test_types/test_FuncParamType.py",
+   "kind": "test",
+   "lines": 23,
+   "chars": 539,
+   "estTokens": 173,
+   "sha256": "ff71310ada46542d4767bce3c4fce55e7bdc066e69c9a0daadc59ee8cec9f2a2"
+  },
+  {
+   "path": "tests/test_types/test_IntRange.py",
+   "kind": "test",
+   "lines": 39,
+   "chars": 1219,
+   "estTokens": 373,
+   "sha256": "b986a2438d9e41724153c7c60b64f23854f9732eb00d22c13d2f8e116f75d7eb"
+  },
+  {
+   "path": "tests/test_types/test_ParamType.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 746,
+   "estTokens": 234,
+   "sha256": "9ba1c6607699c2a549927d95bbcc3f270bbf1c92b44a1092be6fc2cf9be79eaa"
+  },
+  {
+   "path": "tests/test_types/test_Path.py",
+   "kind": "test",
+   "lines": 191,
+   "chars": 5625,
+   "estTokens": 1669,
+   "sha256": "d89c66c6c3dab685fb14ff32fb273d740a0c8a2e5fa6b5e1b6384eb80b0fc05d"
+  },
+  {
+   "path": "tests/test_types/test_convert_type.py",
+   "kind": "test",
+   "lines": 97,
+   "chars": 3151,
+   "estTokens": 941,
+   "sha256": "230b310b02310195d5cec6f1e4249f563c545249128a2d23b76774c3b9758c3d"
+  },
+  {
+   "path": "tests/test_utils/test_KeepOpenFile.py",
+   "kind": "test",
+   "lines": 11,
+   "chars": 331,
+   "estTokens": 112,
+   "sha256": "cf78133881a317725a200ea7175fc6ea2e10553114f4647c7c00d0ef44e257db"
+  },
+  {
+   "path": "tests/test_utils/test_LazyFile.py",
+   "kind": "test",
+   "lines": 12,
+   "chars": 359,
+   "estTokens": 120,
+   "sha256": "d279f5f2c835167c0af587ac0399f7248e6a4887152701f6463278f46bca5f96"
+  },
+  {
+   "path": "tests/test_utils/test__detect_program_name.py",
+   "kind": "test",
+   "lines": 28,
+   "chars": 762,
+   "estTokens": 239,
+   "sha256": "a1576feac3cb21c61871b22d25d3a14d9c4aebb84558347aa5d195b965053f46"
+  },
+  {
+   "path": "tests/test_utils/test__expand_args.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 666,
+   "estTokens": 210,
+   "sha256": "053964b08e615adbbd22eb0d9f380a71d3ea3124ac8e284635790f459df9ee94"
+  },
+  {
+   "path": "tests/test_utils/test_confirm.py",
+   "kind": "test",
+   "lines": 50,
+   "chars": 1410,
+   "estTokens": 429,
+   "sha256": "0b4cad2a99a48421342f65c313e0d21a00ecbe14401c559c8f381e9e4ae99c2b"
+  },
+  {
+   "path": "tests/test_utils/test_echo.py",
+   "kind": "test",
+   "lines": 169,
+   "chars": 4888,
+   "estTokens": 1452,
+   "sha256": "6cdb48f484132e42311548c1e37aed8feb385ab3face412ab955a12cb54610e9"
+  },
+  {
+   "path": "tests/test_utils/test_echo_via_pager.py",
+   "kind": "test",
+   "lines": 260,
+   "chars": 8756,
+   "estTokens": 2590,
+   "sha256": "df5e4ad23c8a0ea72fd88154323f6bc20f300c7098959ebecbd91ace7deeb98c"
+  },
+  {
+   "path": "tests/test_utils/test_format_filename.py",
+   "kind": "test",
+   "lines": 10,
+   "chars": 381,
+   "estTokens": 127,
+   "sha256": "d961c6fa256ab170dc6939b059ab63ad91ac8ae545459130780b2b15fbd1498f"
+  },
+  {
+   "path": "tests/test_utils/test_make_default_short_help.py",
+   "kind": "test",
+   "lines": 64,
+   "chars": 2362,
+   "estTokens": 709,
+   "sha256": "0aef0e5d3dc10c7ab6f2f09f3177f99d7d31664968d881b4b6f009af5bd11b2c"
+  },
+  {
+   "path": "tests/test_utils/test_open_file.py",
+   "kind": "test",
+   "lines": 118,
+   "chars": 3421,
+   "estTokens": 1021,
+   "sha256": "d42a97682952291cd20d73a1f54f8b5500f63675b643c7db82e8bc4265f3de5d"
+  },
+  {
+   "path": "tests/test_utils/test_prompt.py",
+   "kind": "test",
+   "lines": 98,
+   "chars": 3031,
+   "estTokens": 906,
+   "sha256": "5112b833b5befd5303972ef5319939dbb54ab89d31a4c90943f6ef631cf0c11e"
+  },
+  {
+   "path": "tests/test_utils/test_sentinel.py",
+   "kind": "test",
+   "lines": 103,
+   "chars": 2494,
+   "estTokens": 748,
+   "sha256": "8052f5a09d13f65ded1676af7a8d03304dab97cbc559f94e29c6a4a30910e55f"
+  },
+  {
+   "path": "tests/test_utils/test_style.py",
+   "kind": "test",
+   "lines": 165,
+   "chars": 5274,
+   "estTokens": 1566,
+   "sha256": "b103de00a8e5f72e4e649018fb6610ac260b8be2696cf3713f60e681197bcb50"
+  },
+  {
+   "path": "tests/typing/typing_aliased_group.py",
+   "kind": "test",
+   "lines": 47,
+   "chars": 1181,
+   "estTokens": 362,
+   "sha256": "f817438996820d15a2750fad94a73272a7e565839a49749e8dc83a45225bd3ee"
+  },
+  {
+   "path": "tests/typing/typing_confirmation_option.py",
+   "kind": "test",
+   "lines": 15,
+   "chars": 316,
+   "estTokens": 107,
+   "sha256": "3a880d58e92e252075e01d90c5da0b9b1f1fd0dad5eee1071f737af5113916ac"
+  },
+  {
+   "path": "tests/typing/typing_edit.py",
+   "kind": "test",
+   "lines": 10,
+   "chars": 293,
+   "estTokens": 101,
+   "sha256": "e350521e9860c8eeb6c9276363c960db46699e63648a5b855de39349e3a11d14"
+  },
+  {
+   "path": "tests/typing/typing_group_kw_options.py",
+   "kind": "test",
+   "lines": 12,
+   "chars": 145,
+   "estTokens": 57,
+   "sha256": "36b7eba3d17abb805633c3c175be0554ceb0b21a68211be8ed9d23a3e383ea3f"
+  },
+  {
+   "path": "tests/typing/typing_help_option.py",
+   "kind": "test",
+   "lines": 14,
+   "chars": 251,
+   "estTokens": 88,
+   "sha256": "2dc86812f6e81ea686383fdcb72182478106649d18a9fe664685a84f9a142489"
+  },
+  {
+   "path": "tests/typing/typing_options.py",
+   "kind": "test",
+   "lines": 17,
+   "chars": 380,
+   "estTokens": 126,
+   "sha256": "b4c74394adcf2729866c64c1bd0d43ae7b14fddcb0040a73f97dd91224441c7b"
+  },
+  {
+   "path": "tests/typing/typing_password_option.py",
+   "kind": "test",
+   "lines": 14,
+   "chars": 243,
+   "estTokens": 86,
+   "sha256": "a0e2093a8fad13f3b9458a207d5711bb6e33c0069a7a586f5e5fdaa4f51b5080"
+  },
+  {
+   "path": "tests/typing/typing_path.py",
+   "kind": "test",
+   "lines": 34,
+   "chars": 1468,
+   "estTokens": 446,
+   "sha256": "4b8d3dba877acb56941e103d1b53b622a85ae76ee518c86192c3bd7496f93dd8"
+  },
+  {
+   "path": "tests/typing/typing_progressbar.py",
+   "kind": "test",
+   "lines": 25,
+   "chars": 548,
+   "estTokens": 176,
+   "sha256": "5b931bf3e4b4b7922e94bdcc5ad692a49024f7950f8533e043b6c32b1d5e02eb"
+  },
+  {
+   "path": "tests/typing/typing_prompt.py",
+   "kind": "test",
+   "lines": 51,
+   "chars": 1535,
+   "estTokens": 466,
+   "sha256": "0466fa6116c1799b5afad7298defbd5e86b829b259559188f60480b526ac8378"
+  },
+  {
+   "path": "tests/typing/typing_simple_example.py",
+   "kind": "test",
+   "lines": 18,
+   "chars": 497,
+   "estTokens": 161,
+   "sha256": "79491bda59f217e6bc6c9050496cb859990225aefaadaec018537619bebbdba8"
+  },
+  {
+   "path": "tests/typing/typing_version_option.py",
+   "kind": "test",
+   "lines": 17,
+   "chars": 277,
+   "estTokens": 96,
+   "sha256": "a2621375d7c8e4ea73c7fcbcfd4cf2211475bba7bceb039e8871beb257182d54"
+  },
+  {
+   "path": ".editorconfig",
+   "kind": "other",
+   "lines": 14,
+   "chars": 233,
+   "estTokens": 83,
+   "sha256": "f45c88dc00e3e9f273cc30b2f139ee880ef27a6a404ca4d2fd7f0e96f9ec0f9c"
+  },
+  {
+   "path": "LICENSE.txt",
+   "kind": "other",
+   "lines": 29,
+   "chars": 1475,
+   "estTokens": 448,
+   "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+  },
+  {
+   "path": "docs/license.md",
+   "kind": "other",
+   "lines": 8,
+   "chars": 86,
+   "estTokens": 40,
+   "sha256": "b4aa3a8b0dfd4c8cea97ea65b3f19ef54bd280665533478f35c0a5d205a7d341"
+  }
+ ],
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:click:a88577291e3ee8c563ec8db0",
+  "prompt_tokens": 348263,
+  "completion_tokens": 100112,
+  "reasoning_tokens": 71732,
+  "cached_tokens": 348160,
+  "total_tokens": 448375,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 1429742,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4",
+  "prompt_sha256": "66c83f51d2e41bbb76ba621fdd0b227045e5a06b6748f300e88b3bef0d219abf",
+  "system_sha256": "4610a719c1a0078e288aac32ce8cec4f6d077a95fc6d1cd0d7e4a81d7c31cc7c"
+ }
+}

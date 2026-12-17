@@ -90,7 +90,7 @@ export function AblationBlock({ ablation, ledger, compact = false }: { ablation:
 
       {compact && (
         <div className="mt-4 text-right">
-          <Link href="/method/" className="font-mono text-xs text-muted underline decoration-line2 underline-offset-4 hover:text-ink">
+          <Link prefetch={false} href="/method/" className="font-mono text-xs text-muted underline decoration-line2 underline-offset-4 hover:text-ink">
             How the ablation works
           </Link>
         </div>

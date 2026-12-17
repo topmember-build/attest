@@ -1,0 +1,6332 @@
+{
+ "tool": "attest",
+ "version": "0.1.0",
+ "name": "click",
+ "slug": "click",
+ "generated_at": "2026-12-17T10:28:20.606Z",
+ "model": "subq-savant-1.4",
+ "effort": "high",
+ "corpus": {
+  "hash": "a88577291e3ee8c563ec8db080f05c45effa530972415e0e2cbe6c17b536861f",
+  "files_total": 155,
+  "files_included": 155,
+  "lines_included": 40488,
+  "est_input_tokens": 384287,
+  "budget_tokens": 3200000,
+  "truncated": false,
+  "by_kind": {
+   "other": {
+    "files": 3,
+    "chars": 1794,
+    "tokens": 571,
+    "lines": 51
+   },
+   "config": {
+    "files": 16,
+    "chars": 10089,
+    "tokens": 3197,
+    "lines": 481
+   },
+   "doc": {
+    "files": 50,
+    "chars": 317568,
+    "tokens": 80111,
+    "lines": 9158
+   },
+   "source": {
+    "files": 30,
+    "chars": 474053,
+    "tokens": 139863,
+    "lines": 13690
+   },
+   "test": {
+    "files": 56,
+    "chars": 543097,
+    "tokens": 160545,
+    "lines": 17108
+   }
+  },
+  "requested_paths": null
+ },
+ "request": {
+  "count": 1,
+  "prompt_cache_key": "attest:click:a88577291e3ee8c563ec8db0",
+  "prompt_tokens": 348263,
+  "completion_tokens": 100112,
+  "reasoning_tokens": 71732,
+  "cached_tokens": 348160,
+  "total_tokens": 448375,
+  "finish_reason": "stop",
+  "salvaged_truncated": false,
+  "duration_ms": 1429742,
+  "attempts": 1,
+  "response_model": "subq-savant-1.4"
+ },
+ "grounding": {
+  "input": 179,
+  "kept": 177,
+  "duplicates": 0,
+  "invalidDocPath": 0,
+  "missingDocQuote": 2,
+  "downgradedNoEvidence": 0,
+  "evidenceItems": 286,
+  "evidenceDropped": 2,
+  "looseMatches": 1
+ },
+ "deterministic": {
+  "brokenLinks": 0,
+  "ms": 3
+ },
+ "score": {
+  "truth_score": 0.9944,
+  "weighted_truth_score": 0.9888,
+  "coverage": 1,
+  "counts": {
+   "total": 177,
+   "supported": 176,
+   "contradicted": 1,
+   "unverifiable": 0,
+   "decided": 177,
+   "contradicted_critical": 0
+  },
+  "by_severity": {
+   "critical": {
+    "supported": 0,
+    "contradicted": 0
+   },
+   "major": {
+    "supported": 0,
+    "contradicted": 1
+   },
+   "minor": {
+    "supported": 176,
+    "contradicted": 0
+   }
+  },
+  "by_class": {
+   "behavior": {
+    "supported": 78,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "api": {
+    "supported": 77,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "config": {
+    "supported": 12,
+    "contradicted": 1,
+    "unverifiable": 0
+   },
+   "cli": {
+    "supported": 6,
+    "contradicted": 0,
+    "unverifiable": 0
+   },
+   "meta": {
+    "supported": 3,
+    "contradicted": 0,
+    "unverifiable": 0
+   }
+  },
+  "by_source": {
+   "model": 177
+  },
+  "ungrounded": 0
+ },
+ "claims": [
+  {
+   "id": "c0001",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 24,
+   "doc_line_end": 24,
+   "claim_quote": "eager parameter is a parameter handled before others",
+   "claim": "Eager parameters are handled before non-eager ones, in command-line order.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return not item.is_eager, idx",
+     "line_start": 195,
+     "line_end": 195,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0002",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 63,
+   "doc_line_end": 63,
+   "claim_quote": "The `expose_value` parameter prevents the pretty pointless `version`",
+   "claim": "expose_value prevents a parameter from being passed on to the command callback.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.expose_value:",
+     "line_start": 3400,
+     "line_end": 3400,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0003",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 77,
+   "doc_line_end": 78,
+   "claim_quote": "The callback runs after\ntype conversion. It is called for all sources, including prompts.",
+   "claim": "A parameter callback runs after type conversion, for every value source including prompts.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.type_cast_value(ctx, value)",
+     "line_start": 3189,
+     "line_end": 3189,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.callback(ctx, self, value)",
+     "line_start": 3204,
+     "line_end": 3204,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0004",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 186,
+   "doc_line_end": 188,
+   "claim_quote": "it's possible to provide a function used\nfor normalizing tokens. Tokens are option names, choice values, or command\nvalues.",
+   "claim": "A token normalization function can be supplied, normalizing option names, choice values and command values.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "token_normalize_func: t.Callable[[str], str] | None",
+     "line_start": 362,
+     "line_end": 362,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if ctx is not None and ctx.token_normalize_func is not None:",
+     "line_start": 400,
+     "line_end": 400,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0005",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 258,
+   "doc_line_end": 259,
+   "claim_quote": "a parser flag called\n`ignore_unknown_options`",
+   "claim": "ignore_unknown_options is a parser flag that collects unknown options into the leftover arguments instead of raising a parsing error.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "ignore_unknown_options: bool | None = None",
+     "line_start": 386,
+     "line_end": 386,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not ctx.ignore_unknown_options:",
+     "line_start": 1640,
+     "line_end": 1640,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0006",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 380,
+   "doc_line_end": 381,
+   "claim_quote": "use the context's {meth}`~click.Context.with_resource` method\nto enter the context manager and return the resource.",
+   "claim": "with_resource enters a context manager and returns the resource, which is cleaned up when the context ends.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self._exit_stack.enter_context(context_manager)",
+     "line_start": 690,
+     "line_end": 690,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0007",
+   "doc_path": "docs/advanced.md",
+   "doc_line_start": 419,
+   "doc_line_end": 420,
+   "claim_quote": "`Context.call_on_close` and context managers registered via `Context.with_resource`\nwill be closed when the CLI exits.",
+   "claim": "Context.call_on_close callbacks and context managers registered with Context.with_resource are closed when the CLI exits.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "with self.make_context(prog_name, args, **extra) as ctx:",
+     "line_start": 1997,
+     "line_end": 1997,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "exit_result = self._close_with_exception_info(exc_type, exc_value, tb)",
+     "line_start": 578,
+     "line_end": 578,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0008",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 49,
+   "doc_line_end": 50,
+   "claim_quote": "If no type is provided, the type of the default value is used if it is\nrecognized, otherwise {data}`STRING` is used.",
+   "claim": "Without an explicit type, an argument uses the type of its default if recognized, otherwise STRING.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "guessed = _guess_type(ty, default)",
+     "line_start": 1334,
+     "line_end": 1334,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if guessed is str or guessed is None:",
+     "line_start": 1343,
+     "line_end": 1343,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0009",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 57,
+   "doc_line_end": 58,
+   "claim_quote": "It is possible to make an argument required by setting\n`required=True`.",
+   "claim": "An argument can be made required with required=True.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.required and self.value_is_missing(value):",
+     "line_start": 3191,
+     "line_end": 3191,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0010",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 69,
+   "doc_line_end": 70,
+   "claim_quote": "The arguments are then packed as a tuple and passed to the\nfunction.",
+   "claim": "Values collected by a variadic argument are packed as a tuple and passed to the function.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "values[arg.name].append(tuple(buffer))",
+     "line_start": 1806,
+     "line_end": 1806,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0011",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 102,
+   "doc_line_end": 102,
+   "claim_quote": "After you pass the `--`, you may only pass arguments.",
+   "claim": "After the -- separator, only arguments are accepted.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if token == \"--\":",
+     "line_start": 1600,
+     "line_end": 1600,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "rest.extend(reversed(tokens))",
+     "line_start": 1602,
+     "line_end": 1602,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0012",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 124,
+   "doc_line_end": 125,
+   "claim_quote": "you can set\n`ignore_unknown_options` to `True` to avoid checking unknown options:",
+   "claim": "Setting ignore_unknown_options avoids checking unknown options.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not ctx.ignore_unknown_options:",
+     "line_start": 1640,
+     "line_end": 1640,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "rest.append(token)",
+     "line_start": 1650,
+     "line_end": 1650,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0013",
+   "doc_path": "docs/arguments.md",
+   "doc_line_start": 148,
+   "doc_line_end": 148,
+   "claim_quote": "Arguments can use environment variables.",
+   "claim": "Arguments can read values from environment variables.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "envvar: str | cabc.Sequence[str] | None",
+     "line_start": 2756,
+     "line_end": 2756,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if isinstance(self.envvar, str):",
+     "line_start": 3257,
+     "line_end": 3257,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0014",
+   "doc_path": "docs/click-concepts.md",
+   "doc_line_start": 27,
+   "doc_line_end": 28,
+   "claim_quote": "whereas a callback in Click is invoked after the\nvalue has been fully converted.",
+   "claim": "The callback is invoked after the value has been fully converted.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.type_cast_value(ctx, value)",
+     "line_start": 3189,
+     "line_end": 3189,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.callback(ctx, self, value)",
+     "line_start": 3204,
+     "line_end": 3204,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0015",
+   "doc_path": "docs/click-concepts.md",
+   "doc_line_start": 31,
+   "doc_line_end": 33,
+   "claim_quote": "if there is an option called `--foo`\nand an option called `--bar` and the user calls it as `--bar --foo`, then\nthe callback for `bar` will fire before the one for `foo`.",
+   "claim": "Callbacks fire in the order options were given on the command line.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "idx: float = invocation_order.index(item)",
+     "line_start": 191,
+     "line_end": 191,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return not item.is_eager, idx",
+     "line_start": 195,
+     "line_end": 195,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0016",
+   "doc_path": "docs/click-concepts.md",
+   "doc_line_start": 39,
+   "doc_line_end": 39,
+   "claim_quote": "evaluated before all non-eager parameters",
+   "claim": "Eager parameters are evaluated before non-eager parameters.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return not item.is_eager, idx",
+     "line_start": 195,
+     "line_end": 195,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0017",
+   "doc_path": "docs/click-concepts.md",
+   "doc_line_start": 61,
+   "doc_line_end": 61,
+   "claim_quote": "If a parameter is not defined on the command line, the callback will",
+   "claim": "A parameter not given on the command line still fires its callback.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "idx = float(\"inf\")",
+     "line_start": 193,
+     "line_end": 193,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.callback(ctx, self, value)",
+     "line_start": 3204,
+     "line_end": 3204,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0018",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 39,
+   "doc_line_end": 39,
+   "claim_quote": "By default the command is the function name with underscores replaced by dashes.",
+   "claim": "By default, a command name is the function name with underscores replaced by dashes.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "cmd_name = f.__name__.lower().replace(\"_\", \"-\")",
+     "line_start": 238,
+     "line_end": 238,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0019",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 57,
+   "doc_line_end": 57,
+   "claim_quote": "To mark a command as deprecated pass in `deprecated=True`",
+   "claim": "deprecated=True marks a command as deprecated.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "deprecated: bool | str = False,",
+     "line_start": 1084,
+     "line_end": 1084,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.deprecated:",
+     "line_start": 1269,
+     "line_end": 1269,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0020",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 77,
+   "doc_line_end": 78,
+   "claim_quote": "By default, invoking the group with no command shows the help page.",
+   "claim": "Invoking a group with no command shows the help page by default.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "no_args_is_help = not invoke_without_command",
+     "line_start": 2177,
+     "line_end": 2177,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "raise NoArgsIsHelpError(ctx)",
+     "line_start": 1387,
+     "line_end": 1387,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0021",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 136,
+   "doc_line_end": 137,
+   "claim_quote": "To change this, pass\n`invoke_without_command=True` to the group.",
+   "claim": "invoke_without_command=True lets the group run without a subcommand.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.invoke_without_command:",
+     "line_start": 2436,
+     "line_end": 2436,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0022",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 270,
+   "doc_line_end": 270,
+   "claim_quote": "Automatically built environment variables are supported for options only.",
+   "claim": "Automatically built environment variable names are only supported for options.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:",
+     "line_start": 4116,
+     "line_end": 4116,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0023",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 272,
+   "doc_line_end": 273,
+   "claim_quote": "Each command and parameter is then added as an\nuppercase underscore-separated variable.",
+   "claim": "Auto environment variable names combine the prefix, command name and parameter name in uppercase with underscores.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "envvar = f\"{ctx.auto_envvar_prefix}_{self.name.upper()}\"",
+     "line_start": 3980,
+     "line_end": 3980,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [
+    {
+     "path": "src/click/core.py",
+     "reason": "quote-not-found"
+    }
+   ],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0024",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 301,
+   "doc_line_end": 302,
+   "claim_quote": "subcommand called `run-server` taking an option called `host` and\nthe prefix is `WEB`, then the variable is `WEB_RUN_SERVER_HOST`.",
+   "claim": "For a subcommand run-server with option host under prefix WEB, the auto envvar is WEB_RUN_SERVER_HOST.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "auto_envvar_prefix = auto_envvar_prefix.replace(\"-\", \"_\")",
+     "line_start": 517,
+     "line_end": 517,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "envvar = f\"{ctx.auto_envvar_prefix}_{self.name.upper()}\"",
+     "line_start": 3980,
+     "line_end": 3980,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [
+    {
+     "path": "src/click/core.py",
+     "reason": "quote-not-found"
+    }
+   ],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0025",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 332,
+   "doc_line_end": 334,
+   "claim_quote": "it is possible to access the current context from\nanywhere within the same thread through the use of the\n{func}`get_current_context` function",
+   "claim": "The current context is accessible anywhere in the same thread through get_current_context.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/globals.py",
+     "kind": "source",
+     "quote": "_local = local()",
+     "line_start": 9,
+     "line_end": 9,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/globals.py",
+     "kind": "source",
+     "quote": "return t.cast(\"Context\", _local.stack[-1])",
+     "line_start": 36,
+     "line_end": 36,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0026",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 347,
+   "doc_line_end": 347,
+   "claim_quote": "It should be noted that this only works within the current thread.",
+   "claim": "The current context is thread-local, so other threads cannot refer to it.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/globals.py",
+     "kind": "source",
+     "quote": "_local = local()",
+     "line_start": 9,
+     "line_end": 9,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0027",
+   "doc_path": "docs/commands-and-groups.md",
+   "doc_line_start": 405,
+   "doc_line_end": 406,
+   "claim_quote": "It will return a member of the {class}`~click.core.ParameterSource`\nenum.",
+   "claim": "get_parameter_source returns a member of the ParameterSource enum.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "def get_parameter_source(self, name: str) -> ParameterSource | None:",
+     "line_start": 952,
+     "line_end": 952,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self._parameter_source.get(name)",
+     "line_start": 968,
+     "line_end": 968,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0028",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 18,
+   "doc_line_end": 18,
+   "claim_quote": "For a regular command, the callback is executed whenever the command runs.",
+   "claim": "For a regular command, the callback runs whenever the command runs.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return ctx.invoke(self.callback, **ctx.params)",
+     "line_start": 1852,
+     "line_end": 1852,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0029",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 58,
+   "doc_line_end": 59,
+   "claim_quote": "Each time a command is invoked, a new context is created and linked with the\nparent context.",
+   "claim": "Each command invocation creates a new context linked to the parent context.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return type(self)(command, info_name=command.name, parent=self)",
+     "line_start": 862,
+     "line_end": 862,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0030",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 141,
+   "doc_line_end": 141,
+   "claim_quote": "To implement this, pass `chain=True` when creating a group.",
+   "claim": "chain=True makes a group invoke multiple subcommands in one call.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_chain.py",
+     "kind": "test",
+     "quote": "@click.group(chain=True)",
+     "line_start": 16,
+     "line_end": 16,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0031",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 169,
+   "doc_line_end": 169,
+   "claim_quote": "It is not possible to nest groups below a chain group.",
+   "claim": "A group cannot be nested below a chain group.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not base_command.chain or not isinstance(cmd, Group):",
+     "line_start": 87,
+     "line_end": 87,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "raise RuntimeError(message)",
+     "line_start": 101,
+     "line_end": 101,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0032",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 172,
+   "doc_line_end": 173,
+   "claim_quote": "The {attr}`Context.invoked_subcommand` attribute will be `'*'` because the\n  parser doesn't know the full list of commands that will run yet.",
+   "claim": "In chain mode, Context.invoked_subcommand is '*' because the full command list is not known yet.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "ctx.invoked_subcommand = \"*\" if args else None",
+     "line_start": 2469,
+     "line_end": 2469,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0033",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 445,
+   "doc_line_end": 445,
+   "claim_quote": "the return value is generally the return value of the",
+   "claim": "A group generally returns the invoked subcommand's return value.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return _process_result(sub_ctx.command.invoke(sub_ctx))",
+     "line_start": 2461,
+     "line_end": 2461,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0034",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 449,
+   "doc_line_end": 449,
+   "claim_quote": "If a group is set up for chaining then the return value is a list",
+   "claim": "A chained group returns a list of all subcommand results.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "rv.append(sub_ctx.command.invoke(sub_ctx))",
+     "line_start": 2492,
+     "line_end": 2492,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return _process_result(rv)",
+     "line_start": 2493,
+     "line_end": 2493,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0035",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 451,
+   "doc_line_end": 452,
+   "claim_quote": "Return values of groups can be processed through a\n    {attr}`Group.result_callback`.",
+   "claim": "Group return values can be processed through Group.result_callback.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = ctx.invoke(self._result_callback, value, **ctx.params)",
+     "line_start": 2432,
+     "line_end": 2432,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0036",
+   "doc_path": "docs/commands.md",
+   "doc_line_start": 466,
+   "doc_line_end": 467,
+   "claim_quote": "the return value is ignored unless the\n  `standalone_mode` is disabled in which case it's bubbled through.",
+   "claim": "In standalone mode, Command.main ignores a command's return value unless standalone_mode is disabled.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not standalone_mode:",
+     "line_start": 1999,
+     "line_end": 1999,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return rv",
+     "line_start": 746,
+     "line_end": 746,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0037",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 33,
+   "doc_line_end": 34,
+   "claim_quote": "Whenever a Click command is executed, a {class}`Context` object is created\nwhich holds state for this particular invocation.",
+   "claim": "Executing a Click command creates a Context holding invocation state.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "with self.make_context(prog_name, args, **extra) as ctx:",
+     "line_start": 1997,
+     "line_end": 1997,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0038",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 39,
+   "doc_line_end": 39,
+   "claim_quote": "Context objects build a linked list until they hit the top one.",
+   "claim": "Contexts form a linked list, each linked to a parent.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "parent: Context | None",
+     "line_start": 346,
+     "line_end": 346,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.parent = parent",
+     "line_start": 393,
+     "line_end": 393,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0039",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 52,
+   "doc_line_end": 53,
+   "claim_quote": "When a Click command callback is executed, it's passed all the non-hidden\nparameters as keyword arguments.",
+   "claim": "A command callback receives all non-hidden parameters as keyword arguments.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return ctx.invoke(self.callback, **ctx.params)",
+     "line_start": 1852,
+     "line_end": 1852,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0040",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 60,
+   "doc_line_end": 61,
+   "claim_quote": "It accepts the callback as first argument and then invokes the\nfunction correctly.",
+   "claim": "Context.invoke accepts the callback as first argument and invokes it correctly.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return callback(*args, **kwargs)",
+     "line_start": 922,
+     "line_end": 922,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0041",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 164,
+   "doc_line_end": 164,
+   "claim_quote": "internally calls into {meth}`Context.find_object`",
+   "claim": "make_pass_decorator internally calls Context.find_object.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "obj = ctx.find_object(object_type)",
+     "line_start": 62,
+     "line_end": 62,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0042",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 194,
+   "doc_line_end": 195,
+   "claim_quote": "This behavior can also be enabled for\n{func}`make_pass_decorator` by passing `ensure=True`:",
+   "claim": "make_pass_decorator accepts ensure=True to create the object when missing.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "if ensure:",
+     "line_start": 77,
+     "line_end": 77,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.obj = rv = object_type()",
+     "line_start": 773,
+     "line_end": 773,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0043",
+   "doc_path": "docs/complex.md",
+   "doc_line_start": 227,
+   "doc_line_end": 228,
+   "claim_quote": "{class}`Group` subclass can implement a lazy loader by storing extra data such\nthat {meth}`Group.get_command` is responsible for running imports.",
+   "claim": "A custom Group subclass can implement lazy loading by overriding get_command to perform imports.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+     "line_start": 2382,
+     "line_end": 2382,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self.commands.get(cmd_name)",
+     "line_start": 2386,
+     "line_end": 2386,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0044",
+   "doc_path": "docs/contributing.md",
+   "doc_line_start": 14,
+   "doc_line_end": 14,
+   "claim_quote": "`tox r -e stress` runs stress tests for race conditions",
+   "claim": "tox -e stress runs stress tests for race conditions in Click's test runner.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "[tool.tox.env.stress]",
+     "line_start": 178,
+     "line_end": 178,
+     "match": "exact"
+    },
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "\"-m\", \"stress\",",
+     "line_start": 181,
+     "line_end": 181,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0045",
+   "doc_path": "docs/contributing.md",
+   "doc_line_start": 21,
+   "doc_line_end": 21,
+   "claim_quote": "`tox r -e random` runs tests in parallel in a random",
+   "claim": "tox -e random runs tests in parallel in random order to detect test pollution.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "[tool.tox.env.random]",
+     "line_start": 169,
+     "line_end": 169,
+     "match": "exact"
+    },
+    {
+     "path": "pyproject.toml",
+     "kind": "config",
+     "quote": "\"--numprocesses=auto\",",
+     "line_start": 173,
+     "line_end": 173,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0046",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 10,
+   "doc_line_end": 10,
+   "claim_quote": "For commands, the docstring of the function is automatically used if provided.",
+   "claim": "For commands, the function docstring is used as help when no help is given.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "attrs[\"help\"] = f.__doc__",
+     "line_start": 229,
+     "line_end": 229,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0047",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 34,
+   "doc_line_end": 34,
+   "claim_quote": "By default, it's the first sentence of the docstring.",
+   "claim": "A command's short help defaults to the first sentence of the docstring.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "text = _make_default_short_help(self.help, limit)",
+     "line_start": 1265,
+     "line_end": 1265,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0048",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 55,
+   "doc_line_end": 55,
+   "claim_quote": "The group help prints sub commands, options, epilog help, and arguments, and prints them together.",
+   "claim": "A group's help includes subcommands, options, epilog and arguments.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.format_arguments(ctx, formatter)",
+     "line_start": 1289,
+     "line_end": 1289,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.format_options(ctx, formatter)",
+     "line_start": 1290,
+     "line_end": 1290,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.format_epilog(ctx, formatter)",
+     "line_start": 1291,
+     "line_end": 1291,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0049",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 95,
+   "doc_line_end": 95,
+   "claim_quote": "The help epilog is printed at the end of the help",
+   "claim": "The epilog is printed at the end of the help page.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.format_options(ctx, formatter)\n        self.format_epilog(ctx, formatter)",
+     "line_start": 1290,
+     "line_end": 1291,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0050",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 121,
+   "doc_line_end": 121,
+   "claim_quote": "The section shows up as soon as one argument of the command has a `help`.",
+   "claim": "The Positional arguments help section appears once one argument has help text.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if any(arg.help is not None for arg in args):",
+     "line_start": 1332,
+     "line_end": 1332,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0051",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 121,
+   "doc_line_end": 122,
+   "claim_quote": "It then lists every argument, so it always matches the usage line.",
+   "claim": "The Positional arguments section lists every argument of the command.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "formatter.write_dl([arg.get_help_record(ctx) for arg in args])",
+     "line_start": 1334,
+     "line_end": 1334,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0052",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 174,
+   "doc_line_end": 174,
+   "claim_quote": "For single option boolean flags, the default remains hidden if the default value is `False`, even if show default is set to true.",
+   "claim": "For single boolean flags, a False default stays hidden even with show_default=True.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "elif self.is_bool_flag and not self.secondary_opts and not default_value:",
+     "line_start": 4027,
+     "line_end": 4027,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "loose",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0053",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 212,
+   "doc_line_end": 212,
+   "claim_quote": "Click's default wrapping ignores single new lines and rewraps the text based on the width of the terminal to a maximum of 80 characters by default",
+   "claim": "Help text is rewrapped to the terminal width with a maximum of 80 characters by default.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/formatting.py",
+     "kind": "source",
+     "quote": "max_width = 80",
+     "line_start": 144,
+     "line_end": 144,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/formatting.py",
+     "kind": "source",
+     "quote": "p.append((indent or 0, False, \" \".join(buf)))",
+     "line_start": 93,
+     "line_end": 93,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0054",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 236,
+   "doc_line_end": 236,
+   "claim_quote": "To change the rendering maximum width, pass `max_content_width` when calling the command.",
+   "claim": "max_content_width changes the maximum help rendering width.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "width=self.terminal_width, max_width=self.max_content_width",
+     "line_start": 660,
+     "line_end": 660,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0055",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 246,
+   "doc_line_end": 246,
+   "claim_quote": "This behavior can be escaped on a per-paragraph basis by adding a line with only `\\b`",
+   "claim": "A paragraph preceded by a line containing only \\b is not rewrapped.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/formatting.py",
+     "kind": "source",
+     "quote": "if buf[0].strip() == \"\\b\":",
+     "line_start": 90,
+     "line_end": 90,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/formatting.py",
+     "kind": "source",
+     "quote": "p.append((indent or 0, True, \"\\n\".join(buf[1:])))",
+     "line_start": 91,
+     "line_end": 91,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0056",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 274,
+   "doc_line_end": 274,
+   "claim_quote": "add the `\\f` escape marker to have Click truncate the help text after the marker.",
+   "claim": "A \\f marker truncates the help text after it.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "text = inspect.cleandoc(self.help).partition(\"\\f\")[0]",
+     "line_start": 1297,
+     "line_end": 1297,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0057",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 324,
+   "doc_line_end": 324,
+   "claim_quote": "The `[OPTIONS]` placeholder is always bracketed, since adding options is itself optional.",
+   "claim": "The [OPTIONS] usage placeholder is always bracketed.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "options_metavar: str | None = \"[OPTIONS]\"",
+     "line_start": 1080,
+     "line_end": 1080,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0058",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 331,
+   "doc_line_end": 331,
+   "claim_quote": "The default is `--help` but can be overridden by the context setting {attr}`~Context.help_option_names`.",
+   "claim": "The help option defaults to --help and is overridden by Context.help_option_names.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "help_option_names = [\"--help\"]",
+     "line_start": 484,
+     "line_end": 484,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0059",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 331,
+   "doc_line_end": 331,
+   "claim_quote": "an option reusing one of the help option names takes it over, and the default help parameter is dropped once all its names are taken.",
+   "claim": "A user option reusing a help option name takes it over, and the automatic help option is dropped when all its names are taken.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "all_names.pop(name, None)",
+     "line_start": 1212,
+     "line_end": 1212,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not help_option_names or not self.add_help_option:",
+     "line_start": 1230,
+     "line_end": 1230,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0060",
+   "doc_path": "docs/documentation.md",
+   "doc_line_start": 331,
+   "doc_line_end": 331,
+   "claim_quote": "A parameter merely named `help`, like `click.argument(\"help\")`, does not disable it: both keep working independently.",
+   "claim": "A parameter merely named help does not disable the automatic help option.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "_HELP_OPTION_STORAGE_NAME = \"_click_default_help\"",
+     "line_start": 62,
+     "line_end": 62,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_basic.py",
+     "kind": "test",
+     "quote": "([\"--help\"], [click.Argument([\"help\"])], [\"value\"], \"value\\n\"),",
+     "line_start": 35,
+     "line_end": 35,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0061",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 20,
+   "doc_line_end": 20,
+   "claim_quote": "Click's main error handling is happening in {meth}`Command.main`.",
+   "claim": "Command.main performs Click's main error handling.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "except ClickException as e:",
+     "line_start": 2035,
+     "line_end": 2035,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "except (EOFError, KeyboardInterrupt) as e:",
+     "line_start": 2027,
+     "line_end": 2027,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0062",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 34,
+   "doc_line_end": 34,
+   "claim_quote": "Print a blank line, then ``Aborted!`` to standard error, and exit with code ``1``",
+   "claim": "On Ctrl+C in standalone mode, Click prints a blank line and Aborted! to stderr and exits with code 1.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "echo(file=sys.stderr)",
+     "line_start": 2029,
+     "line_end": 2029,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "echo(_(\"Aborted!\"), file=sys.stderr)",
+     "line_start": 106,
+     "line_end": 106,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0063",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 60,
+   "doc_line_end": 61,
+   "claim_quote": "disable the standalone mode which will do two things: disable exception handling and disable the implicit {func}`sys.exit` at the end.",
+   "claim": "standalone_mode=False disables exception handling and the implicit sys.exit.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not standalone_mode:",
+     "line_start": 1999,
+     "line_end": 1999,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return e.exit_code",
+     "line_start": 2019,
+     "line_end": 2019,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return rv",
+     "line_start": 746,
+     "line_end": 746,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0064",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 92,
+   "doc_line_end": 92,
+   "claim_quote": "Click has two exception bases: {exc}`ClickException` which is raised for",
+   "claim": "Click has two exception bases: ClickException and Abort.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "class ClickException(Exception):",
+     "line_start": 35,
+     "line_end": 35,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "class Abort(RuntimeError):",
+     "line_start": 362,
+     "line_end": 362,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0065",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 97,
+   "doc_line_end": 97,
+   "claim_quote": "can render an error message to stderr or the given file object.",
+   "claim": "ClickException.show renders the error to stderr or a given file object.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "def show(self, file: t.IO[t.Any] | None = None) -> None:",
+     "line_start": 57,
+     "line_end": 57,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "file = get_text_stderr()",
+     "line_start": 59,
+     "line_end": 59,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0066",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 116,
+   "doc_line_end": 118,
+   "claim_quote": "Triggering the a help page intentionally (by passing in ``--help``)\nreturns exit code 0. If a help page is displayed due to incorrect user\ninput, the program returns exit code 2.",
+   "claim": "--help exits with code 0, but a help page shown for incorrect input exits with code 2.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "exit_code: t.ClassVar[int] = 2",
+     "line_start": 77,
+     "line_end": 77,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "raise NoArgsIsHelpError(ctx)",
+     "line_start": 1387,
+     "line_end": 1387,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0067",
+   "doc_path": "docs/exceptions.md",
+   "doc_line_start": 145,
+   "doc_line_end": 145,
+   "claim_quote": "since this is such a common error when first using a command, Click invokes the help page for the user.",
+   "claim": "When no subcommand is given, Click invokes the help page for the user.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/exceptions.py",
+     "kind": "source",
+     "quote": "echo(self.format_message(), file=file, err=True, color=self.ctx.color)",
+     "line_start": 339,
+     "line_end": 339,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0068",
+   "doc_path": "docs/faqs.md",
+   "doc_line_start": 39,
+   "doc_line_end": 39,
+   "claim_quote": "Calling that object runs the Click pipeline, and its argument is the list of command line arguments to parse, not the function's parameters.",
+   "claim": "Calling a Command object runs the Click pipeline and parses its argument as command-line arguments, not function parameters.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self.main(*args, **kwargs)",
+     "line_start": 2091,
+     "line_end": 2091,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "with self.make_context(prog_name, args, **extra) as ctx:",
+     "line_start": 1997,
+     "line_end": 1997,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0069",
+   "doc_path": "docs/faqs.md",
+   "doc_line_start": 55,
+   "doc_line_end": 55,
+   "claim_quote": "call it with a list of arguments and `standalone_mode=False` so it returns the result instead of exiting.",
+   "claim": "Calling a command from Python with standalone_mode=False returns the result instead of exiting.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if not standalone_mode:",
+     "line_start": 1999,
+     "line_end": 1999,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return rv",
+     "line_start": 746,
+     "line_end": 746,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0070",
+   "doc_path": "docs/faqs.md",
+   "doc_line_start": 95,
+   "doc_line_end": 95,
+   "claim_quote": "pass windows_expand_args=False when calling the CLI.",
+   "claim": "windows_expand_args=False disables Windows argument expansion.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "windows_expand_args: bool = True,",
+     "line_start": 1927,
+     "line_end": 1927,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if os.name == \"nt\" and windows_expand_args:",
+     "line_start": 1975,
+     "line_end": 1975,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0071",
+   "doc_path": "docs/faqs.md",
+   "doc_line_start": 198,
+   "doc_line_end": 198,
+   "claim_quote": "{func}`~click.prompt` reads that line with the built-in {func}`input`, and Click passes the whole prompt text to it as-is.",
+   "claim": "prompt reads a line with the built-in input and passes the whole prompt text to it.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "visible_prompt_func: t.Callable[[str], str] = input",
+     "line_start": 34,
+     "line_end": 34,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "return func(text)",
+     "line_start": 104,
+     "line_end": 104,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0072",
+   "doc_path": "docs/faqs.md",
+   "doc_line_start": 264,
+   "doc_line_end": 264,
+   "claim_quote": "each returns a single item that is the incomplete value itself, tagged `file` (or `dir` for a `Path` restricted to directories).",
+   "claim": "Path and File completion return a single item for the incomplete value, tagged file or dir.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return [CompletionItem(incomplete, type=type)]",
+     "line_start": 1222,
+     "line_end": 1222,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "type = \"dir\" if self.dir_okay and not self.file_okay else \"file\"",
+     "line_start": 1221,
+     "line_end": 1221,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0073",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 17,
+   "doc_line_end": 17,
+   "claim_quote": "Support for `-` to mean a special file that refers to stdin when used for reading, and stdout when used for writing.",
+   "claim": "The File type supports - meaning stdin when reading and stdout when writing.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "if os.fsdecode(filename) == \"-\":",
+     "line_start": 386,
+     "line_end": 386,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "return get_text_stdin(encoding=encoding, errors=errors), False",
+     "line_start": 393,
+     "line_end": 393,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "return get_text_stdout(encoding=encoding, errors=errors), False",
+     "line_start": 390,
+     "line_end": 390,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0074",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 56,
+   "doc_line_end": 56,
+   "claim_quote": "The `exists` argument will verify whether the path exists.",
+   "claim": "Path(exists=True) verifies that the path exists.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if not self.exists:",
+     "line_start": 1150,
+     "line_end": 1150,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "st = os.stat(rv)",
+     "line_start": 1148,
+     "line_end": 1148,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0075",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 57,
+   "doc_line_end": 57,
+   "claim_quote": "`readable`, `writable`, and `executable` can perform permission checks.",
+   "claim": "Path can perform readable, writable and executable permission checks.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if self.readable and not os.access(rv, os.R_OK):",
+     "line_start": 1177,
+     "line_end": 1177,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if self.writable and not os.access(rv, os.W_OK):",
+     "line_start": 1186,
+     "line_end": 1186,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if self.executable and not os.access(value, os.X_OK):",
+     "line_start": 1195,
+     "line_end": 1195,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0076",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 58,
+   "doc_line_end": 58,
+   "claim_quote": "`file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+   "claim": "Path file_okay and dir_okay control whether files and directories are accepted.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if not self.file_okay and stat.S_ISREG(st.st_mode):",
+     "line_start": 1160,
+     "line_end": 1160,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if not self.dir_okay and stat.S_ISDIR(st.st_mode):",
+     "line_start": 1168,
+     "line_end": 1168,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0077",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 91,
+   "doc_line_end": 92,
+   "claim_quote": "Files opened for\nwriting will only be open on the first IO operation.",
+   "claim": "Files opened for writing are only opened on first IO.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "elif \"w\" in self.mode:",
+     "line_start": 951,
+     "line_end": 951,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "if self._f is not None:",
+     "line_start": 144,
+     "line_end": 144,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0078",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 97,
+   "doc_line_end": 97,
+   "claim_quote": "A failure at first IO operation will happen by raising an {exc}`FileError`.",
+   "claim": "A lazy file raises FileError on failure at first IO.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "raise FileError(self.name, hint=e.strerror) from e",
+     "line_start": 162,
+     "line_end": 162,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0079",
+   "doc_path": "docs/handling-files.md",
+   "doc_line_start": 106,
+   "doc_line_end": 107,
+   "claim_quote": "In atomic mode, all writes go into a separate\nfile in the same folder, and upon completion, the file will be moved over to the original location.",
+   "claim": "Atomic mode writes to a temporary file in the same folder and moves it over the original on completion.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "af = _AtomicFile(f, tmp_filename, os.path.realpath(filename))",
+     "line_start": 451,
+     "line_end": 451,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "os.replace(self._tmp_filename, self._real_filename)",
+     "line_start": 470,
+     "line_end": 470,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0080",
+   "doc_path": "docs/option-decorators.md",
+   "doc_line_start": 37,
+   "doc_line_end": 38,
+   "claim_quote": "this can also be\nreplaced with the {func}`password_option` decorator:",
+   "claim": "The password_option decorator replaces the manual hidden/confirmed prompt combination.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "kwargs.setdefault(\"prompt\", True)",
+     "line_start": 411,
+     "line_end": 411,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "kwargs.setdefault(\"confirmation_prompt\", True)",
+     "line_start": 412,
+     "line_end": 412,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "kwargs.setdefault(\"hide_input\", True)",
+     "line_start": 413,
+     "line_end": 413,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0081",
+   "doc_path": "docs/option-decorators.md",
+   "doc_line_start": 73,
+   "doc_line_end": 74,
+   "claim_quote": "this can also be\nreplaced with the :func:`confirmation_option` decorator:",
+   "claim": "The confirmation_option decorator replaces the manual --yes flag and prompt combination.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "param_decls = (\"--yes\",)",
+     "line_start": 390,
+     "line_end": 390,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "if not value:",
+     "line_start": 386,
+     "line_end": 386,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0082",
+   "doc_path": "docs/option-decorators.md",
+   "doc_line_start": 86,
+   "doc_line_end": 86,
+   "claim_quote": "{func}`version_option` adds a `--version` option which immediately prints the version number and exits the program.",
+   "claim": "version_option adds a --version option that prints the version and exits.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "param_decls = (\"--version\",)",
+     "line_start": 545,
+     "line_end": 545,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "ctx.exit()",
+     "line_start": 542,
+     "line_end": 542,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0083",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 45,
+   "doc_line_end": 46,
+   "claim_quote": "However, if the decorated function argument name is not passed in, then Click\nwill try to infer it.",
+   "claim": "If no function argument name is given, Click infers it from the option declarations.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "possible_names.sort(key=lambda x: -len(x[0]))",
+     "line_start": 3883,
+     "line_end": 3883,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "name = possible_names[0][1].replace(\"-\", \"_\").lower()",
+     "line_start": 3884,
+     "line_end": 3884,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0084",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 100,
+   "doc_line_end": 102,
+   "claim_quote": "By default, it's assumed\nthat the decorated function argument is not required and the expected type is\n`str`.",
+   "claim": "By default an option is not required and has STRING type.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "required: bool = False,",
+     "line_start": 2780,
+     "line_end": 2780,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if guessed is str or guessed is None:",
+     "line_start": 1343,
+     "line_end": 1343,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0085",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 102,
+   "doc_line_end": 103,
+   "claim_quote": "If the decorated function takes a positional argument but the option is\nnot passed with the command, then `None` is passed.",
+   "claim": "An option not passed on the command line delivers None to the function.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "ctx.params[name] = None",
+     "line_start": 1434,
+     "line_end": 1434,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0086",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 129,
+   "doc_line_end": 130,
+   "claim_quote": "Instead of setting the `type`, you may set a default and Click will try to infer\nthe type.",
+   "claim": "A default value lets Click infer the option type.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "guessed = _guess_type(ty, default)",
+     "line_start": 1334,
+     "line_end": 1334,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0087",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 147,
+   "doc_line_end": 148,
+   "claim_quote": "Note you may pass in\nany positive integer, but not -1.",
+   "claim": "nargs accepts any positive integer but not -1 for options.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "nargs=-1 is not supported for options.",
+     "line_start": 3751,
+     "line_end": 3751,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0088",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 148,
+   "doc_line_end": 149,
+   "claim_quote": "The values are passed to the decorated\nfunction as a tuple.",
+   "claim": "Option values are passed to the decorated function as a tuple.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return tuple(self.type(x, self, ctx) for x in value)",
+     "line_start": 3142,
+     "line_end": 3142,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0089",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 173,
+   "doc_line_end": 174,
+   "claim_quote": "By setting `nargs` to a specific number, each item in\nthe resulting tuple is of the same type.",
+   "claim": "With nargs set to a number, every item of the resulting tuple has the same type.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return tuple(self.type(x, self, ctx) for x in value)",
+     "line_start": 3142,
+     "line_end": 3142,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0090",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 195,
+   "doc_line_end": 197,
+   "claim_quote": "By using a tuple literal as the `type`, `nargs` gets automatically set to the\nlength of the tuple and the {class}`click.Tuple` type is automatically\nused.",
+   "claim": "A tuple literal as type sets nargs to its length and uses the Tuple type.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "nargs = self.type.arity",
+     "line_start": 2813,
+     "line_end": 2813,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return Tuple(guessed)",
+     "line_start": 1338,
+     "line_end": 1338,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0091",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 215,
+   "doc_line_end": 216,
+   "claim_quote": "Setting a string\nas `default` will be interpreted as a list of characters.",
+   "claim": "Setting a string as the default of a multiple option is interpreted as a list of characters.",
+   "class": "config",
+   "verdict": "contradicted",
+   "original_verdict": "contradicted",
+   "downgraded": null,
+   "severity": "major",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_options.py",
+     "kind": "test",
+     "quote": "\"Error: Invalid value for '-a': Value must be an iterable.\"",
+     "line_start": 394,
+     "line_end": 394,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0092",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 235,
+   "doc_line_end": 235,
+   "claim_quote": "Short options made of a single character can be combined into one argument: `-abc` is equivalent to `-a -b -c`.",
+   "claim": "Short single-character options can be stacked, so -abc equals -a -b -c.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_options.py",
+     "kind": "test",
+     "quote": "([\"-ab\"], (True, True, None)),",
+     "line_start": 283,
+     "line_end": 283,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0093",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 272,
+   "doc_line_end": 272,
+   "claim_quote": "Multi-character short option names are not supported.",
+   "claim": "Multi-character short option names are not supported; -dbg is parsed as a bundle of -d, -b, -g.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "prefix = token[0]",
+     "line_start": 1653,
+     "line_end": 1653,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "chars = token[1:]",
+     "line_start": 1654,
+     "line_end": 1654,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0094",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 277,
+   "doc_line_end": 278,
+   "claim_quote": "If the option is not\npassed on the command line, then the count is 0.",
+   "claim": "An option not passed on the command line counts as 0 with count=True.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if count and self.default is UNSET:",
+     "line_start": 3611,
+     "line_end": 3611,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.default = 0",
+     "line_start": 3612,
+     "line_end": 3612,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0095",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 325,
+   "doc_line_end": 325,
+   "claim_quote": "will automatically set `is_flag=True`.",
+   "claim": "Declaring an on/off flag pair automatically sets is_flag=True.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if self.secondary_opts:",
+     "line_start": 3666,
+     "line_end": 3666,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return True, needs_value",
+     "line_start": 3661,
+     "line_end": 3661,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0096",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 355,
+   "doc_line_end": 356,
+   "claim_quote": "If a forward slash (`/`) is contained in your option name already, you can split\nthe parameters using `;`.",
+   "claim": "If the option name contains a slash, semicolons separate the parameter declarations.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "split_char = \";\" if decl[:1] == \"/\" else \"/\"",
+     "line_start": 3861,
+     "line_end": 3861,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0097",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 394,
+   "doc_line_end": 394,
+   "claim_quote": "To have a flag pass a value to the decorated function set `flag_value`.",
+   "claim": "Setting flag_value makes an option a flag automatically.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if flag_value is not UNSET:",
+     "line_start": 3660,
+     "line_end": 3660,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return True, needs_value",
+     "line_start": 3661,
+     "line_end": 3661,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0098",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 423,
+   "doc_line_end": 426,
+   "claim_quote": "if a\nflag has a non-boolean `flag_value` (like a string or a\nclass), then `default=True` is interpreted as *the\nflag should be activated by default*.",
+   "claim": "For a non-boolean flag_value, default=True means the flag is activated by default and resolves to flag_value.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if value is True and self.is_flag and not self.is_bool_flag:",
+     "line_start": 3733,
+     "line_end": 3733,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self.flag_activation_value",
+     "line_start": 3737,
+     "line_end": 3737,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0099",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 620,
+   "doc_line_end": 620,
+   "claim_quote": "The first source that produces a value wins.",
+   "claim": "For an option, the first value source that produces a value wins.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value: t.Any = opts.get(self.name, UNSET)",
+     "line_start": 3058,
+     "line_end": 3058,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "envvar_value = self.value_from_envvar(ctx)",
+     "line_start": 3069,
+     "line_end": 3069,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "default_map_value = ctx.lookup_default(self.name)",
+     "line_start": 3075,
+     "line_end": 3075,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0100",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 621,
+   "doc_line_end": 621,
+   "claim_quote": "`default_map` entries set to `Sentinel.UNSET` are skipped",
+   "claim": "default_map entries set to Sentinel.UNSET are skipped and fall through to the next source.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "and self.default_map[name] is not UNSET",
+     "line_start": 787,
+     "line_end": 787,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0101",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 663,
+   "doc_line_end": 663,
+   "claim_quote": "If a list is passed to `envvar`, the first environment variable found is picked.",
+   "claim": "When a list of environment variable names is given, the first one found is used.",
+   "class": "config",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "for envvar in self.envvar:",
+     "line_start": 3263,
+     "line_end": 3263,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "rv = os.environ.get(envvar)",
+     "line_start": 3264,
+     "line_end": 3264,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0102",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 699,
+   "doc_line_end": 699,
+   "claim_quote": "Values are case-insensitive, so the `True`, `TRUE`, `tRuE` strings are all",
+   "claim": "Environment variable values for flags are case-insensitive.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return BoolParamType.bool_states.get(value.strip().lower())",
+     "line_start": 839,
+     "line_end": 839,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_options.py",
+     "kind": "test",
+     "quote": "(\"SHOUT\", \"TruE\", True),",
+     "line_start": 608,
+     "line_end": 608,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0103",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 724,
+   "doc_line_end": 725,
+   "claim_quote": "Click will invoke the {meth}`ParamType.split_envvar_value` method to\nperform the splitting.",
+   "claim": "For multiple or nargs values, the type's split_envvar_value performs the splitting.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self.type.split_envvar_value(rv)",
+     "line_start": 3286,
+     "line_end": 3286,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0104",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 727,
+   "doc_line_end": 727,
+   "claim_quote": "The default implementation for all types is to split on whitespace.",
+   "claim": "ParamType.split_envvar_value splits on whitespace by default.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "envvar_list_splitter: t.ClassVar[str | None] = None",
+     "line_start": 106,
+     "line_end": 106,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return (rv or \"\").split(self.envvar_list_splitter)",
+     "line_start": 213,
+     "line_end": 213,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0105",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 729,
+   "doc_line_end": 729,
+   "claim_quote": "which both split according to the operating system's path splitting rules.",
+   "claim": "File and Path split environment values with the OS path separator.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "envvar_list_splitter: t.ClassVar[str] = os.path.pathsep",
+     "line_start": 917,
+     "line_end": 917,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0106",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 754,
+   "doc_line_end": 755,
+   "claim_quote": "Click can deal with prefix characters besides `-` for options, including `/` and\n`+`, as well as others.",
+   "claim": "Options can use prefix characters other than -, including / and +.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "opt_prefixes: set[str] = {\"-\", \"--\"}",
+     "line_start": 1459,
+     "line_end": 1459,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "opt_prefixes.add(prefix[0])",
+     "line_start": 1516,
+     "line_end": 1516,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0107",
+   "doc_path": "docs/options.md",
+   "doc_line_start": 783,
+   "doc_line_end": 785,
+   "claim_quote": "Setting `is_flag=False, flag_value=value` tells Click that the option\ncan still be passed a value, but if only the flag is given, the\nvalue will be `flag_value`.",
+   "claim": "is_flag=False with flag_value lets the option accept a value but use flag_value when only the flag is given.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "needs_value = flag_value is not UNSET or self.default is UNSET",
+     "line_start": 3673,
+     "line_end": 3673,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = self.flag_activation_value",
+     "line_start": 4197,
+     "line_end": 4197,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0108",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 60,
+   "doc_line_end": 60,
+   "claim_quote": "Any iterable may be passed to {class}`Choice`.",
+   "claim": "Choice accepts any iterable.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "self.choices = tuple(choices)",
+     "line_start": 360,
+     "line_end": 360,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0109",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 60,
+   "doc_line_end": 61,
+   "claim_quote": "If an `Enum` is passed, the names of the enum members will be used as\nvalid choices.",
+   "claim": "For an Enum passed to Choice, the member names are valid choices.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)",
+     "line_start": 398,
+     "line_end": 398,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0110",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 86,
+   "doc_line_end": 86,
+   "claim_quote": "If `min` or `max` is omitted, that side is *unbounded*.",
+   "claim": "An omitted min or max leaves that side of a range unbounded.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "lt_min: bool = min is not None and (",
+     "line_start": 645,
+     "line_end": 645,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "gt_max: bool = max is not None and (",
+     "line_start": 648,
+     "line_end": 648,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0111",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 90,
+   "doc_line_end": 90,
+   "claim_quote": "If `clamp` mode is enabled, a value that is outside the range is set to the boundary instead of failing.",
+   "claim": "With clamp enabled, an out-of-range value is set to the boundary instead of failing.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "if self.clamp:",
+     "line_start": 652,
+     "line_end": 652,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return self._clamp(min, 1, self.min_open)",
+     "line_start": 654,
+     "line_end": 654,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0112",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 91,
+   "doc_line_end": 92,
+   "claim_quote": "When using {class}`FloatRange`, `clamp`\ncan only be enabled if both bounds are *closed* (the default).",
+   "claim": "FloatRange only allows clamp when both bounds are closed.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "raise TypeError(\"Clamping is not supported for open bounds.\")",
+     "line_start": 778,
+     "line_end": 778,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0113",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 123,
+   "doc_line_end": 124,
+   "claim_quote": "A parameter that accepts UUID values. This is not automatically guessed but represented as\n  {class}`uuid.UUID`.",
+   "claim": "UUID accepts UUID values, is not automatically guessed, and converts to uuid.UUID.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()",
+     "line_start": 1401,
+     "line_end": 1401,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_types/test_convert_type.py",
+     "kind": "test",
+     "quote": "(uuid.UUID(int=0), click.STRING),",
+     "line_start": 67,
+     "line_end": 67,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0114",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 180,
+   "doc_line_end": 181,
+   "claim_quote": "A `list` or `tuple` gives the type of its **first item only**, so `[1, \"git\"]` gives\n{data}`INT` and the second item is converted with it.",
+   "claim": "A list or tuple default gives the type of its first item only.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "item = default[0]",
+     "line_start": 1306,
+     "line_end": 1306,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return type(item)",
+     "line_start": 1314,
+     "line_end": 1314,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0115",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 184,
+   "doc_line_end": 185,
+   "claim_quote": "A `set`, a `frozenset`, a `dict`, and a type Click ships but does not guess, such as\n{class}`uuid.UUID`, all land in the last group.",
+   "claim": "Sets, frozensets, dicts, and unguessed shipped types like uuid.UUID fall back to STRING.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "tests/test_types/test_convert_type.py",
+     "kind": "test",
+     "quote": "({1, 2}, click.STRING),",
+     "line_start": 64,
+     "line_end": 64,
+     "match": "exact"
+    },
+    {
+     "path": "tests/test_types/test_convert_type.py",
+     "kind": "test",
+     "quote": "(uuid.UUID(int=0), click.STRING),",
+     "line_start": 67,
+     "line_end": 67,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0116",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 210,
+   "doc_line_end": 210,
+   "claim_quote": "To implement a custom type, you need to subclass the {class}`ParamType` class.",
+   "claim": "A custom type is implemented by subclassing ParamType.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):",
+     "line_start": 65,
+     "line_end": 65,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0117",
+   "doc_path": "docs/parameter-types.md",
+   "doc_line_start": 246,
+   "doc_line_end": 246,
+   "claim_quote": "conversion fails. The `param` and `ctx` arguments may be `None` in some cases such as prompts.",
+   "claim": "ParamType.fail accepts None for param and ctx, as happens with prompts.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "param: Parameter | None = None,",
+     "line_start": 147,
+     "line_end": 147,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "ctx: Context | None = None,",
+     "line_start": 148,
+     "line_end": 148,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0118",
+   "doc_path": "docs/parameters.md",
+   "doc_line_start": 8,
+   "doc_line_end": 8,
+   "claim_quote": "Click supports only two principle types of parameters for scripts (by design): options and arguments.",
+   "claim": "Click supports only two principal parameter kinds for scripts: options and arguments.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "class Option(Parameter):",
+     "line_start": 3453,
+     "line_end": 3453,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "class Argument(Parameter):",
+     "line_start": 4244,
+     "line_end": 4244,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0119",
+   "doc_path": "docs/parameters.md",
+   "doc_line_start": 40,
+   "doc_line_end": 40,
+   "claim_quote": "the ones that set a boolean flag to false.",
+   "claim": "secondary_opts are the spellings that set a boolean flag to false.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "secondary_opts.append(second.lstrip())",
+     "line_start": 3870,
+     "line_end": 3870,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0120",
+   "doc_path": "docs/parameters.md",
+   "doc_line_start": 73,
+   "doc_line_end": 73,
+   "claim_quote": "Click derives an option's `name` from the declaration with the longest prefix, so it picks `--gluten-free` over `-g`.",
+   "claim": "An option's name comes from the declaration with the longest prefix, lowercased with dashes replaced by underscores.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "possible_names.sort(key=lambda x: -len(x[0]))",
+     "line_start": 3883,
+     "line_end": 3883,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "name = possible_names[0][1].replace(\"-\", \"_\").lower()",
+     "line_start": 3884,
+     "line_end": 3884,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0121",
+   "doc_path": "docs/parameters.md",
+   "doc_line_start": 75,
+   "doc_line_end": 75,
+   "claim_quote": "The `spec` is the name in upper case.",
+   "claim": "An argument's spec is its name in upper case.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "return self.name.upper()",
+     "line_start": 4292,
+     "line_end": 4292,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0122",
+   "doc_path": "docs/prompts.md",
+   "doc_line_start": 80,
+   "doc_line_end": 80,
+   "claim_quote": "Additionally, the type will be determined automatically if a default value is provided.",
+   "claim": "The prompt type is determined automatically from a supplied default.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "value_proc = convert_type(type, default)",
+     "line_start": 248,
+     "line_end": 248,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0123",
+   "doc_path": "docs/prompts.md",
+   "doc_line_start": 89,
+   "doc_line_end": 90,
+   "claim_quote": "then setting `prompt_required=False` tells Click to only show the prompt if the\noption's flag is given, instead of if the option is not provided at all.",
+   "claim": "prompt_required=False only prompts when the option flag is given without a value.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "needs_value = self.prompt is not None and not self.prompt_required",
+     "line_start": 3656,
+     "line_end": 3656,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "and (self.required or self.prompt_required)",
+     "line_start": 4221,
+     "line_end": 4221,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0124",
+   "doc_path": "docs/prompts.md",
+   "doc_line_start": 112,
+   "doc_line_end": 113,
+   "claim_quote": "By default, it returns the result of the prompt as a boolean value",
+   "claim": "confirm returns the prompt result as a boolean by default.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "rv = True",
+     "line_start": 334,
+     "line_end": 334,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "rv = False",
+     "line_start": 336,
+     "line_end": 336,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0125",
+   "doc_path": "docs/prompts.md",
+   "doc_line_start": 120,
+   "doc_line_end": 121,
+   "claim_quote": "There is also the option to make the function automatically abort the execution of the program if it does not return `True`",
+   "claim": "confirm(abort=True) aborts the program when the answer is negative.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "if abort and not rv:",
+     "line_start": 343,
+     "line_end": 343,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "raise Abort()",
+     "line_start": 245,
+     "line_end": 245,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0126",
+   "doc_path": "docs/prompts.md",
+   "doc_line_start": 134,
+   "doc_line_end": 134,
+   "claim_quote": "you can do so by supplying a callable as the default value.",
+   "claim": "A callable default is used to compute the default value.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if call and callable(value):",
+     "line_start": 817,
+     "line_end": 817,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "value = value()",
+     "line_start": 3020,
+     "line_end": 3020,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0127",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 41,
+   "doc_line_end": 41,
+   "claim_quote": "there is a non-decorator interface for advanced use",
+   "claim": "There is a non-decorator interface for advanced use cases.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "cmd = cls(name=cmd_name, callback=f, params=params, **attrs)",
+     "line_start": 244,
+     "line_end": 244,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0128",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 44,
+   "doc_line_end": 44,
+   "claim_quote": "A function becomes a Click command line tool by decorating it through {func}`command`.",
+   "claim": "The command decorator turns a function into a Click command-line tool.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "cmd = cls(name=cmd_name, callback=f, params=params, **attrs)",
+     "line_start": 244,
+     "line_end": 244,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0129",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 79,
+   "doc_line_end": 79,
+   "claim_quote": "applies some error correction in case the terminal is misconfigured",
+   "claim": "echo applies error correction to misconfigured terminals instead of raising UnicodeError.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_compat.py",
+     "kind": "source",
+     "quote": "errors = \"replace\"",
+     "line_start": 32,
+     "line_end": 32,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0130",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 82,
+   "doc_line_end": 83,
+   "claim_quote": "It will automatically remove styles if the output stream is a file.",
+   "claim": "echo removes ANSI styles when the output stream is a file.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "elif should_strip_ansi(file, resolve_color_default(color)):",
+     "line_start": 325,
+     "line_end": 325,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "out = strip_ansi(out)",
+     "line_start": 326,
+     "line_end": 326,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0131",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 89,
+   "doc_line_end": 89,
+   "claim_quote": "Commands can be attached to other commands of type {class}`Group`.",
+   "claim": "Commands can be attached to commands of type Group.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "class Group(Command):",
+     "line_start": 2094,
+     "line_end": 2094,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "def add_command(self, cmd: Command, name: str | None = None) -> None:",
+     "line_start": 2226,
+     "line_end": 2226,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0132",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 110,
+   "doc_line_end": 111,
+   "claim_quote": "the {func}`group` decorator works like the {func}`command` decorator, but creates a {class}`Group` object instead",
+   "claim": "The group decorator works like command but creates a Group.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "cls = t.cast(\"type[GrpType]\", Group)",
+     "line_start": 302,
+     "line_end": 302,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "return command(name, cls, **attrs)",
+     "line_start": 307,
+     "line_end": 307,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0133",
+   "doc_path": "docs/quickstart.md",
+   "doc_line_start": 139,
+   "doc_line_end": 140,
+   "claim_quote": "commands can be decorated with the plain `@command()` decorator and registered with a group later with `group.add_command()`.",
+   "claim": "A command can be registered with a group later through group.add_command().",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "self.commands[name] = cmd",
+     "line_start": 2234,
+     "line_end": 2234,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0134",
+   "doc_path": "docs/shell-completion.md",
+   "doc_line_start": 8,
+   "doc_line_end": 8,
+   "claim_quote": "Click provides tab completion support for Bash (version 4.4 and up), Zsh, Fish, and PowerShell.",
+   "claim": "Shell completion supports Bash 4.4+, Zsh, Fish and PowerShell.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "\"bash\": BashComplete,",
+     "line_start": 551,
+     "line_end": 551,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "\"powershell\": PowerShellComplete,",
+     "line_start": 553,
+     "line_end": 553,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "if major < \"4\" or major == \"4\" and minor < \"4\":",
+     "line_start": 413,
+     "line_end": 413,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0135",
+   "doc_path": "docs/shell-completion.md",
+   "doc_line_start": 11,
+   "doc_line_end": 11,
+   "claim_quote": "Shell completion suggests command names, option names, and values for choice, file, and path parameter types.",
+   "claim": "Completion suggests command names, option names, and choice/file/path values.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]",
+     "line_start": 490,
+     "line_end": 490,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "return [CompletionItem(incomplete, type=\"file\")]",
+     "line_start": 1014,
+     "line_end": 1014,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0136",
+   "doc_path": "docs/shell-completion.md",
+   "doc_line_start": 11,
+   "doc_line_end": 12,
+   "claim_quote": "Options are only listed if at least a dash has been entered. Hidden commands and options are not shown.",
+   "claim": "Options are only completed after a dash, and hidden commands/options are omitted.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if incomplete and not incomplete[0].isalnum():",
+     "line_start": 1870,
+     "line_end": 1870,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "or param.hidden",
+     "line_start": 1874,
+     "line_end": 1874,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0137",
+   "doc_path": "docs/shell-completion.md",
+   "doc_line_start": 28,
+   "doc_line_end": 29,
+   "claim_quote": "Click will output it when called with `_{FOO_BAR}_COMPLETE` set to\n`{shell}_source`.",
+   "claim": "Calling the program with the completion env var set to {shell}_source outputs the completion script.",
+   "class": "cli",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "if instruction == \"source\":",
+     "line_start": 47,
+     "line_end": 47,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "echo(comp.source().encode(), nl=False)",
+     "line_start": 48,
+     "line_end": 48,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0138",
+   "doc_path": "docs/shell-completion.md",
+   "doc_line_start": 32,
+   "doc_line_end": 32,
+   "claim_quote": "The built-in shells are `bash`, `zsh`, `fish`, and `powershell`.",
+   "claim": "The built-in shells are bash, zsh, fish and powershell.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "_available_shells: t.Final[dict[str, type[ShellComplete]]] = {",
+     "line_start": 550,
+     "line_end": 550,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/shell_completion.py",
+     "kind": "source",
+     "quote": "\"fish\": FishComplete,",
+     "line_start": 552,
+     "line_end": 552,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0139",
+   "doc_path": "docs/standalone-apps-nuitka.md",
+   "doc_line_start": 178,
+   "doc_line_end": 179,
+   "claim_quote": "{func}`click.version_option` reads the version from the package metadata with {mod}`importlib.metadata`.",
+   "claim": "version_option reads the version from package metadata via importlib.metadata.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "import importlib.metadata",
+     "line_start": 507,
+     "line_end": 507,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "version = importlib.metadata.version(package_name)",
+     "line_start": 510,
+     "line_end": 510,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0140",
+   "doc_path": "docs/standalone-apps-nuitka.md",
+   "doc_line_start": 180,
+   "doc_line_end": 181,
+   "claim_quote": "so the option raises\n``RuntimeError: 'hello_cli' is not installed.``",
+   "claim": "Without package metadata, version_option raises RuntimeError saying the package is not installed.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/decorators.py",
+     "kind": "source",
+     "quote": "f\"{package_name!r} is not installed. Try passing\"",
+     "line_start": 529,
+     "line_end": 529,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0141",
+   "doc_path": "docs/support-multiple-versions.md",
+   "doc_line_start": 26,
+   "doc_line_end": 26,
+   "claim_quote": "several methods of `ParamType` now have a `ctx: click.Context`",
+   "claim": "Since 8.2, several ParamType methods take a ctx argument.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "def get_metavar(self, param: Parameter, ctx: Context) -> str | None:",
+     "line_start": 169,
+     "line_end": 169,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/types.py",
+     "kind": "source",
+     "quote": "def get_missing_message(self, param: Parameter, ctx: Context | None) -> str | None:",
+     "line_start": 172,
+     "line_end": 172,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0142",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 27,
+   "doc_line_end": 27,
+   "claim_quote": "used to invoke commands as command line scripts.",
+   "claim": "CliRunner is used to invoke commands as command-line scripts.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "return_value = cli.main(",
+     "line_start": 725,
+     "line_end": 725,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0143",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 92,
+   "doc_line_end": 93,
+   "claim_quote": "Additional keyword arguments passed to {meth}`CliRunner.invoke` will be used to\nconstruct the initial {class}`Context object <click.Context>`.",
+   "claim": "Extra keyword arguments to CliRunner.invoke are used to build the initial Context.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "**(context_settings or {}),",
+     "line_start": 729,
+     "line_end": 729,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0144",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 123,
+   "doc_line_end": 123,
+   "claim_quote": "A setting that shares its name with a parameter of {meth}`CliRunner.invoke` cannot be",
+   "claim": "A context setting named like an invoke parameter, such as color, cannot be passed through extra.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "color: bool = False,",
+     "line_start": 432,
+     "line_end": 432,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "**extra: t.Any,",
+     "line_start": 634,
+     "line_end": 634,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0145",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 152,
+   "doc_line_end": 153,
+   "claim_quote": "The settings in `context_settings` take precedence over the ones the command declares, for that invocation only.",
+   "claim": "context_settings passed to invoke override the command's own settings for that invocation.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "if key not in extra:",
+     "line_start": 1373,
+     "line_end": 1373,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/core.py",
+     "kind": "source",
+     "quote": "extra[key] = value",
+     "line_start": 1374,
+     "line_end": 1374,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0146",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 219,
+   "doc_line_end": 219,
+   "claim_quote": "`CliRunner.isolated_filesystem` is removed.",
+   "claim": "CliRunner.isolated_filesystem is removed.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "docs/conf.py",
+     "kind": "source",
+     "quote": "ExampleRunner.isolated_filesystem = _isolated_filesystem",
+     "line_start": 17,
+     "line_end": 17,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0147",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 252,
+   "doc_line_end": 254,
+   "claim_quote": "Prompts will be emulated so they write the input data to the output stream as well. If hidden input is expected then this does not happen.",
+   "claim": "Prompts in tests echo the input to output, except hidden-input prompts.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "sys.stdout.write(f\"{val}\\n\")",
+     "line_start": 510,
+     "line_end": 510,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "return next(text_input).rstrip(\"\\r\\n\")",
+     "line_start": 519,
+     "line_end": 519,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0148",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 256,
+   "doc_line_end": 257,
+   "claim_quote": "Set `echo_stdin=True` on the runner to echo every read from `<stdin>` to `<stdout>`.",
+   "claim": "echo_stdin=True echoes every read from stdin to stdout.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "if self.echo_stdin:",
+     "line_start": 474,
+     "line_end": 474,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "EchoingStdin(bytes_input, stream_mixer.stdout)",
+     "line_start": 476,
+     "line_end": 476,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0149",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 297,
+   "doc_line_end": 297,
+   "claim_quote": "Captures Python-level writes (`print()`, `click.echo()`, `sys.stdout.write()`).",
+   "claim": "capture=\"sys\" is the default capture mode and catches Python-level writes.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "capture: CaptureMode = \"sys\",",
+     "line_start": 395,
+     "line_end": 395,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "sys.stdout = _NamedTextIOWrapper(",
+     "line_start": 488,
+     "line_end": 488,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0150",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 304,
+   "doc_line_end": 305,
+   "claim_quote": "In this mode `sys.stdout.fileno()` and `sys.stderr.fileno()` raise\n{exc}`io.UnsupportedOperation`, matching the pre-`8.3.3` behavior.",
+   "claim": "In sys capture mode, fileno() raises io.UnsupportedOperation as before 8.3.3.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "self._original_fd = -1",
+     "line_start": 206,
+     "line_end": 206,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "return super().fileno()",
+     "line_start": 224,
+     "line_end": 224,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0151",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 311,
+   "doc_line_end": 311,
+   "claim_quote": "Redirects OS file descriptors `1` and `2` to a temporary file via",
+   "claim": "fd capture redirects file descriptors 1 and 2 to a temporary file with os.dup2.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "os.dup2(self._tmpfile.fileno(), self._targetfd)",
+     "line_start": 127,
+     "line_end": 127,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0152",
+   "doc_path": "docs/testing.md",
+   "doc_line_start": 339,
+   "doc_line_end": 339,
+   "claim_quote": "`capture=\"fd\"` is not available on Windows.",
+   "claim": "capture=\"fd\" is not available on Windows.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/testing.py",
+     "kind": "source",
+     "quote": "if capture == \"fd\" and sys.platform == \"win32\":",
+     "line_start": 401,
+     "line_end": 401,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0153",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 22,
+   "doc_line_end": 22,
+   "claim_quote": "It can output both text and binary data.",
+   "claim": "echo can output both text and binary data.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "case str() | bytes() | bytearray():",
+     "line_start": 294,
+     "line_end": 294,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0154",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 22,
+   "doc_line_end": 22,
+   "claim_quote": "It will emit a trailing newline by default, which needs to be suppressed by",
+   "claim": "echo adds a trailing newline by default, suppressed with nl=False.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "if nl:",
+     "line_start": 301,
+     "line_end": 301,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "out += \"\\n\"",
+     "line_start": 303,
+     "line_end": 303,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0155",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 42,
+   "doc_line_end": 42,
+   "claim_quote": "You can also easily print to standard error by passing `err=True`",
+   "claim": "echo can print to stderr with err=True.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "if err:",
+     "line_start": 283,
+     "line_end": 283,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0156",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 56,
+   "doc_line_end": 56,
+   "claim_quote": "automatically strip ANSI color codes if the stream is not connected to a",
+   "claim": "echo automatically strips ANSI codes when the stream is not a terminal.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "elif should_strip_ansi(file, resolve_color_default(color)):",
+     "line_start": 325,
+     "line_end": 325,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "out = strip_ansi(out)",
+     "line_start": 326,
+     "line_end": 326,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0157",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 89,
+   "doc_line_end": 90,
+   "claim_quote": "but always writes to stdout and, if possible, through a pager.",
+   "claim": "echo_via_pager always writes to stdout and, if possible, through a pager.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "with get_pager_file(color=color) as pager:",
+     "line_start": 393,
+     "line_end": 393,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0158",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 143,
+   "doc_line_end": 143,
+   "claim_quote": "clears the entire visible screen in a platform-agnostic way",
+   "claim": "clear wipes the visible screen in a platform-agnostic way.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "echo(\"\\033[2J\\033[1;1H\", nl=False)",
+     "line_start": 613,
+     "line_end": 613,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0159",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 159,
+   "doc_line_end": 160,
+   "claim_quote": "reads a single character from the terminal buffer and returns it as a Unicode character.",
+   "claim": "getchar reads one terminal character and returns it as Unicode.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "ch = os.read(fd, 32).decode(get_best_encoding(sys.stdin), \"replace\")",
+     "line_start": 964,
+     "line_end": 964,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0160",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 162,
+   "doc_line_end": 162,
+   "claim_quote": "Note that this function will always read from the terminal, even if stdin is instead a pipe.",
+   "claim": "getchar always reads from the terminal even when stdin is a pipe.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "if not isatty(sys.stdin):",
+     "line_start": 940,
+     "line_end": 940,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "f = open(\"/dev/tty\")",
+     "line_start": 941,
+     "line_end": 941,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0161",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 194,
+   "doc_line_end": 195,
+   "claim_quote": "it will also become a NOP (no operation instruction) if the script is not run interactively.",
+   "claim": "pause does nothing when the program is not run interactively.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "if not isatty(sys.stdin) or not isatty(sys.stdout):",
+     "line_start": 1009,
+     "line_end": 1009,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/termui.py",
+     "kind": "source",
+     "quote": "return",
+     "line_start": 76,
+     "line_end": 76,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0162",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 210,
+   "doc_line_end": 210,
+   "claim_quote": "It will automatically open the user's defined editor or fall back to a sensible default.",
+   "claim": "edit opens the user's editor or a sensible default.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "for key in \"VISUAL\", \"EDITOR\":",
+     "line_start": 697,
+     "line_end": 697,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "return \"notepad\"",
+     "line_start": 702,
+     "line_end": 702,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0163",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 255,
+   "doc_line_end": 256,
+   "claim_quote": "It does a best-effort conversion of the filename to Unicode and will never fail.",
+   "claim": "format_filename converts filenames to Unicode on a best-effort basis and never fails.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "filename = filename.decode(sys.getfilesystemencoding(), \"replace\")",
+     "line_start": 428,
+     "line_end": 428,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0164",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 282,
+   "doc_line_end": 283,
+   "claim_quote": "If stdin or stdout are returned, the return value is wrapped in a special file where the context manager will prevent\nthe closing of the file.",
+   "claim": "open_file wraps stdin/stdout so the context manager does not close them.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "f = t.cast(\"t.IO[t.Any]\", _KeepOpenFile(f))",
+     "line_start": 390,
+     "line_end": 390,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0165",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 297,
+   "doc_line_end": 298,
+   "claim_quote": "returns the most appropriate location for per-user config files for your application depending on the OS.",
+   "claim": "get_app_dir returns the appropriate per-user config location for the OS.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/utils.py",
+     "kind": "source",
+     "quote": "def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:",
+     "line_start": 437,
+     "line_end": 437,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0166",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 346,
+   "doc_line_end": 347,
+   "claim_quote": "The calculation of remaining time requires that the iterable has a length.",
+   "claim": "Remaining-time calculation requires an iterable with a length; length can be given explicitly.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "if self.length is not None and not self.finished:",
+     "line_start": 170,
+     "line_end": 170,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0167",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 357,
+   "doc_line_end": 357,
+   "claim_quote": "Note that {func}`progressbar` updates the bar *after* each iteration of the loop.",
+   "claim": "progressbar updates the bar after each loop iteration.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "yield rv",
+     "line_start": 376,
+     "line_end": 376,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "self.update(1)",
+     "line_start": 377,
+     "line_end": 377,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0168",
+   "doc_path": "docs/utils.md",
+   "doc_line_start": 380,
+   "doc_line_end": 380,
+   "claim_quote": "use the update method on the context return value instead of iterating",
+   "claim": "The update method advances a progress bar manually instead of iterating it.",
+   "class": "api",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_termui_impl.py",
+     "kind": "source",
+     "quote": "def update(self, n_steps: int, current_item: V | None = None) -> None:",
+     "line_start": 318,
+     "line_end": 318,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0169",
+   "doc_path": "docs/wincmd.md",
+   "doc_line_start": 26,
+   "doc_line_end": 26,
+   "claim_quote": "Unicode output and input on Windows is implemented through the concept of a",
+   "claim": "Windows Unicode output is implemented through a dispatching text stream.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "src/click/_winconsole.py",
+     "kind": "source",
+     "quote": "class ConsoleStream:",
+     "line_start": 190,
+     "line_end": 190,
+     "match": "exact"
+    },
+    {
+     "path": "src/click/_winconsole.py",
+     "kind": "source",
+     "quote": "def _get_windows_console_stream(",
+     "line_start": 272,
+     "line_end": 272,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0170",
+   "doc_path": "examples/README",
+   "doc_line_start": 4,
+   "doc_line_end": 5,
+   "claim_quote": "all of these are not runnable by themselves but should be\n  installed into a virtualenv.",
+   "claim": "The examples are not runnable by themselves and should be installed into a virtualenv.",
+   "class": "meta",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/aliases/pyproject.toml",
+     "kind": "config",
+     "quote": "[project.scripts]",
+     "line_start": 10,
+     "line_end": 10,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0171",
+   "doc_path": "examples/aliases/README",
+   "doc_line_start": 8,
+   "doc_line_end": 9,
+   "claim_quote": "It supports both aliases read from a config file as well\n  as automatic abbreviations.",
+   "claim": "The aliases example supports aliases from a config file and automatic abbreviations.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/aliases/aliases.py",
+     "kind": "source",
+     "quote": "if cmd_name in cfg.aliases:",
+     "line_start": 53,
+     "line_end": 53,
+     "match": "exact"
+    },
+    {
+     "path": "examples/aliases/aliases.py",
+     "kind": "source",
+     "quote": "x.lower().startswith(cmd_name.lower())",
+     "line_start": 62,
+     "line_end": 62,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0172",
+   "doc_path": "examples/colors/README",
+   "doc_line_start": 3,
+   "doc_line_end": 4,
+   "claim_quote": "colors is a simple example that shows how you can\n  colorize text.",
+   "claim": "The colors example shows how to colorize text.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/colors/colors.py",
+     "kind": "source",
+     "quote": "click.echo(click.style(f\"I am colored {color}\", fg=color))",
+     "line_start": 32,
+     "line_end": 32,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0173",
+   "doc_path": "examples/completion/README",
+   "doc_line_start": 4,
+   "doc_line_end": 4,
+   "claim_quote": "Demonstrates Click's shell completion support.",
+   "claim": "The completion example demonstrates Click's shell completion support.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/completion/completion.py",
+     "kind": "source",
+     "quote": "from click.shell_completion import CompletionItem",
+     "line_start": 4,
+     "line_end": 4,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0174",
+   "doc_path": "examples/complex/README",
+   "doc_line_start": 9,
+   "doc_line_end": 9,
+   "claim_quote": "placed named \"cmd_foo\" it will show up as \"foo\"",
+   "claim": "In the complex example, a module named cmd_foo shows up as the foo command.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/complex/complex/cli.py",
+     "kind": "source",
+     "quote": "rv.append(filename[4:-3])",
+     "line_start": 36,
+     "line_end": 36,
+     "match": "exact"
+    },
+    {
+     "path": "examples/complex/complex/cli.py",
+     "kind": "source",
+     "quote": "mod = __import__(f\"complex.commands.cmd_{name}\", None, None, [\"cli\"])",
+     "line_start": 42,
+     "line_end": 42,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0175",
+   "doc_path": "examples/imagepipe/README",
+   "doc_line_start": 4,
+   "doc_line_end": 4,
+   "claim_quote": "commands that chain image processing instructions",
+   "claim": "The imagepipe example chains image processing commands together.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/imagepipe/imagepipe.py",
+     "kind": "source",
+     "quote": "@click.group(chain=True)",
+     "line_start": 10,
+     "line_end": 10,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0176",
+   "doc_path": "examples/inout/README",
+   "doc_line_start": 4,
+   "doc_line_end": 5,
+   "claim_quote": "can read from files and write to files but also\n  accept input from stdin or write to stdout.",
+   "claim": "The inout example reads from files and writes to files, and also handles stdin/stdout.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/inout/inout.py",
+     "kind": "source",
+     "quote": "@click.argument(\"input\", type=click.File(\"rb\"), nargs=-1)",
+     "line_start": 5,
+     "line_end": 5,
+     "match": "exact"
+    },
+    {
+     "path": "examples/inout/inout.py",
+     "kind": "source",
+     "quote": "@click.argument(\"output\", type=click.File(\"wb\"))",
+     "line_start": 6,
+     "line_end": 6,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  },
+  {
+   "id": "c0177",
+   "doc_path": "examples/termui/README",
+   "doc_line_start": 3,
+   "doc_line_end": 3,
+   "claim_quote": "termui showcases the different terminal UI helpers that",
+   "claim": "The termui example showcases Click's terminal UI helpers.",
+   "class": "behavior",
+   "verdict": "supported",
+   "original_verdict": "supported",
+   "downgraded": null,
+   "severity": "minor",
+   "confidence": "high",
+   "evidence": [
+    {
+     "path": "examples/termui/termui.py",
+     "kind": "source",
+     "quote": "click.echo_via_pager",
+     "line_start": 28,
+     "line_end": 28,
+     "match": "exact"
+    },
+    {
+     "path": "examples/termui/termui.py",
+     "kind": "source",
+     "quote": "click.progressbar",
+     "line_start": 50,
+     "line_end": 50,
+     "match": "exact"
+    }
+   ],
+   "rejected_evidence": [],
+   "rationale": "",
+   "quote_match": "exact",
+   "source": "model",
+   "verifier": null,
+   "grounded": true
+  }
+ ]
+}

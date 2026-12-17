@@ -13,7 +13,38 @@ Truth Score = supported / (supported + contradicted)
 
 ## What it found
 
-<!--RESULTS-->
+Attest scanned **4 repositories** at pinned snapshots, **1,709 files** and **3.81M input tokens** in total, one request each. It returned **478 grounded claims**: 455 supported, 14 contradicted by the code at that snapshot (0 critical), ranked by Truth Score.
+
+| Repository | Files | Input tokens | Claims | Supported | Contradicted | Truth Score | Coverage | Retrieval recall (ablation) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [click](https://github.com/pallets/click) | 155 | 348k | 177 | 176 | 1 | **99.4%** | 100% | not run |
+| [scrapy](https://github.com/scrapy/scrapy) | 665 | 1.45M | 62 | 59 | 1 | **98.3%** | 97% | 0/1 contradictions (0%) |
+| [requests](https://github.com/psf/requests) | 92 | 164k | 147 | 138 | 3 | **97.9%** | 96% | 2/3 contradictions (67%) |
+| [celery](https://github.com/celery/celery) | 797 | 1.85M | 92 | 82 | 9 | **90.1%** | 99% | 3/9 contradictions (33%) |
+
+Every score is computed from grounded claims only: each doc quote and each evidence quote is re-checked verbatim against the named file before scoring (see [The evidence rule](#the-evidence-rule)). Claims whose evidence quotes could not be found are downgraded or dropped and counted in each `ledger.json` under `grounding`.
+
+### The ablation
+
+- **scrapy**: same model, same 60 claims (1 contradicted, 59 supported). BM25 retrieval over top 8 code chunks found **0 of 1** contradictions (0% recall); it called 0 of the missed ones "supported" and 1 "unverifiable". Supported-claim agreement 58%, false contradictions 0, missing answers 4.
+- **requests**: same model, same 141 claims (3 contradicted, 138 supported). BM25 retrieval over top 8 code chunks found **2 of 3** contradictions (67% recall); it called 1 of the missed ones "supported" and 0 "unverifiable". Supported-claim agreement 90%, false contradictions 0, missing answers 4.
+- **celery**: same model, same 91 claims (9 contradicted, 82 supported). BM25 retrieval over top 8 code chunks found **3 of 9** contradictions (33% recall); it called 2 of the missed ones "supported" and 4 "unverifiable". Supported-claim agreement 66%, false contradictions 3, missing answers 0.
+
+Across the 3 ablations, the full-context ledgers contain **13 contradicted claims**. BM25 retrieval, given the same claims and the same model, found **5 of 13** (38%).
+
+### What celery gets wrong at this snapshot
+
+- **major** `docs/django/first-steps-with-django.rst:22` claims "Celery 5.5.x supports Django 2.2 LTS or newer." The code says `requirements/extras/django.txt:1`: `Django>=3.2.1`
+- **major** `docs/includes/introduction.txt:42` claims "Celery 5.7 runs on Python 3.11 or newer." The code says `setup.py:151`: `python_requires=">=3.10",`
+- **minor** `docs/getting-started/next-steps.rst:199` claims "celery multi creates its pid and log files in the current directory by default." The code says `celery/apps/multi.py:139`: `self._setdefaultopt(options, ['--pidfile', '-p'], '/var/run/celery/%n.pid')`
+- **minor** `docs/internals/protocol.rst:326` claims "Event messages are always JSON serialized." The code says `celery/events/dispatcher.py:75`: `self.serializer = serializer or self.app.conf.event_serializer`
+- **minor** `docs/userguide/canvas.rst:1182` claims "Only Redis, Memcached and DynamoDB use counter-based chord completion rather than chord_unlock." The code says `celery/backends/gcs.py:167`: `implements_incr = True`
+- **minor** `docs/userguide/configuration.rst:3183` claims "A worker's direct queue is named <hostname>.dq." The code says `celery/utils/nodenames.py:17`: `WORKER_DIRECT_QUEUE_FORMAT = '{hostname}.dq2'`
+- **minor** `docs/userguide/daemonizing.rst:521` claims "Workers refuse to run as root by default." The code says `celery/platforms.py:900`: `if pickle_or_serialize and not c_force_root:`
+- **minor** `docs/userguide/debugging.rst:39` claims "The remote debugger starts looking for a port at 6900." The code says `celery/contrib/rdb.py:56`: `DEFAULT_PORT = 6899`
+- **minor** `docs/userguide/monitoring.rst:836` claims "Worker heartbeats are sent every minute and expire after two." The code says `celery/worker/heartbeat.py:28`: `self.interval = float(interval or 2.0)`
+
+The full ledger, verbatim model output, manifest (every file with SHA-256) and ablation rows for each repository are in [`out/`](out/). The leaderboard and interactive ledger are at https://topmember-build.github.io/attest/.
 
 ## How Attest uses SubQ Savant
 
@@ -69,7 +100,7 @@ Each claim is classified `behavior`, `api`, `cli`, `config`, `quant` or `meta`, 
 
 ## The ablation: retrieval baseline vs full context
 
-To show the 4M context is load-bearing, `attest baseline` runs the same model, at the same reasoning effort, on the same claims, with retrieval instead of the whole repository:
+To show the 4M context is load-bearing, `attest baseline` runs the same model on the same claims, with retrieval instead of the whole repository (at the same reasoning effort, except `requests`, where the baseline ran at `high` while the scan ran at `low`; that gives the baseline the advantage):
 
 - The baseline is **given the claims for free** (they were extracted by the full-context run), so it never has to find them.
 - It builds a BM25 index over 60-line chunks (12-line overlap) of source, config and other files. Docs and tests are excluded from the index.

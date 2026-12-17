@@ -1,0 +1,3316 @@
+{
+  "claims": [
+    {
+      "claim": "Eager parameters are handled before non-eager ones, in command-line order.",
+      "claim_quote": "eager parameter is a parameter handled before others",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return not item.is_eager, idx"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "expose_value prevents a parameter from being passed on to the command callback.",
+      "claim_quote": "The `expose_value` parameter prevents the pretty pointless `version`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.expose_value:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A parameter callback runs after type conversion, for every value source including prompts.",
+      "claim_quote": "The callback runs after\ntype conversion. It is called for all sources, including prompts.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.type_cast_value(ctx, value)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.callback(ctx, self, value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A token normalization function can be supplied, normalizing option names, choice values and command values.",
+      "claim_quote": "it's possible to provide a function used\nfor normalizing tokens. Tokens are option names, choice values, or command\nvalues.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "token_normalize_func: t.Callable[[str], str] | None"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if ctx is not None and ctx.token_normalize_func is not None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "ignore_unknown_options is a parser flag that collects unknown options into the leftover arguments instead of raising a parsing error.",
+      "claim_quote": "a parser flag called\n`ignore_unknown_options`",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "ignore_unknown_options: bool | None = None"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "if not ctx.ignore_unknown_options:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "with_resource enters a context manager and returns the resource, which is cleaned up when the context ends.",
+      "claim_quote": "use the context's {meth}`~click.Context.with_resource` method\nto enter the context manager and return the resource.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return self._exit_stack.enter_context(context_manager)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Context.call_on_close callbacks and context managers registered with Context.with_resource are closed when the CLI exits.",
+      "claim_quote": "`Context.call_on_close` and context managers registered via `Context.with_resource`\nwill be closed when the CLI exits.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/advanced.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "with self.make_context(prog_name, args, **extra) as ctx:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "exit_result = self._close_with_exception_info(exc_type, exc_value, tb)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Without an explicit type, an argument uses the type of its default if recognized, otherwise STRING.",
+      "claim_quote": "If no type is provided, the type of the default value is used if it is\nrecognized, otherwise {data}`STRING` is used.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "guessed = _guess_type(ty, default)"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if guessed is str or guessed is None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Values collected by a variadic argument are packed as a tuple and passed to the function.",
+      "claim_quote": "The arguments are then packed as a tuple and passed to the\nfunction.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "values[arg.name].append(tuple(buffer))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An argument can be made required with required=True.",
+      "claim_quote": "It is possible to make an argument required by setting\n`required=True`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.required and self.value_is_missing(value):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "After the -- separator, only arguments are accepted.",
+      "claim_quote": "After you pass the `--`, you may only pass arguments.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if token == \"--\":"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "rest.extend(reversed(tokens))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Setting ignore_unknown_options avoids checking unknown options.",
+      "claim_quote": "you can set\n`ignore_unknown_options` to `True` to avoid checking unknown options:",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if not ctx.ignore_unknown_options:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "rest.append(token)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Arguments can read values from environment variables.",
+      "claim_quote": "Arguments can use environment variables.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/arguments.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "envvar: str | cabc.Sequence[str] | None"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "if isinstance(self.envvar, str):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The callback is invoked after the value has been fully converted.",
+      "claim_quote": "whereas a callback in Click is invoked after the\nvalue has been fully converted.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/click-concepts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.type_cast_value(ctx, value)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.callback(ctx, self, value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Callbacks fire in the order options were given on the command line.",
+      "claim_quote": "if there is an option called `--foo`\nand an option called `--bar` and the user calls it as `--bar --foo`, then\nthe callback for `bar` will fire before the one for `foo`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/click-concepts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "idx: float = invocation_order.index(item)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return not item.is_eager, idx"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Eager parameters are evaluated before non-eager parameters.",
+      "claim_quote": "evaluated before all non-eager parameters",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/click-concepts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return not item.is_eager, idx"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A parameter not given on the command line still fires its callback.",
+      "claim_quote": "If a parameter is not defined on the command line, the callback will",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/click-concepts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "idx = float(\"inf\")"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.callback(ctx, self, value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "By default, a command name is the function name with underscores replaced by dashes.",
+      "claim_quote": "By default the command is the function name with underscores replaced by dashes.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "cmd_name = f.__name__.lower().replace(\"_\", \"-\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "deprecated=True marks a command as deprecated.",
+      "claim_quote": "To mark a command as deprecated pass in `deprecated=True`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "deprecated: bool | str = False,"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.deprecated:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Invoking a group with no command shows the help page by default.",
+      "claim_quote": "By default, invoking the group with no command shows the help page.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "no_args_is_help = not invoke_without_command"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "raise NoArgsIsHelpError(ctx)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "invoke_without_command=True lets the group run without a subcommand.",
+      "claim_quote": "To change this, pass\n`invoke_without_command=True` to the group.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.invoke_without_command:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Automatically built environment variable names are only supported for options.",
+      "claim_quote": "Automatically built environment variables are supported for options only.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Auto environment variable names combine the prefix, command name and parameter name in uppercase with underscores.",
+      "claim_quote": "Each command and parameter is then added as an\nuppercase underscore-separated variable.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "auto_envvar_prefix = f\"{parent.auto_envvar_prefix}_{self.info_name.upper()}\""
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "envvar = f\"{ctx.auto_envvar_prefix}_{self.name.upper()}\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For a subcommand run-server with option host under prefix WEB, the auto envvar is WEB_RUN_SERVER_HOST.",
+      "claim_quote": "subcommand called `run-server` taking an option called `host` and\nthe prefix is `WEB`, then the variable is `WEB_RUN_SERVER_HOST`.",
+      "class": "config",
+      "confidence": "medium",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "auto_envvar_prefix = f\"{parent.auto_envvar_prefix}_{self.info_name.upper()}\""
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "auto_envvar_prefix = auto_envvar_prefix.replace(\"-\", \"_\")"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "envvar = f\"{ctx.auto_envvar_prefix}_{self.name.upper()}\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The current context is accessible anywhere in the same thread through get_current_context.",
+      "claim_quote": "it is possible to access the current context from\nanywhere within the same thread through the use of the\n{func}`get_current_context` function",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/globals.py",
+          "quote": "_local = local()"
+        },
+        {
+          "path": "src/click/globals.py",
+          "quote": "return t.cast(\"Context\", _local.stack[-1])"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The current context is thread-local, so other threads cannot refer to it.",
+      "claim_quote": "It should be noted that this only works within the current thread.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/globals.py",
+          "quote": "_local = local()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "get_parameter_source returns a member of the ParameterSource enum.",
+      "claim_quote": "It will return a member of the {class}`~click.core.ParameterSource`\nenum.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands-and-groups.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "def get_parameter_source(self, name: str) -> ParameterSource | None:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return self._parameter_source.get(name)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For a regular command, the callback runs whenever the command runs.",
+      "claim_quote": "For a regular command, the callback is executed whenever the command runs.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return ctx.invoke(self.callback, **ctx.params)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Each command invocation creates a new context linked to the parent context.",
+      "claim_quote": "Each time a command is invoked, a new context is created and linked with the\nparent context.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return type(self)(command, info_name=command.name, parent=self)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "chain=True makes a group invoke multiple subcommands in one call.",
+      "claim_quote": "To implement this, pass `chain=True` when creating a group.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "tests/test_chain.py",
+          "quote": "@click.group(chain=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A group cannot be nested below a chain group.",
+      "claim_quote": "It is not possible to nest groups below a chain group.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if not base_command.chain or not isinstance(cmd, Group):"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "raise RuntimeError(message)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "In chain mode, Context.invoked_subcommand is '*' because the full command list is not known yet.",
+      "claim_quote": "The {attr}`Context.invoked_subcommand` attribute will be `'*'` because the\n  parser doesn't know the full list of commands that will run yet.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "ctx.invoked_subcommand = \"*\" if args else None"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "In standalone mode, Command.main ignores a command's return value unless standalone_mode is disabled.",
+      "claim_quote": "the return value is ignored unless the\n  `standalone_mode` is disabled in which case it's bubbled through.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if not standalone_mode:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return rv"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A group generally returns the invoked subcommand's return value.",
+      "claim_quote": "the return value is generally the return value of the",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return _process_result(sub_ctx.command.invoke(sub_ctx))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A chained group returns a list of all subcommand results.",
+      "claim_quote": "If a group is set up for chaining then the return value is a list",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "rv.append(sub_ctx.command.invoke(sub_ctx))"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return _process_result(rv)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Group return values can be processed through Group.result_callback.",
+      "claim_quote": "Return values of groups can be processed through a\n    {attr}`Group.result_callback`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/commands.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "value = ctx.invoke(self._result_callback, value, **ctx.params)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Executing a Click command creates a Context holding invocation state.",
+      "claim_quote": "Whenever a Click command is executed, a {class}`Context` object is created\nwhich holds state for this particular invocation.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "with self.make_context(prog_name, args, **extra) as ctx:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Contexts form a linked list, each linked to a parent.",
+      "claim_quote": "Context objects build a linked list until they hit the top one.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "parent: Context | None"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "self.parent = parent"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A command callback receives all non-hidden parameters as keyword arguments.",
+      "claim_quote": "When a Click command callback is executed, it's passed all the non-hidden\nparameters as keyword arguments.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return ctx.invoke(self.callback, **ctx.params)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Context.invoke accepts the callback as first argument and invokes it correctly.",
+      "claim_quote": "It accepts the callback as first argument and then invokes the\nfunction correctly.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return callback(*args, **kwargs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "make_pass_decorator internally calls Context.find_object.",
+      "claim_quote": "internally calls into {meth}`Context.find_object`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "obj = ctx.find_object(object_type)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "make_pass_decorator accepts ensure=True to create the object when missing.",
+      "claim_quote": "This behavior can also be enabled for\n{func}`make_pass_decorator` by passing `ensure=True`:",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "if ensure:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "self.obj = rv = object_type()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A custom Group subclass can implement lazy loading by overriding get_command to perform imports.",
+      "claim_quote": "{class}`Group` subclass can implement a lazy loader by storing extra data such\nthat {meth}`Group.get_command` is responsible for running imports.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/complex.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return self.commands.get(cmd_name)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "tox -e stress runs stress tests for race conditions in Click's test runner.",
+      "claim_quote": "`tox r -e stress` runs stress tests for race conditions",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/contributing.md",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "[tool.tox.env.stress]"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "\"-m\", \"stress\","
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "tox -e random runs tests in parallel in random order to detect test pollution.",
+      "claim_quote": "`tox r -e random` runs tests in parallel in a random",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "docs/contributing.md",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "quote": "[tool.tox.env.random]"
+        },
+        {
+          "path": "pyproject.toml",
+          "quote": "\"--numprocesses=auto\","
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For commands, the function docstring is used as help when no help is given.",
+      "claim_quote": "For commands, the docstring of the function is automatically used if provided.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "attrs[\"help\"] = f.__doc__"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A command's short help defaults to the first sentence of the docstring.",
+      "claim_quote": "By default, it's the first sentence of the docstring.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "text = _make_default_short_help(self.help, limit)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A group's help includes subcommands, options, epilog and arguments.",
+      "claim_quote": "The group help prints sub commands, options, epilog help, and arguments, and prints them together.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "self.format_arguments(ctx, formatter)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "self.format_options(ctx, formatter)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "self.format_epilog(ctx, formatter)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The epilog is printed at the end of the help page.",
+      "claim_quote": "The help epilog is printed at the end of the help",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "self.format_options(ctx, formatter)\n        self.format_epilog(ctx, formatter)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The Positional arguments help section appears once one argument has help text.",
+      "claim_quote": "The section shows up as soon as one argument of the command has a `help`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if any(arg.help is not None for arg in args):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The Positional arguments section lists every argument of the command.",
+      "claim_quote": "It then lists every argument, so it always matches the usage line.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "formatter.write_dl([arg.get_help_record(ctx) for arg in args])"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For single boolean flags, a False default stays hidden even with show_default=True.",
+      "claim_quote": "For single option boolean flags, the default remains hidden if the default value is `False`, even if show default is set to true.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "elif self.is_bool_flag and not self.secondary_opts and not default_value:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Help text is rewrapped to the terminal width with a maximum of 80 characters by default.",
+      "claim_quote": "Click's default wrapping ignores single new lines and rewraps the text based on the width of the terminal to a maximum of 80 characters by default",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/formatting.py",
+          "quote": "max_width = 80"
+        },
+        {
+          "path": "src/click/formatting.py",
+          "quote": "p.append((indent or 0, False, \" \".join(buf)))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "max_content_width changes the maximum help rendering width.",
+      "claim_quote": "To change the rendering maximum width, pass `max_content_width` when calling the command.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "width=self.terminal_width, max_width=self.max_content_width"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A paragraph preceded by a line containing only \\b is not rewrapped.",
+      "claim_quote": "This behavior can be escaped on a per-paragraph basis by adding a line with only `\\b`",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/formatting.py",
+          "quote": "if buf[0].strip() == \"\\b\":"
+        },
+        {
+          "path": "src/click/formatting.py",
+          "quote": "p.append((indent or 0, True, \"\\n\".join(buf[1:])))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A \\f marker truncates the help text after it.",
+      "claim_quote": "add the `\\f` escape marker to have Click truncate the help text after the marker.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "text = inspect.cleandoc(self.help).partition(\"\\f\")[0]"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The [OPTIONS] usage placeholder is always bracketed.",
+      "claim_quote": "The `[OPTIONS]` placeholder is always bracketed, since adding options is itself optional.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "options_metavar: str | None = \"[OPTIONS]\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The help option defaults to --help and is overridden by Context.help_option_names.",
+      "claim_quote": "The default is `--help` but can be overridden by the context setting {attr}`~Context.help_option_names`.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "help_option_names = [\"--help\"]"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A user option reusing a help option name takes it over, and the automatic help option is dropped when all its names are taken.",
+      "claim_quote": "an option reusing one of the help option names takes it over, and the default help parameter is dropped once all its names are taken.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "all_names.pop(name, None)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "if not help_option_names or not self.add_help_option:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A parameter merely named help does not disable the automatic help option.",
+      "claim_quote": "A parameter merely named `help`, like `click.argument(\"help\")`, does not disable it: both keep working independently.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/documentation.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "_HELP_OPTION_STORAGE_NAME = \"_click_default_help\""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "quote": "([\"--help\"], [click.Argument([\"help\"])], [\"value\"], \"value\\n\"),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Command.main performs Click's main error handling.",
+      "claim_quote": "Click's main error handling is happening in {meth}`Command.main`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "except ClickException as e:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "except (EOFError, KeyboardInterrupt) as e:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "On Ctrl+C in standalone mode, Click prints a blank line and Aborted! to stderr and exits with code 1.",
+      "claim_quote": "Print a blank line, then ``Aborted!`` to standard error, and exit with code ``1``",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "echo(file=sys.stderr)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "echo(_(\"Aborted!\"), file=sys.stderr)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "standalone_mode=False disables exception handling and the implicit sys.exit.",
+      "claim_quote": "disable the standalone mode which will do two things: disable exception handling and disable the implicit {func}`sys.exit` at the end.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if not standalone_mode:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return e.exit_code"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return rv"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "ClickException.show renders the error to stderr or a given file object.",
+      "claim_quote": "can render an error message to stderr or the given file object.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "def show(self, file: t.IO[t.Any] | None = None) -> None:"
+        },
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "file = get_text_stderr()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Click has two exception bases: ClickException and Abort.",
+      "claim_quote": "Click has two exception bases: {exc}`ClickException` which is raised for",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "class ClickException(Exception):"
+        },
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "class Abort(RuntimeError):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "--help exits with code 0, but a help page shown for incorrect input exits with code 2.",
+      "claim_quote": "Triggering the a help page intentionally (by passing in ``--help``)\nreturns exit code 0. If a help page is displayed due to incorrect user\ninput, the program returns exit code 2.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "exit_code: t.ClassVar[int] = 2"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "raise NoArgsIsHelpError(ctx)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "When no subcommand is given, Click invokes the help page for the user.",
+      "claim_quote": "since this is such a common error when first using a command, Click invokes the help page for the user.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/exceptions.md",
+      "evidence": [
+        {
+          "path": "src/click/exceptions.py",
+          "quote": "echo(self.format_message(), file=file, err=True, color=self.ctx.color)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Calling a Command object runs the Click pipeline and parses its argument as command-line arguments, not function parameters.",
+      "claim_quote": "Calling that object runs the Click pipeline, and its argument is the list of command line arguments to parse, not the function's parameters.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/faqs.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return self.main(*args, **kwargs)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "with self.make_context(prog_name, args, **extra) as ctx:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Calling a command from Python with standalone_mode=False returns the result instead of exiting.",
+      "claim_quote": "call it with a list of arguments and `standalone_mode=False` so it returns the result instead of exiting.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/faqs.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if not standalone_mode:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return rv"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "windows_expand_args=False disables Windows argument expansion.",
+      "claim_quote": "pass windows_expand_args=False when calling the CLI.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/faqs.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "windows_expand_args: bool = True,"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "if os.name == \"nt\" and windows_expand_args:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "prompt reads a line with the built-in input and passes the whole prompt text to it.",
+      "claim_quote": "{func}`~click.prompt` reads that line with the built-in {func}`input`, and Click passes the whole prompt text to it as-is.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/faqs.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "visible_prompt_func: t.Callable[[str], str] = input"
+        },
+        {
+          "path": "src/click/termui.py",
+          "quote": "return func(text)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Path and File completion return a single item for the incomplete value, tagged file or dir.",
+      "claim_quote": "each returns a single item that is the incomplete value itself, tagged `file` (or `dir` for a `Path` restricted to directories).",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/faqs.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "return [CompletionItem(incomplete, type=type)]"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "type = \"dir\" if self.dir_okay and not self.file_okay else \"file\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The File type supports - meaning stdin when reading and stdout when writing.",
+      "claim_quote": "Support for `-` to mean a special file that refers to stdin when used for reading, and stdout when used for writing.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/_compat.py",
+          "quote": "if os.fsdecode(filename) == \"-\":"
+        },
+        {
+          "path": "src/click/_compat.py",
+          "quote": "return get_text_stdin(encoding=encoding, errors=errors), False"
+        },
+        {
+          "path": "src/click/_compat.py",
+          "quote": "return get_text_stdout(encoding=encoding, errors=errors), False"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Path(exists=True) verifies that the path exists.",
+      "claim_quote": "The `exists` argument will verify whether the path exists.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "if not self.exists:"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "st = os.stat(rv)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Path can perform readable, writable and executable permission checks.",
+      "claim_quote": "`readable`, `writable`, and `executable` can perform permission checks.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "if self.readable and not os.access(rv, os.R_OK):"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if self.writable and not os.access(rv, os.W_OK):"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if self.executable and not os.access(value, os.X_OK):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Path file_okay and dir_okay control whether files and directories are accepted.",
+      "claim_quote": "`file_okay` and `dir_okay` allow specifying whether files/directories are accepted.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "if not self.file_okay and stat.S_ISREG(st.st_mode):"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if not self.dir_okay and stat.S_ISDIR(st.st_mode):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Files opened for writing are only opened on first IO.",
+      "claim_quote": "Files opened for\nwriting will only be open on the first IO operation.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "elif \"w\" in self.mode:"
+        },
+        {
+          "path": "src/click/utils.py",
+          "quote": "if self._f is not None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A lazy file raises FileError on failure at first IO.",
+      "claim_quote": "A failure at first IO operation will happen by raising an {exc}`FileError`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "raise FileError(self.name, hint=e.strerror) from e"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Atomic mode writes to a temporary file in the same folder and moves it over the original on completion.",
+      "claim_quote": "In atomic mode, all writes go into a separate\nfile in the same folder, and upon completion, the file will be moved over to the original location.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/handling-files.md",
+      "evidence": [
+        {
+          "path": "src/click/_compat.py",
+          "quote": "af = _AtomicFile(f, tmp_filename, os.path.realpath(filename))"
+        },
+        {
+          "path": "src/click/_compat.py",
+          "quote": "os.replace(self._tmp_filename, self._real_filename)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The password_option decorator replaces the manual hidden/confirmed prompt combination.",
+      "claim_quote": "this can also be\nreplaced with the {func}`password_option` decorator:",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/option-decorators.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "kwargs.setdefault(\"prompt\", True)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "kwargs.setdefault(\"confirmation_prompt\", True)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "kwargs.setdefault(\"hide_input\", True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The confirmation_option decorator replaces the manual --yes flag and prompt combination.",
+      "claim_quote": "this can also be\nreplaced with the :func:`confirmation_option` decorator:",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/option-decorators.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "param_decls = (\"--yes\",)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "if not value:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "version_option adds a --version option that prints the version and exits.",
+      "claim_quote": "{func}`version_option` adds a `--version` option which immediately prints the version number and exits the program.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/option-decorators.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "param_decls = (\"--version\",)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "ctx.exit()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "If no function argument name is given, Click infers it from the option declarations.",
+      "claim_quote": "However, if the decorated function argument name is not passed in, then Click\nwill try to infer it.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "possible_names.sort(key=lambda x: -len(x[0]))"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "name = possible_names[0][1].replace(\"-\", \"_\").lower()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "By default an option is not required and has STRING type.",
+      "claim_quote": "By default, it's assumed\nthat the decorated function argument is not required and the expected type is\n`str`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "required: bool = False,"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "if guessed is str or guessed is None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An option not passed on the command line delivers None to the function.",
+      "claim_quote": "If the decorated function takes a positional argument but the option is\nnot passed with the command, then `None` is passed.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "ctx.params[name] = None"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A default value lets Click infer the option type.",
+      "claim_quote": "Instead of setting the `type`, you may set a default and Click will try to infer\nthe type.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "guessed = _guess_type(ty, default)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "nargs accepts any positive integer but not -1 for options.",
+      "claim_quote": "Note you may pass in\nany positive integer, but not -1.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "nargs=-1 is not supported for options."
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Option values are passed to the decorated function as a tuple.",
+      "claim_quote": "The values are passed to the decorated\nfunction as a tuple.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return tuple(self.type(x, self, ctx) for x in value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "With nargs set to a number, every item of the resulting tuple has the same type.",
+      "claim_quote": "By setting `nargs` to a specific number, each item in\nthe resulting tuple is of the same type.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return tuple(self.type(x, self, ctx) for x in value)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A tuple literal as type sets nargs to its length and uses the Tuple type.",
+      "claim_quote": "By using a tuple literal as the `type`, `nargs` gets automatically set to the\nlength of the tuple and the {class}`click.Tuple` type is automatically\nused.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "nargs = self.type.arity"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "return Tuple(guessed)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Setting a string as the default of a multiple option is interpreted as a list of characters.",
+      "claim_quote": "Setting a string\nas `default` will be interpreted as a list of characters.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "tests/test_options.py",
+          "quote": "\"Error: Invalid value for '-a': Value must be an iterable.\""
+        }
+      ],
+      "rationale": "",
+      "severity": "major",
+      "verdict": "contradicted"
+    },
+    {
+      "claim": "Short single-character options can be stacked, so -abc equals -a -b -c.",
+      "claim_quote": "Short options made of a single character can be combined into one argument: `-abc` is equivalent to `-a -b -c`.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "tests/test_options.py",
+          "quote": "([\"-ab\"], (True, True, None)),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Multi-character short option names are not supported; -dbg is parsed as a bundle of -d, -b, -g.",
+      "claim_quote": "Multi-character short option names are not supported.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "prefix = token[0]"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "chars = token[1:]"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An option not passed on the command line counts as 0 with count=True.",
+      "claim_quote": "If the option is not\npassed on the command line, then the count is 0.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if count and self.default is UNSET:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "self.default = 0"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Declaring an on/off flag pair automatically sets is_flag=True.",
+      "claim_quote": "will automatically set `is_flag=True`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if self.secondary_opts:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return True, needs_value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "If the option name contains a slash, semicolons separate the parameter declarations.",
+      "claim_quote": "If a forward slash (`/`) is contained in your option name already, you can split\nthe parameters using `;`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "split_char = \";\" if decl[:1] == \"/\" else \"/\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Setting flag_value makes an option a flag automatically.",
+      "claim_quote": "To have a flag pass a value to the decorated function set `flag_value`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if flag_value is not UNSET:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return True, needs_value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For a non-boolean flag_value, default=True means the flag is activated by default and resolves to flag_value.",
+      "claim_quote": "if a\nflag has a non-boolean `flag_value` (like a string or a\nclass), then `default=True` is interpreted as *the\nflag should be activated by default*.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if value is True and self.is_flag and not self.is_bool_flag:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "return self.flag_activation_value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "default_map entries set to Sentinel.UNSET are skipped and fall through to the next source.",
+      "claim_quote": "`default_map` entries set to `Sentinel.UNSET` are skipped",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "and self.default_map[name] is not UNSET"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For an option, the first value source that produces a value wins.",
+      "claim_quote": "The first source that produces a value wins.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "value: t.Any = opts.get(self.name, UNSET)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "envvar_value = self.value_from_envvar(ctx)"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "default_map_value = ctx.lookup_default(self.name)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "When a list of environment variable names is given, the first one found is used.",
+      "claim_quote": "If a list is passed to `envvar`, the first environment variable found is picked.",
+      "class": "config",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "for envvar in self.envvar:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "rv = os.environ.get(envvar)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Environment variable values for flags are case-insensitive.",
+      "claim_quote": "Values are case-insensitive, so the `True`, `TRUE`, `tRuE` strings are all",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "return BoolParamType.bool_states.get(value.strip().lower())"
+        },
+        {
+          "path": "tests/test_options.py",
+          "quote": "(\"SHOUT\", \"TruE\", True),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For multiple or nargs values, the type's split_envvar_value performs the splitting.",
+      "claim_quote": "Click will invoke the {meth}`ParamType.split_envvar_value` method to\nperform the splitting.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return self.type.split_envvar_value(rv)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "ParamType.split_envvar_value splits on whitespace by default.",
+      "claim_quote": "The default implementation for all types is to split on whitespace.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "envvar_list_splitter: t.ClassVar[str | None] = None"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "return (rv or \"\").split(self.envvar_list_splitter)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "File and Path split environment values with the OS path separator.",
+      "claim_quote": "which both split according to the operating system's path splitting rules.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "envvar_list_splitter: t.ClassVar[str] = os.path.pathsep"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Options can use prefix characters other than -, including / and +.",
+      "claim_quote": "Click can deal with prefix characters besides `-` for options, including `/` and\n`+`, as well as others.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "opt_prefixes: set[str] = {\"-\", \"--\"}"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "opt_prefixes.add(prefix[0])"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "is_flag=False with flag_value lets the option accept a value but use flag_value when only the flag is given.",
+      "claim_quote": "Setting `is_flag=False, flag_value=value` tells Click that the option\ncan still be passed a value, but if only the flag is given, the\nvalue will be `flag_value`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/options.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "needs_value = flag_value is not UNSET or self.default is UNSET"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "value = self.flag_activation_value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Choice accepts any iterable.",
+      "claim_quote": "Any iterable may be passed to {class}`Choice`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "self.choices = tuple(choices)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "For an Enum passed to Choice, the member names are valid choices.",
+      "claim_quote": "If an `Enum` is passed, the names of the enum members will be used as\nvalid choices.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "normed_value = choice.name if isinstance(choice, enum.Enum) else str(choice)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An omitted min or max leaves that side of a range unbounded.",
+      "claim_quote": "If `min` or `max` is omitted, that side is *unbounded*.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "lt_min: bool = min is not None and ("
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "gt_max: bool = max is not None and ("
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "With clamp enabled, an out-of-range value is set to the boundary instead of failing.",
+      "claim_quote": "If `clamp` mode is enabled, a value that is outside the range is set to the boundary instead of failing.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "if self.clamp:"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "return self._clamp(min, 1, self.min_open)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "FloatRange only allows clamp when both bounds are closed.",
+      "claim_quote": "When using {class}`FloatRange`, `clamp`\ncan only be enabled if both bounds are *closed* (the default).",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "raise TypeError(\"Clamping is not supported for open bounds.\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "UUID accepts UUID values, is not automatically guessed, and converts to uuid.UUID.",
+      "claim_quote": "A parameter that accepts UUID values. This is not automatically guessed but represented as\n  {class}`uuid.UUID`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()"
+        },
+        {
+          "path": "tests/test_types/test_convert_type.py",
+          "quote": "(uuid.UUID(int=0), click.STRING),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A list or tuple default gives the type of its first item only.",
+      "claim_quote": "A `list` or `tuple` gives the type of its **first item only**, so `[1, \"git\"]` gives\n{data}`INT` and the second item is converted with it.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "item = default[0]"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "return type(item)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Sets, frozensets, dicts, and unguessed shipped types like uuid.UUID fall back to STRING.",
+      "claim_quote": "A `set`, a `frozenset`, a `dict`, and a type Click ships but does not guess, such as\n{class}`uuid.UUID`, all land in the last group.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "tests/test_types/test_convert_type.py",
+          "quote": "({1, 2}, click.STRING),"
+        },
+        {
+          "path": "tests/test_types/test_convert_type.py",
+          "quote": "(uuid.UUID(int=0), click.STRING),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A custom type is implemented by subclassing ParamType.",
+      "claim_quote": "To implement a custom type, you need to subclass the {class}`ParamType` class.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "ParamType.fail accepts None for param and ctx, as happens with prompts.",
+      "claim_quote": "conversion fails. The `param` and `ctx` arguments may be `None` in some cases such as prompts.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameter-types.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "param: Parameter | None = None,"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "ctx: Context | None = None,"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Click supports only two principal parameter kinds for scripts: options and arguments.",
+      "claim_quote": "Click supports only two principle types of parameters for scripts (by design): options and arguments.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameters.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "class Option(Parameter):"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "class Argument(Parameter):"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An option's name comes from the declaration with the longest prefix, lowercased with dashes replaced by underscores.",
+      "claim_quote": "Click derives an option's `name` from the declaration with the longest prefix, so it picks `--gluten-free` over `-g`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameters.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "possible_names.sort(key=lambda x: -len(x[0]))"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "name = possible_names[0][1].replace(\"-\", \"_\").lower()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "An argument's spec is its name in upper case.",
+      "claim_quote": "The `spec` is the name in upper case.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameters.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "return self.name.upper()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "secondary_opts are the spellings that set a boolean flag to false.",
+      "claim_quote": "the ones that set a boolean flag to false.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/parameters.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "secondary_opts.append(second.lstrip())"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The prompt type is determined automatically from a supplied default.",
+      "claim_quote": "Additionally, the type will be determined automatically if a default value is provided.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/prompts.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "value_proc = convert_type(type, default)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "prompt_required=False only prompts when the option flag is given without a value.",
+      "claim_quote": "then setting `prompt_required=False` tells Click to only show the prompt if the\noption's flag is given, instead of if the option is not provided at all.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/prompts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "needs_value = self.prompt is not None and not self.prompt_required"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "and (self.required or self.prompt_required)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "confirm returns the prompt result as a boolean by default.",
+      "claim_quote": "By default, it returns the result of the prompt as a boolean value",
+      "class": "api",
+      "confidence": "medium",
+      "doc_path": "docs/prompts.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "rv = True"
+        },
+        {
+          "path": "src/click/termui.py",
+          "quote": "rv = False"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "confirm(abort=True) aborts the program when the answer is negative.",
+      "claim_quote": "There is also the option to make the function automatically abort the execution of the program if it does not return `True`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/prompts.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "if abort and not rv:"
+        },
+        {
+          "path": "src/click/termui.py",
+          "quote": "raise Abort()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A callable default is used to compute the default value.",
+      "claim_quote": "you can do so by supplying a callable as the default value.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/prompts.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if call and callable(value):"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "value = value()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The command decorator turns a function into a Click command-line tool.",
+      "claim_quote": "A function becomes a Click command line tool by decorating it through {func}`command`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "cmd = cls(name=cmd_name, callback=f, params=params, **attrs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Commands can be attached to commands of type Group.",
+      "claim_quote": "Commands can be attached to other commands of type {class}`Group`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "class Group(Command):"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "def add_command(self, cmd: Command, name: str | None = None) -> None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The group decorator works like command but creates a Group.",
+      "claim_quote": "the {func}`group` decorator works like the {func}`command` decorator, but creates a {class}`Group` object instead",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "cls = t.cast(\"type[GrpType]\", Group)"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "return command(name, cls, **attrs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A command can be registered with a group later through group.add_command().",
+      "claim_quote": "commands can be decorated with the plain `@command()` decorator and registered with a group later with `group.add_command()`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "self.commands[name] = cmd"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo applies error correction to misconfigured terminals instead of raising UnicodeError.",
+      "claim_quote": "applies some error correction in case the terminal is misconfigured",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/_compat.py",
+          "quote": "errors = \"replace\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo removes ANSI styles when the output stream is a file.",
+      "claim_quote": "It will automatically remove styles if the output stream is a file.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "elif should_strip_ansi(file, resolve_color_default(color)):"
+        },
+        {
+          "path": "src/click/utils.py",
+          "quote": "out = strip_ansi(out)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "There is a non-decorator interface for advanced use cases.",
+      "claim_quote": "there is a non-decorator interface for advanced use",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/quickstart.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "cmd = cls(name=cmd_name, callback=f, params=params, **attrs)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Shell completion supports Bash 4.4+, Zsh, Fish and PowerShell.",
+      "claim_quote": "Click provides tab completion support for Bash (version 4.4 and up), Zsh, Fish, and PowerShell.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "\"bash\": BashComplete,"
+        },
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "\"powershell\": PowerShellComplete,"
+        },
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "if major < \"4\" or major == \"4\" and minor < \"4\":"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Completion suggests command names, option names, and choice/file/path values.",
+      "claim_quote": "Shell completion suggests command names, option names, and values for choice, file, and path parameter types.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "return [CompletionItem(incomplete, type=\"file\")]"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Options are only completed after a dash, and hidden commands/options are omitted.",
+      "claim_quote": "Options are only listed if at least a dash has been entered. Hidden commands and options are not shown.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if incomplete and not incomplete[0].isalnum():"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "or param.hidden"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Calling the program with the completion env var set to {shell}_source outputs the completion script.",
+      "claim_quote": "Click will output it when called with `_{FOO_BAR}_COMPLETE` set to\n`{shell}_source`.",
+      "class": "cli",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "if instruction == \"source\":"
+        },
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "echo(comp.source().encode(), nl=False)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The built-in shells are bash, zsh, fish and powershell.",
+      "claim_quote": "The built-in shells are `bash`, `zsh`, `fish`, and `powershell`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "_available_shells: t.Final[dict[str, type[ShellComplete]]] = {"
+        },
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "\"fish\": FishComplete,"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "split_arg_string tolerates incomplete quoting and escapes by using the partial token.",
+      "claim_quote": "don't fail if the string is incomplete. Ignores a missing closing quote or\nincomplete escape sequence and uses the partial token as-is.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "except ValueError:"
+        },
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "out.append(lex.token)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "get_completion_class returns None when the shell name is not registered.",
+      "claim_quote": "name isn't registered, returns ``None``.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/shell-completion.md",
+      "evidence": [
+        {
+          "path": "src/click/shell_completion.py",
+          "quote": "return _available_shells.get(shell)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "version_option reads the version from package metadata via importlib.metadata.",
+      "claim_quote": "{func}`click.version_option` reads the version from the package metadata with {mod}`importlib.metadata`.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/standalone-apps-nuitka.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "import importlib.metadata"
+        },
+        {
+          "path": "src/click/decorators.py",
+          "quote": "version = importlib.metadata.version(package_name)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Without package metadata, version_option raises RuntimeError saying the package is not installed.",
+      "claim_quote": "so the option raises\n``RuntimeError: 'hello_cli' is not installed.``",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/standalone-apps-nuitka.md",
+      "evidence": [
+        {
+          "path": "src/click/decorators.py",
+          "quote": "f\"{package_name!r} is not installed. Try passing\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Since 8.2, several ParamType methods take a ctx argument.",
+      "claim_quote": "several methods of `ParamType` now have a `ctx: click.Context`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/support-multiple-versions.md",
+      "evidence": [
+        {
+          "path": "src/click/types.py",
+          "quote": "def get_metavar(self, param: Parameter, ctx: Context) -> str | None:"
+        },
+        {
+          "path": "src/click/types.py",
+          "quote": "def get_missing_message(self, param: Parameter, ctx: Context | None) -> str | None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "CliRunner is used to invoke commands as command-line scripts.",
+      "claim_quote": "used to invoke commands as command line scripts.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "return_value = cli.main("
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Extra keyword arguments to CliRunner.invoke are used to build the initial Context.",
+      "claim_quote": "Additional keyword arguments passed to {meth}`CliRunner.invoke` will be used to\nconstruct the initial {class}`Context object <click.Context>`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "**(context_settings or {}),"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "A context setting named like an invoke parameter, such as color, cannot be passed through extra.",
+      "claim_quote": "A setting that shares its name with a parameter of {meth}`CliRunner.invoke` cannot be",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "color: bool = False,"
+        },
+        {
+          "path": "src/click/testing.py",
+          "quote": "**extra: t.Any,"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "context_settings passed to invoke override the command's own settings for that invocation.",
+      "claim_quote": "The settings in `context_settings` take precedence over the ones the command declares, for that invocation only.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/core.py",
+          "quote": "if key not in extra:"
+        },
+        {
+          "path": "src/click/core.py",
+          "quote": "extra[key] = value"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo_stdin=True echoes every read from stdin to stdout.",
+      "claim_quote": "Set `echo_stdin=True` on the runner to echo every read from `<stdin>` to `<stdout>`.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "if self.echo_stdin:"
+        },
+        {
+          "path": "src/click/testing.py",
+          "quote": "EchoingStdin(bytes_input, stream_mixer.stdout)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Prompts in tests echo the input to output, except hidden-input prompts.",
+      "claim_quote": "Prompts will be emulated so they write the input data to the output stream as well. If hidden input is expected then this does not happen.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "sys.stdout.write(f\"{val}\\n\")"
+        },
+        {
+          "path": "src/click/testing.py",
+          "quote": "return next(text_input).rstrip(\"\\r\\n\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "capture=\"sys\" is the default capture mode and catches Python-level writes.",
+      "claim_quote": "Captures Python-level writes (`print()`, `click.echo()`, `sys.stdout.write()`).",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "capture: CaptureMode = \"sys\","
+        },
+        {
+          "path": "src/click/testing.py",
+          "quote": "sys.stdout = _NamedTextIOWrapper("
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "capture=\"fd\" is not available on Windows.",
+      "claim_quote": "`capture=\"fd\"` is not available on Windows.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "if capture == \"fd\" and sys.platform == \"win32\":"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "In sys capture mode, fileno() raises io.UnsupportedOperation as before 8.3.3.",
+      "claim_quote": "In this mode `sys.stdout.fileno()` and `sys.stderr.fileno()` raise\n{exc}`io.UnsupportedOperation`, matching the pre-`8.3.3` behavior.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "self._original_fd = -1"
+        },
+        {
+          "path": "src/click/testing.py",
+          "quote": "return super().fileno()"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "fd capture redirects file descriptors 1 and 2 to a temporary file with os.dup2.",
+      "claim_quote": "Redirects OS file descriptors `1` and `2` to a temporary file via",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "src/click/testing.py",
+          "quote": "os.dup2(self._tmpfile.fileno(), self._targetfd)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "CliRunner.isolated_filesystem is removed.",
+      "claim_quote": "`CliRunner.isolated_filesystem` is removed.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/testing.md",
+      "evidence": [
+        {
+          "path": "docs/conf.py",
+          "quote": "ExampleRunner.isolated_filesystem = _isolated_filesystem"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo can output both text and binary data.",
+      "claim_quote": "It can output both text and binary data.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "case str() | bytes() | bytearray():"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo adds a trailing newline by default, suppressed with nl=False.",
+      "claim_quote": "It will emit a trailing newline by default, which needs to be suppressed by",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "if nl:"
+        },
+        {
+          "path": "src/click/utils.py",
+          "quote": "out += \"\\n\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo can print to stderr with err=True.",
+      "claim_quote": "You can also easily print to standard error by passing `err=True`",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "if err:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo automatically strips ANSI codes when the stream is not a terminal.",
+      "claim_quote": "automatically strip ANSI color codes if the stream is not connected to a",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "elif should_strip_ansi(file, resolve_color_default(color)):"
+        },
+        {
+          "path": "src/click/utils.py",
+          "quote": "out = strip_ansi(out)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "echo_via_pager always writes to stdout and, if possible, through a pager.",
+      "claim_quote": "but always writes to stdout and, if possible, through a pager.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "with get_pager_file(color=color) as pager:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "clear wipes the visible screen in a platform-agnostic way.",
+      "claim_quote": "clears the entire visible screen in a platform-agnostic way",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "echo(\"\\033[2J\\033[1;1H\", nl=False)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "getchar reads one terminal character and returns it as Unicode.",
+      "claim_quote": "reads a single character from the terminal buffer and returns it as a Unicode character.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "ch = os.read(fd, 32).decode(get_best_encoding(sys.stdin), \"replace\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "getchar always reads from the terminal even when stdin is a pipe.",
+      "claim_quote": "Note that this function will always read from the terminal, even if stdin is instead a pipe.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "if not isatty(sys.stdin):"
+        },
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "f = open(\"/dev/tty\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "pause does nothing when the program is not run interactively.",
+      "claim_quote": "it will also become a NOP (no operation instruction) if the script is not run interactively.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/termui.py",
+          "quote": "if not isatty(sys.stdin) or not isatty(sys.stdout):"
+        },
+        {
+          "path": "src/click/termui.py",
+          "quote": "return"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "edit opens the user's editor or a sensible default.",
+      "claim_quote": "It will automatically open the user's defined editor or fall back to a sensible default.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "for key in \"VISUAL\", \"EDITOR\":"
+        },
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "return \"notepad\""
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "format_filename converts filenames to Unicode on a best-effort basis and never fails.",
+      "claim_quote": "It does a best-effort conversion of the filename to Unicode and will never fail.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "filename = filename.decode(sys.getfilesystemencoding(), \"replace\")"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "open_file wraps stdin/stdout so the context manager does not close them.",
+      "claim_quote": "If stdin or stdout are returned, the return value is wrapped in a special file where the context manager will prevent\nthe closing of the file.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "f = t.cast(\"t.IO[t.Any]\", _KeepOpenFile(f))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "get_app_dir returns the appropriate per-user config location for the OS.",
+      "claim_quote": "returns the most appropriate location for per-user config files for your application depending on the OS.",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/utils.py",
+          "quote": "def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "progressbar updates the bar after each loop iteration.",
+      "claim_quote": "Note that {func}`progressbar` updates the bar *after* each iteration of the loop.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "yield rv"
+        },
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "self.update(1)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Remaining-time calculation requires an iterable with a length; length can be given explicitly.",
+      "claim_quote": "The calculation of remaining time requires that the iterable has a length.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "if self.length is not None and not self.finished:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The update method advances a progress bar manually instead of iterating it.",
+      "claim_quote": "use the update method on the context return value instead of iterating",
+      "class": "api",
+      "confidence": "high",
+      "doc_path": "docs/utils.md",
+      "evidence": [
+        {
+          "path": "src/click/_termui_impl.py",
+          "quote": "def update(self, n_steps: int, current_item: V | None = None) -> None:"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "Windows Unicode output is implemented through a dispatching text stream.",
+      "claim_quote": "Unicode output and input on Windows is implemented through the concept of a",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "docs/wincmd.md",
+      "evidence": [
+        {
+          "path": "src/click/_winconsole.py",
+          "quote": "class ConsoleStream:"
+        },
+        {
+          "path": "src/click/_winconsole.py",
+          "quote": "def _get_windows_console_stream("
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The examples are not runnable by themselves and should be installed into a virtualenv.",
+      "claim_quote": "all of these are not runnable by themselves but should be\n  installed into a virtualenv.",
+      "class": "meta",
+      "confidence": "high",
+      "doc_path": "examples/README",
+      "evidence": [
+        {
+          "path": "examples/aliases/pyproject.toml",
+          "quote": "[project.scripts]"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The aliases example supports aliases from a config file and automatic abbreviations.",
+      "claim_quote": "It supports both aliases read from a config file as well\n  as automatic abbreviations.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/aliases/README",
+      "evidence": [
+        {
+          "path": "examples/aliases/aliases.py",
+          "quote": "if cmd_name in cfg.aliases:"
+        },
+        {
+          "path": "examples/aliases/aliases.py",
+          "quote": "x.lower().startswith(cmd_name.lower())"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The colors example shows how to colorize text.",
+      "claim_quote": "colors is a simple example that shows how you can\n  colorize text.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/colors/README",
+      "evidence": [
+        {
+          "path": "examples/colors/colors.py",
+          "quote": "click.echo(click.style(f\"I am colored {color}\", fg=color))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The completion example demonstrates Click's shell completion support.",
+      "claim_quote": "Demonstrates Click's shell completion support.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/completion/README",
+      "evidence": [
+        {
+          "path": "examples/completion/completion.py",
+          "quote": "from click.shell_completion import CompletionItem"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "In the complex example, a module named cmd_foo shows up as the foo command.",
+      "claim_quote": "placed named \"cmd_foo\" it will show up as \"foo\"",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/complex/README",
+      "evidence": [
+        {
+          "path": "examples/complex/complex/cli.py",
+          "quote": "rv.append(filename[4:-3])"
+        },
+        {
+          "path": "examples/complex/complex/cli.py",
+          "quote": "mod = __import__(f\"complex.commands.cmd_{name}\", None, None, [\"cli\"])"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The imagepipe example chains image processing commands together.",
+      "claim_quote": "commands that chain image processing instructions",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/imagepipe/README",
+      "evidence": [
+        {
+          "path": "examples/imagepipe/imagepipe.py",
+          "quote": "@click.group(chain=True)"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The inout example reads from files and writes to files, and also handles stdin/stdout.",
+      "claim_quote": "can read from files and write to files but also\n  accept input from stdin or write to stdout.",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/inout/README",
+      "evidence": [
+        {
+          "path": "examples/inout/inout.py",
+          "quote": "@click.argument(\"input\", type=click.File(\"rb\"), nargs=-1)"
+        },
+        {
+          "path": "examples/inout/inout.py",
+          "quote": "@click.argument(\"output\", type=click.File(\"wb\"))"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    },
+    {
+      "claim": "The termui example showcases Click's terminal UI helpers.",
+      "claim_quote": "termui showcases the different terminal UI helpers that",
+      "class": "behavior",
+      "confidence": "high",
+      "doc_path": "examples/termui/README",
+      "evidence": [
+        {
+          "path": "examples/termui/termui.py",
+          "quote": "click.echo_via_pager"
+        },
+        {
+          "path": "examples/termui/termui.py",
+          "quote": "click.progressbar"
+        }
+      ],
+      "rationale": "",
+      "severity": "minor",
+      "verdict": "supported"
+    }
+  ]
+}

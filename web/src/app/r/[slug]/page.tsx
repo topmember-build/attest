@@ -39,7 +39,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-5 pt-8 pb-10 sm:px-8">
           <div className="font-mono text-[11.5px] text-faint">
-            <Link href="/" className="hover:text-ink">← Leaderboard</Link>
+            <Link prefetch={false} href="/" className="hover:text-ink">← Leaderboard</Link>
             <span className="mx-2">/</span>
             <span>{ledger.slug}</span>
           </div>
@@ -153,7 +153,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               <RawLink href={asset(`/out/${ledger.slug}/raw-response.txt`)} label="raw-response.txt" note="model output verbatim" />
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/method/" className="rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
+              <Link prefetch={false} href="/method/" className="rounded-sm border border-ink px-4 py-2 font-mono text-xs hover:bg-ink hover:text-paper">
                 Method and scoring rules →
               </Link>
             </div>
