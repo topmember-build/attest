@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+
+# corpus tarballs / working copies used for local scans
+.corpora/
+
+# Next.js build output and local env
+web/.next/
+web/out/
+web/node_modules/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+web/public/out/
+
+# Scan artifacts in out/<slug>/ ARE committed on purpose: they are the published evidence.

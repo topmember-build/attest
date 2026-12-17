@@ -1,0 +1,19 @@
+{
+  "name": "attest",
+  "version": "0.1.0",
+  "description": "Repo truth score. Every claim a repository makes about itself, checked against its code in one request to SubQ Savant.",
+  "type": "module",
+  "bin": {
+    "attest": "src/cli.mjs"
+  },
+  "scripts": {
+    "scan": "node src/cli.mjs scan",
+    "baseline": "node src/cli.mjs baseline",
+    "report": "node src/cli.mjs report",
+    "test": "node --test test/"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
